@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI営業・研修フロー｜Yasuda Group</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+      background: #EEF1F6;
+      color: #2d3436;
+      padding: 40px 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0D1F3C;
+      letter-spacing: 0.06em;
+    }
+    header p {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #636e72;
+    }
+
+    /* 役割区分バナー */
+    .role-banner {
+      max-width: 860px;
+      margin: 0 auto 32px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .role-badge {
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .rb-eigyo { background: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
+    .rb-cs    { background: #DCFCE7; color: #15803D; border: 1px solid #86EFAC; }
+
+    .flow-wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    /* フェーズヘッダー */
+    .phase-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+      margin-top: 8px;
+    }
+    .phase-label-box {
+      min-width: 180px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .phase-line-h {
+      flex: 1;
+      height: 2px;
+    }
+    .phase-role-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+
+    /* ステップカード */
+    .steps-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 4px;
+      padding-left: 16px;
+    }
+
+    .step {
+      background: #fff;
+      border-radius: 8px;
+      padding: 14px 18px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      border-left: 4px solid #ccc;
+    }
+
+    .step-number {
+      width: 26px;
+      height: 26px;
+      min-width: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 1px;
+    }
+
+    .step-body { flex: 1; }
+
+    .step-title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #1a1a2e;
+    }
+
+    .step-desc {
+      margin-top: 5px;
+      font-size: 11px;
+      color: #636e72;
+      line-height: 1.7;
+    }
+
+    .step-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    /* 担当タグ */
+    .tag-yg       { background: #DBEAFE; color: #1E40AF; }
+    .tag-js       { background: #FCE7F3; color: #9D174D; }
+    .tag-kyaku    { background: #D1FAE5; color: #065F46; }
+    .tag-sharoushi{ background: #FEF3C7; color: #92400E; }
+    .tag-rodoukyoku { background: #EDE9FE; color: #5B21B6; }
+    .tag-yg-js    { background: #E0E7FF; color: #3730A3; }
+    .tag-memo     { background: #F3F4F6; color: #374151; border: 1px solid #D1D5DB; }
+
+    /* 矢印 */
+    .arrow-down {
+      text-align: center;
+      font-size: 18px;
+      color: #94a3b8;
+      margin: 10px 0;
+      line-height: 1;
+    }
+
+    /* 注記カード */
+    .note-card {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #F59E0B;
+      border-radius: 8px;
+      padding: 10px 16px;
+      margin: 4px 0 4px 16px;
+      font-size: 11px;
+      color: #78350F;
+      line-height: 1.6;
+    }
+
+    /* Phase colors */
+    /* Phase 1 受注前: Blue */
+    .ph1 .phase-label-box { background: #DBEAFE; color: #1E3A8A; }
+    .ph1 .phase-line-h    { background: #93C5FD; }
+    .ph1 .phase-role-tag  { background: #DBEAFE; color: #1E3A8A; }
+    .ph1 .step            { border-left-color: #3B82F6; }
+    .ph1 .step-number     { background: #2563EB; }
+
+    /* Phase 2 受注後: Pink/Rose */
+    .ph2 .phase-label-box { background: #FCE7F3; color: #831843; }
+    .ph2 .phase-line-h    { background: #F9A8D4; }
+    .ph2 .phase-role-tag  { background: #FCE7F3; color: #831843; }
+    .ph2 .step            { border-left-color: #EC4899; }
+    .ph2 .step-number     { background: #BE185D; }
+
+    /* Phase 3 研修準備: Purple */
+    .ph3 .phase-label-box { background: #EDE9FE; color: #4C1D95; }
+    .ph3 .phase-line-h    { background: #C4B5FD; }
+    .ph3 .phase-role-tag  { background: #EDE9FE; color: #4C1D95; }
+    .ph3 .step            { border-left-color: #7C3AED; }
+    .ph3 .step-number     { background: #6D28D9; }
+
+    /* Phase 4 研修中: Green */
+    .ph4 .phase-label-box { background: #DCFCE7; color: #14532D; }
+    .ph4 .phase-line-h    { background: #86EFAC; }
+    .ph4 .phase-role-tag  { background: #DCFCE7; color: #14532D; }
+    .ph4 .step            { border-left-color: #22C55E; }
+    .ph4 .step-number     { background: #16A34A; }
+
+    /* Phase 5 研修後: Orange */
+    .ph5 .phase-label-box { background: #FFEDD5; color: #7C2D12; }
+    .ph5 .phase-line-h    { background: #FED7AA; }
+    .ph5 .phase-role-tag  { background: #FFEDD5; color: #7C2D12; }
+    .ph5 .step            { border-left-color: #F97316; }
+    .ph5 .step-number     { background: #EA580C; }
+
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>AI営業・研修フロー タイムライン</h1>
+  <p>Yasuda Group ｜ 営業〜研修完了までの全フロー</p>
+</header>
+
+<!-- 役割凡例 -->
+<div class="role-banner">
+  <span class="role-badge rb-eigyo">フェーズ①② — 営業担当</span>
+  <span class="role-badge rb-cs">フェーズ③④⑤ — CS担当</span>
+</div>
+
+<div class="flow-wrapper">
+
+  <!-- ===== Phase 1 ===== -->
+  <div class="ph1">
+    <div class="phase-header">
+      <div class="phase-label-box">フェーズ① 受注前（アポ〜商談）</div>
+      <div class="phase-line-h"></div>
+      <span class="phase-role-tag">営業</span>
+    </div>
+    <div class="steps-grid">
+
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-body">
+          <div class="step-title">アポ取り</div>
+          <div class="step-desc">顧客リスト／紹介からアポ獲得</div>
+          <div class="step-tags">
+            <span class="tag tag-yg">担当: YG</span>
+            <span class="tag tag-kyaku">相手: 顧客</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-body">
+          <div class="step-title">商談実施</div>
+          <div class="step-desc">対面 or オンライン。東京はオークウッド可（安田さん承認要）</div>
+          <div class="step-tags">
+            <span class="tag tag-yg">担当: YG</span>
+            <span class="tag tag-kyaku">相手: 顧客</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-body">
+          <div class="step-title">必要情報ヒアリング</div>
+          <div class="step-desc">受講人数・単価・費用・形式・着金日を確認。商談時 or LINE/電話/メール</div>
+          <div class="step-tags">
+            <span class="tag tag-yg">担当: YG</span>
+            <span class="tag tag-kyaku">相手: 顧客</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="arrow-down">↓</div>
+
+  <!-- ===== Phase 2 ===== -->
+  <div class="ph2">
+    <div class="phase-header">
+      <div class="phase-label-box">フェーズ② 受注後（書類・契約・支払い）</div>
+      <div class="phase-line-h"></div>
+      <span class="phase-role-tag">営業</span>
+    </div>
+    <div class="steps-grid">
+
+      <div class="step">
+        <div class="step-number">4</div>
+        <div class="step-body">
+          <div class="step-title">受注・申込書回収</div>
+          <div class="step-desc">Googleフォームのリンク送付 or その場で入力</div>
+          <div class="step-tags">
+            <span class="tag tag-yg">担当: YG</span>
+            <span class="tag tag-kyaku">相手: 顧客</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">5</div>
+        <div class="step-body">
+          <div class="step-title">顧客情報の回収</div>
+          <div class="step-desc">登記住所・メールアドレス・会社リンク・代表社名</div>
+          <div class="step-tags">
+            <span class="tag tag-yg">担当: YG</span>
+            <span class="tag tag-kyaku">相手: 顧客</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">6</div>
+        <div class="step-body">
+          <div class="step-title">契約書・請求書 作成依頼</div>
+          <div class="step-desc">JSとのSlackで @小柴様 に依頼</div>
+          <div class="step-tags">
+            <span class="tag tag-yg">担当: YG</span>
+            <span class="tag tag-js">相手: JS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">7</div>
+        <div class="step-body">
+          <div class="step-title">契約書をクラウドサインで送付</div>
+          <div class="step-desc">JSがクラウドサインで電子送付。修正は顧客→JS直接</div>
+          <div class="step-tags">
+            <span class="tag tag-js">担当: JS</span>
+            <span class="tag tag-kyaku">相手: 顧客</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">8</div>
+        <div class="step-body">
+          <div class="step-title">契約書の締結確認</div>
+          <div class="step-desc">JSとのSlackで確認</div>
+          <div class="step-tags">
+            <span class="tag tag-yg-js">担当: YG/JS</span>
+            <span class="tag tag-kyaku">相手: 顧客</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">9</div>
+        <div class="step-body">
+          <div class="step-title">研修費用の支払い</div>
+          <div class="step-desc">JSより送付 or YG経由。顧客が振込</div>
+          <div class="step-tags">
+            <span class="tag tag-kyaku">担当: 顧客</span>
+            <span class="tag tag-js">相手: JS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">10</div>
+        <div class="step-body">
+          <div class="step-title">手数料の支払い確認</div>
+          <div class="step-desc">着金日の1営業日以内にJSから振込。領収書発行</div>
+          <div class="step-tags">
+            <span class="tag tag-js">担当: JS</span>
+            <span class="tag tag-yg">相手: YG</span>
+            <span class="tag tag-memo">計画届（支払前後のタイミングでOK）</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="arrow-down">↓</div>
+
+  <!-- ===== Phase 3 ===== -->
+  <div class="ph3">
+    <div class="phase-header">
+      <div class="phase-label-box">フェーズ③ 研修準備（社労士・計画届・キックオフ）</div>
+      <div class="phase-line-h"></div>
+      <span class="phase-role-tag">CS</span>
+    </div>
+    <div class="steps-grid">
+
+      <div class="step">
+        <div class="step-number">16</div>
+        <div class="step-body">
+          <div class="step-title">キックオフMTG</div>
+          <div class="step-desc">研修内容確認・スケジュール共有・ウェビナー日程Fix。</div>
+          <div class="step-tags">
+            <span class="tag tag-yg">担当: YG</span>
+            <span class="tag tag-kyaku">相手: 顧客</span>
+            <span class="tag tag-memo">例）5/14届出 → 6/15〜研修開始</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">11</div>
+        <div class="step-body">
+          <div class="step-title">社労士の紹介</div>
+          <div class="step-desc">YG・社労士・顧客の3者LINEグループ作成</div>
+          <div class="step-tags">
+            <span class="tag tag-yg">担当: YG</span>
+            <span class="tag tag-kyaku">相手: 顧客＋社労士</span>
+            <span class="tag tag-memo">専属社労士がいる場合は不要</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">12</div>
+        <div class="step-body">
+          <div class="step-title">計画届の依頼</div>
+          <div class="step-desc">顧客が社労士に依頼</div>
+          <div class="step-tags">
+            <span class="tag tag-kyaku">担当: 顧客</span>
+            <span class="tag tag-sharoushi">相手: 社労士</span>
+            <span class="tag tag-memo">社労士費用の支払いタイミング要確認</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">13</div>
+        <div class="step-body">
+          <div class="step-title">計画届の作成</div>
+          <div class="step-desc">顧客と社労士が書類を作成</div>
+          <div class="step-tags">
+            <span class="tag tag-sharoushi">担当: 社労士</span>
+            <span class="tag tag-kyaku">相手: 顧客</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">14</div>
+        <div class="step-body">
+          <div class="step-title">計画届の申請</div>
+          <div class="step-desc">社労士が労働局に提出。JSからの領収書も必須</div>
+          <div class="step-tags">
+            <span class="tag tag-sharoushi">担当: 社労士</span>
+            <span class="tag tag-rodoukyoku">相手: 労働局</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">15</div>
+        <div class="step-body">
+          <div class="step-title">計画届 印鑑受領→完了</div>
+          <div class="step-desc">直接：労働局で印鑑。地方：郵送返送</div>
+          <div class="step-tags">
+            <span class="tag tag-rodoukyoku">担当: 労働局</span>
+            <span class="tag tag-sharoushi">相手: 社労士</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="note-card">計画届提出から1か月後、研修受講可能</div>
+
+  </div>
+
+  <div class="arrow-down">↓</div>
+
+  <!-- ===== Phase 4 ===== -->
+  <div class="ph4">
+    <div class="phase-header">
+      <div class="phase-label-box">フェーズ④ 研修中（1〜3か月）</div>
+      <div class="phase-line-h"></div>
+      <span class="phase-role-tag">CS</span>
+    </div>
+    <div class="steps-grid">
+
+      <div class="step">
+        <div class="step-number">17</div>
+        <div class="step-body">
+          <div class="step-title">都度フォロー（レポート送付）</div>
+          <div class="step-desc">JSシステムからDLしたレポートをメールで送付</div>
+          <div class="step-tags">
+            <span class="tag tag-sharoushi">担当: 社労士</span>
+            <span class="tag tag-kyaku">相手: 顧客</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">18</div>
+        <div class="step-body">
+          <div class="step-title">途中フォローMTG 1回目</div>
+          <div class="step-desc">研修受講中にフォローMTG（オンライン or 対面）</div>
+          <div class="step-tags">
+            <span class="tag tag-yg">担当: YG</span>
+            <span class="tag tag-kyaku">相手: 顧客</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">19</div>
+        <div class="step-body">
+          <div class="step-title">途中フォローMTG 2回目</div>
+          <div class="step-desc">研修受講中にフォローMTG（オンライン or 対面）</div>
+          <div class="step-tags">
+            <span class="tag tag-yg">担当: YG</span>
+            <span class="tag tag-kyaku">相手: 顧客</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="arrow-down">↓</div>
+
+  <!-- ===== Phase 5 ===== -->
+  <div class="ph5">
+    <div class="phase-header">
+      <div class="phase-label-box">フェーズ⑤ 研修終了後（3〜6か月）</div>
+      <div class="phase-line-h"></div>
+      <span class="phase-role-tag">CS</span>
+    </div>
+    <div class="steps-grid">
+
+      <div class="step">
+        <div class="step-number">20</div>
+        <div class="step-body">
+          <div class="step-title">修了証のお渡し</div>
+          <div class="step-desc">JSから受け取った修了証をメールで送付</div>
+          <div class="step-tags">
+            <span class="tag tag-sharoushi">担当: 社労士</span>
+            <span class="tag tag-kyaku">相手: 顧客</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">21</div>
+        <div class="step-body">
+          <div class="step-title">助成金申請</div>
+          <div class="step-desc">社労士が労働局に申請</div>
+          <div class="step-tags">
+            <span class="tag tag-sharoushi">担当: 社労士</span>
+            <span class="tag tag-rodoukyoku">相手: 労働局</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">22</div>
+        <div class="step-body">
+          <div class="step-title">助成金受領フォロー</div>
+          <div class="step-desc">受領まで LINE・電話・メールでフォロー</div>
+          <div class="step-tags">
+            <span class="tag tag-yg">担当: YG</span>
+            <span class="tag tag-kyaku">相手: 顧客</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>Yasuda Group ｜ AI営業・研修フロー最新版 ｜ 2026.05.26</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI研修 営業戦略プラン｜JSHIP CENTRAL × Yasuda Group</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+      background: #f4f6f9;
+      color: #1a1a2e;
+      line-height: 1.7;
+    }
+
+    /* ヘッダー */
+    header {
+      background: linear-gradient(135deg, #0f3460 0%, #16213e 60%, #1a1a2e 100%);
+      color: #fff;
+      padding: 48px 40px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: 30%;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      color: #a8d8f0;
+    }
+
+    header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    header p.subtitle {
+      font-size: 15px;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 32px;
+    }
+
+    .header-meta {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 1px;
+      margin-bottom: 2px;
+    }
+
+    .meta-value {
+      font-size: 14px;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* メインコンテンツ */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    /* KPIカード群 */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .kpi-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      border-top: 4px solid #0f3460;
+    }
+
+    .kpi-card.accent { border-top-color: #e94560; }
+    .kpi-card.green  { border-top-color: #27ae60; }
+    .kpi-card.orange { border-top-color: #e67e22; }
+
+    .kpi-number {
+      font-size: 34px;
+      font-weight: 800;
+      color: #0f3460;
+      line-height: 1.1;
+    }
+
+    .kpi-card.accent .kpi-number { color: #e94560; }
+    .kpi-card.green  .kpi-number { color: #27ae60; }
+    .kpi-card.orange .kpi-number { color: #e67e22; }
+
+    .kpi-unit {
+      font-size: 14px;
+      color: #888;
+      margin-bottom: 4px;
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      color: #555;
+      margin-top: 6px;
+    }
+
+    /* セクション */
+    section {
+      margin-bottom: 48px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f3460;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e8edf3;
+    }
+
+    .section-icon {
+      width: 36px;
+      height: 36px;
+      background: #0f3460;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    /* 前提ボックス */
+    .premise-box {
+      background: linear-gradient(135deg, #eaf4ff 0%, #f0f7ff 100%);
+      border-left: 5px solid #0f3460;
+      border-radius: 0 12px 12px 0;
+      padding: 24px 28px;
+      margin-bottom: 32px;
+    }
+
+    .premise-box h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f3460;
+      margin-bottom: 10px;
+    }
+
+    .premise-box p {
+      font-size: 15px;
+      color: #333;
+    }
+
+    .premise-box .highlight {
+      font-size: 22px;
+      font-weight: 800;
+      color: #e94560;
+    }
+
+    /* フロー図 */
+    .flow-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #fff;
+      border-radius: 14px;
+      padding: 28px 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      margin-bottom: 32px;
+    }
+
+    .flow-box {
+      background: #f0f5ff;
+      border: 2px solid #c5d8f7;
+      border-radius: 10px;
+      padding: 14px 18px;
+      text-align: center;
+      min-width: 120px;
+      flex: 1;
+    }
+
+    .flow-box .flow-label {
+      font-size: 11px;
+      color: #888;
+      margin-bottom: 4px;
+    }
+
+    .flow-box .flow-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f3460;
+    }
+
+    .flow-arrow {
+      font-size: 22px;
+      color: #aaa;
+      flex-shrink: 0;
+    }
+
+    /* 施策カード */
+    .strategy-card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .strategy-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 24px;
+      background: #0f3460;
+      color: #fff;
+    }
+
+    .strategy-num {
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .strategy-title-wrap h3 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .strategy-title-wrap p {
+      font-size: 12px;
+      color: rgba(255,255,255,0.65);
+      margin-top: 2px;
+    }
+
+    .strategy-body {
+      padding: 24px;
+    }
+
+    .why-box {
+      background: #fff9e6;
+      border-left: 4px solid #f39c12;
+      border-radius: 0 8px 8px 0;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: #6d4c00;
+    }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      background: #0f3460;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .target-badge {
+      display: inline-block;
+      background: #e94560;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 12px;
+      margin-top: 14px;
+    }
+
+    /* 月別テーブル */
+    .month-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    }
+
+    .month-table thead tr {
+      background: #0f3460;
+      color: #fff;
+    }
+
+    .month-table th {
+      padding: 14px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .month-table td {
+      padding: 14px 16px;
+      font-size: 14px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .month-table tbody tr:last-child td { border-bottom: none; }
+
+    .month-table tbody tr:hover { background: #fafcff; }
+
+    .month-table .total-row {
+      background: #eaf4ff;
+      font-weight: 700;
+    }
+
+    .badge-target {
+      display: inline-block;
+      background: #0f3460;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+
+    .badge-target.red { background: #e94560; }
+
+    /* 今週やること */
+    .todo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .todo-item {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .todo-order {
+      width: 32px;
+      height: 32px;
+      background: #e94560;
+      color: #fff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .todo-text {
+      font-size: 14px;
+      color: #333;
+      font-weight: 600;
+    }
+
+    .todo-sub {
+      font-size: 12px;
+      color: #888;
+      margin-top: 4px;
+    }
+
+    /* フッター */
+    footer {
+      background: #1a1a2e;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+    }
+
+    footer strong { color: rgba(255,255,255,0.8); }
+
+    /* レスポンシブ */
+    @media (max-width: 600px) {
+      header { padding: 32px 20px 28px; }
+      header h1 { font-size: 20px; }
+      .header-meta { gap: 20px; }
+      .flow-wrap { flex-direction: column; }
+      .flow-arrow { transform: rotate(90deg); }
+      main { padding: 28px 16px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ヘッダー -->
+<header>
+  <div class="header-badge">CONFIDENTIAL — SALES STRATEGY</div>
+  <h1>AI研修 1億円達成 営業戦略プラン</h1>
+  <p class="subtitle">テレアポに依存しない「引き寄せ型」営業モデルの設計</p>
+  <div class="header-meta">
+    <div class="meta-item">
+      <span class="meta-label">営業代行</span>
+      <span class="meta-value">JSHIP CENTRAL</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">依頼元</span>
+      <span class="meta-value">株式会社ヤスダグループ</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">対象期間</span>
+      <span class="meta-value">2026年6月〜11月</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">作成日</span>
+      <span class="meta-value">2026年5月27日</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- KPI -->
+  <div class="kpi-grid" style="margin-top: 8px;">
+    <div class="kpi-card accent">
+      <div class="kpi-unit">売上目標</div>
+      <div class="kpi-number">1億</div>
+      <div class="kpi-label">6ヶ月累計（円）</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-unit">必要契約社数</div>
+      <div class="kpi-number">34社</div>
+      <div class="kpi-label">1社あたり295万円</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-unit">月間獲得目標</div>
+      <div class="kpi-number">5〜6社</div>
+      <div class="kpi-label">既存1000社が主な対象</div>
+    </div>
+    <div class="kpi-card orange">
+      <div class="kpi-unit">既存転換率</div>
+      <div class="kpi-number">3.4%</div>
+      <div class="kpi-label">1000社中34社でOK</div>
+    </div>
+  </div>
+
+  <!-- 大前提 -->
+  <section>
+    <div class="section-title">
+      <div class="section-icon">💡</div>
+      戦略の大前提
+    </div>
+    <div class="premise-box">
+      <h3>テレアポをやめる理由</h3>
+      <p>
+        テレアポは「量で稼ぐモデル」であり、<br>
+        単価295万円・6ヶ月という商材には構造的に合わない。<br>
+        AI研修は「必要性を自覚してもらう」ところから始まるため、<br>
+        押し売りアプローチとは相性が悪い。<br><br>
+        既存クライアント <span class="highlight">1,000社</span> という資産を活かし、<br>
+        「引き寄せ型」の営業モデルに完全移行する。
+      </p>
+    </div>
+
+    <!-- フロー図 -->
+    <div class="flow-wrap">
+      <div class="flow-box">
+        <div class="flow-label">流入</div>
+        <div class="flow-text">既存1000社<br>SNS・紹介</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">
+        <div class="flow-label">育成</div>
+        <div class="flow-text">レター・<br>ウェビナー</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">
+        <div class="flow-label">商談</div>
+        <div class="flow-text">個別相談<br>提案書</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box" style="border-color:#e94560; background:#fff5f7;">
+        <div class="flow-label">成約</div>
+        <div class="flow-text" style="color:#e94560;">契約<br>月5〜6社</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 施策 -->
+  <section>
+    <div class="section-title">
+      <div class="section-icon">🎯</div>
+      4つの核心施策
+    </div>
+
+    <!-- 施策① -->
+    <div class="strategy-card">
+      <div class="strategy-header">
+        <div class="strategy-num">1</div>
+        <div class="strategy-title-wrap">
+          <h3>既存クライアントへの「個別レター作戦」</h3>
+          <p>社長名義の手紙・動画メッセージで決裁者に直接届ける</p>
+        </div>
+      </div>
+      <div class="strategy-body">
+        <div class="why-box">
+          なぜ効くか：信頼関係がある相手への「情報提供」として受け取られるため、
+          テレアポと異なり拒絶されにくく、開封率・読了率が高い。
+        </div>
+        <ul class="step-list">
+          <li><div class="step-num">1</div>既存1000社から教育・採用課題がありそな100社を抽出（社員数30名以上・若手採用実績あり等）</li>
+          <li><div class="step-num">2</div>社長名義のレター（A4 1枚）を郵送。内容：AI活用の現状課題 ＋ 勉強会への招待</li>
+          <li><div class="step-num">3</div>レター到着後3〜4日後にメールでフォロー（「お手紙届きましたか？」ではなく「勉強会の詳細をお送りします」）</li>
+          <li><div class="step-num">4</div>過去にルーサムを提案した25社には、切り口を「AI研修」に変えて再アプローチ</li>
+        </ul>
+        <div class="target-badge">目標：月10〜15社にレター送付 → 3〜4社商談</div>
+      </div>
+    </div>
+
+    <!-- 施策② -->
+    <div class="strategy-card">
+      <div class="strategy-header" style="background:#16537e;">
+        <div class="strategy-num">2</div>
+        <div class="strategy-title-wrap">
+          <h3>月1回ウェビナーを「売らない場」として設計</h3>
+          <p>先に価値を渡す → 向こうから聞いてくる状態を作る</p>
+        </div>
+      </div>
+      <div class="strategy-body">
+        <div class="why-box">
+          参加者は「既に興味がある状態」で来るため、ゼロから説得する必要がない。
+          勉強会当日に個別相談枠を設けることで自然なクロージングが可能。
+        </div>
+        <ul class="step-list">
+          <li><div class="step-num">1</div>タイトル例：「中小企業がAIで残業を月30時間削減した実例」「若手社員3名がAIで即戦力になった方法」</li>
+          <li><div class="step-num">2</div>60分構成：45分（事例・知識を惜しみなく提供） / 10分（AI研修の紹介） / 5分（個別相談申込の案内）</li>
+          <li><div class="step-num">3</div>勉強会1週間前：リマインドアポ。当日：個別相談枠。翌週：フォローアポ必須</li>
+          <li><div class="step-num">4</div>7月開催分は参加企業30社以上・参加者60名以上を目標に今月から集客開始</li>
+        </ul>
+        <div class="target-badge">目標：参加30社 → 相談10社 → 契約5社</div>
+      </div>
+    </div>
+
+    <!-- 施策③ -->
+    <div class="strategy-card">
+      <div class="strategy-header" style="background:#27ae60;">
+        <div class="strategy-num">3</div>
+        <div class="strategy-title-wrap">
+          <h3>紹介設計（最も費用対効果が高い）</h3>
+          <p>既存クライアントに紹介してもらう仕組みを構築する</p>
+        </div>
+      </div>
+      <div class="strategy-body">
+        <div class="why-box">
+          紹介は「信頼の移転」が起きるため、初回商談の時点で信用が担保されている。
+          テレアポ比で商談化率・成約率ともに大幅に高い。
+        </div>
+        <ul class="step-list">
+          <li><div class="step-num">1</div>紹介特典設計：紹介した側 → 次回研修1名分無料 or 割引。紹介された側 → 初回相談無料 ＋ 勉強会招待</li>
+          <li><div class="step-num">2</div>声のかけ方：「○○様の会社で成果が出ているので、同じ課題を持つ知り合いの社長がいれば紹介いただけませんか？」</li>
+          <li><div class="step-num">3</div>早期導入事例（ファーストムーバー）を作り、成功事例として横展開する</li>
+        </ul>
+        <div class="target-badge">目標：1000社の5%が紹介 → 50件 → 15社契約</div>
+      </div>
+    </div>
+
+    <!-- 施策④ -->
+    <div class="strategy-card">
+      <div class="strategy-header" style="background:#8e44ad;">
+        <div class="strategy-num">4</div>
+        <div class="strategy-title-wrap">
+          <h3>SNS・コンテンツで「問い合わせが来る」状態を作る</h3>
+          <p>中長期の仕込み。7月以降に効いてくる</p>
+        </div>
+      </div>
+      <div class="strategy-body">
+        <div class="why-box">
+          問い合わせが来た時点で「興味あり」が確定しているため、商談の質が全く異なる。
+          継続発信により、月2〜3件の自然流入を作ることを目指す。
+        </div>
+        <ul class="step-list">
+          <li><div class="step-num">1</div>媒体：YouTube / TikTok（AI活用事例の短尺動画） / Instagram（図解） / LinkedIn（経営者向け記事）</li>
+          <li><div class="step-num">2</div>投稿テーマ：「ChatGPTを使いこなせる社員と使えない社員の差」「AI研修を導入した会社3社の変化」</li>
+          <li><div class="step-num">3</div>「中小企業がAIに乗り遅れると5年後どうなるか」など危機感を喚起するコンテンツを優先</li>
+          <li><div class="step-num">4</div>週2〜3本の投稿ペースを維持。代表者が顔出しすると信頼性が上がる</li>
+        </ul>
+        <div class="target-badge">目標：月2〜3件の自然問い合わせ</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 月別スケジュール -->
+  <section>
+    <div class="section-title">
+      <div class="section-icon">📅</div>
+      月別 獲得シナリオ
+    </div>
+    <table class="month-table">
+      <thead>
+        <tr>
+          <th>月</th>
+          <th>獲得目標</th>
+          <th>主な獲得経路</th>
+          <th>重点施策</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>6月</strong></td>
+          <td><span class="badge-target">2〜3社</span></td>
+          <td>既存クライアントレター作戦</td>
+          <td>100社リストアップ・レター送付開始、7月勉強会集客</td>
+        </tr>
+        <tr>
+          <td><strong>7月</strong></td>
+          <td><span class="badge-target red">7〜8社</span></td>
+          <td>勉強会クロージング（山場）</td>
+          <td>勉強会当日クロージング30%目標・翌週フォロー完遂</td>
+        </tr>
+        <tr>
+          <td><strong>8月</strong></td>
+          <td><span class="badge-target">5社</span></td>
+          <td>紹介・勉強会フォロー</td>
+          <td>紹介特典の本格展開・2回目ウェビナー準備</td>
+        </tr>
+        <tr>
+          <td><strong>9月</strong></td>
+          <td><span class="badge-target">6社</span></td>
+          <td>紹介・ウェビナー</td>
+          <td>下半期予算確定期を狙い、決裁者へ直接提案</td>
+        </tr>
+        <tr>
+          <td><strong>10月</strong></td>
+          <td><span class="badge-target">6社</span></td>
+          <td>ウェビナー・SNS流入</td>
+          <td>年末予算消化提案・SNSからの問い合わせ商談化</td>
+        </tr>
+        <tr>
+          <td><strong>11月</strong></td>
+          <td><span class="badge-target">5社</span></td>
+          <td>最終クロージング</td>
+          <td>失注候補の掘り起こし・年内契約を強く推奨</td>
+        </tr>
+        <tr class="total-row">
+          <td><strong>合計</strong></td>
+          <td><span class="badge-target red">34社</span></td>
+          <td colspan="2">売上目標：約1億円</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 今週やること -->
+  <section>
+    <div class="section-title">
+      <div class="section-icon">✅</div>
+      今週中にやること（優先順位順）
+    </div>
+    <div class="todo-grid">
+      <div class="todo-item">
+        <div class="todo-order">1</div>
+        <div>
+          <div class="todo-text">既存1000社から100社リストアップ</div>
+          <div class="todo-sub">教育・採用課題がある企業を抽出</div>
+        </div>
+      </div>
+      <div class="todo-item">
+        <div class="todo-order">2</div>
+        <div>
+          <div class="todo-text">7月勉強会の日程・テーマ確定</div>
+          <div class="todo-sub">今月中に告知開始できる状態にする</div>
+        </div>
+      </div>
+      <div class="todo-item">
+        <div class="todo-order">3</div>
+        <div>
+          <div class="todo-text">社長名義レターの文面作成</div>
+          <div class="todo-sub">A4 1枚・勉強会への招待を含む</div>
+        </div>
+      </div>
+      <div class="todo-item">
+        <div class="todo-order">4</div>
+        <div>
+          <div class="todo-text">ルーサム25社への再アプローチ文面作成</div>
+          <div class="todo-sub">切り口を「AI研修」に変えて送付</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>JSHIP CENTRAL</strong>　営業代行　×　<strong>株式会社ヤスダグループ</strong>　AI研修事業部<br>
+  作成日：2026年5月27日　｜　本資料は社外秘です
+</footer>
+
+</body>
+</html>

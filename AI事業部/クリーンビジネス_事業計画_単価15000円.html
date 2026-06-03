@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>クリーンビジネス 事業計画書（編集可能）</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+      background: #f2f4f7;
+      color: #1a1a2e;
+      line-height: 1.7;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1b4f72 0%, #154360 60%, #0d2137 100%);
+      color: #fff;
+      padding: 40px 40px 36px;
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 11px;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      color: #a8d8f0;
+    }
+
+    header h1 { font-size: 24px; font-weight: 700; margin-bottom: 4px; }
+    header p.subtitle { font-size: 13px; color: rgba(255,255,255,0.6); }
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+    }
+
+    /* ===== 編集パネル ===== */
+    .edit-panel {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      margin-bottom: 36px;
+      overflow: hidden;
+      border: 2px solid #1b4f72;
+    }
+
+    .edit-panel-header {
+      background: #1b4f72;
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .edit-icon {
+      background: rgba(255,255,255,0.2);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 14px;
+    }
+
+    .edit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0;
+    }
+
+    .edit-group {
+      padding: 20px 22px;
+      border-right: 1px solid #eee;
+      border-bottom: 1px solid #eee;
+    }
+
+    .edit-group:last-child { border-right: none; }
+
+    .edit-group-title {
+      font-size: 11px;
+      color: #1b4f72;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1.5px solid #dde4ec;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #1b4f72;
+      background: #f8fafc;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: #1b4f72;
+      box-shadow: 0 0 0 3px rgba(27,79,114,0.15);
+      background: #fff;
+    }
+
+    .field .unit {
+      font-size: 11px;
+      color: #aaa;
+      margin-top: 2px;
+    }
+
+    .recalc-btn {
+      display: block;
+      width: calc(100% - 32px);
+      margin: 14px 16px 16px;
+      padding: 12px;
+      background: #1b4f72;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+      letter-spacing: 0.5px;
+    }
+
+    .recalc-btn:hover { background: #154360; }
+
+    /* ===== KPIカード ===== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .kpi-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+      border-top: 4px solid #1b4f72;
+    }
+
+    .kpi-card.orange { border-top-color: #e67e22; }
+    .kpi-card.green  { border-top-color: #27ae60; }
+    .kpi-card.red    { border-top-color: #c0392b; }
+    .kpi-card.purple { border-top-color: #8e44ad; }
+
+    .kpi-unit  { font-size: 12px; color: #888; margin-bottom: 4px; }
+    .kpi-number { font-size: 26px; font-weight: 800; color: #1b4f72; }
+    .kpi-card.orange .kpi-number { color: #e67e22; }
+    .kpi-card.green  .kpi-number { color: #27ae60; }
+    .kpi-card.red    .kpi-number { color: #c0392b; }
+    .kpi-card.purple .kpi-number { color: #8e44ad; }
+    .kpi-label { font-size: 11px; color: #777; margin-top: 4px; }
+
+    /* ===== セクション ===== */
+    section { margin-bottom: 40px; }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #1b4f72;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #dde4ec;
+    }
+
+    .section-icon {
+      width: 32px; height: 32px;
+      background: #1b4f72;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; flex-shrink: 0;
+    }
+
+    /* ===== 月次テーブル ===== */
+    .month-table-wrap {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      overflow-x: auto;
+    }
+
+    table { width: 100%; border-collapse: collapse; min-width: 700px; }
+
+    thead tr { background: #1b4f72; color: #fff; }
+    th { padding: 11px 10px; font-size: 12px; font-weight: 600; text-align: center; white-space: nowrap; }
+    td { padding: 10px; font-size: 13px; text-align: center; border-bottom: 1px solid #f0f0f0; }
+
+    .phase-1 { background: #eaf4ff; }
+    .phase-2 { background: #fef9f0; }
+
+    td.negative { color: #c0392b; }
+    td.positive { color: #27ae60; font-weight: 700; }
+    td.cumulative { color: #1b4f72; font-weight: 700; }
+    td.month-label { font-weight: 700; color: #333; text-align: left; padding-left: 14px; }
+
+    .total-row { background: #1b4f72 !important; }
+    .total-row td { color: #fff !important; font-weight: 700; border-bottom: none; }
+
+    /* ===== コスト内訳 ===== */
+    .cost-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .cost-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border-left: 4px solid #1b4f72;
+    }
+    .cost-card.red    { border-left-color: #c0392b; }
+    .cost-card.orange { border-left-color: #e67e22; }
+    .cost-name  { font-size: 12px; color: #666; margin-bottom: 4px; }
+    .cost-amount { font-size: 18px; font-weight: 800; color: #1b4f72; }
+    .cost-card.red    .cost-amount { color: #c0392b; }
+    .cost-card.orange .cost-amount { color: #e67e22; }
+    .cost-note  { font-size: 11px; color: #bbb; margin-top: 2px; }
+
+    /* ===== ポイント整理 ===== */
+    .point-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .point-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .point-card-title {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .point-card ul {
+      padding-left: 16px;
+      font-size: 13px;
+      color: #333;
+      line-height: 2;
+    }
+
+    footer {
+      background: #0d2137;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 22px;
+      font-size: 12px;
+    }
+
+    footer strong { color: rgba(255,255,255,0.8); }
+
+    @media (max-width: 600px) {
+      header { padding: 24px 16px; }
+      header h1 { font-size: 18px; }
+      main { padding: 20px 14px 60px; }
+      .edit-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">BUSINESS PLAN — EDITABLE</div>
+  <h1>クリーンビジネス 事業計画書</h1>
+  <p class="subtitle">数値を変更して「再計算」ボタンを押すと自動更新されます</p>
+</header>
+
+<main>
+
+  <!-- 編集パネル -->
+  <div class="edit-panel">
+    <div class="edit-panel-header">
+      <span class="edit-icon">✏️</span>
+      パラメータ編集
+    </div>
+    <div class="edit-grid">
+      <div class="edit-group">
+        <div class="edit-group-title">売上設定</div>
+        <div class="field">
+          <label>1件あたりの単価</label>
+          <input type="number" id="unitPrice" value="15000">
+          <div class="unit">円 / 件</div>
+        </div>
+        <div class="field">
+          <label>稼働日数（月）</label>
+          <input type="number" id="workDays" value="22">
+          <div class="unit">日</div>
+        </div>
+      </div>
+
+      <div class="edit-group">
+        <div class="edit-group-title">件数設定</div>
+        <div class="field">
+          <label>1ヶ月目：1日の件数</label>
+          <input type="number" id="jobs1" value="1">
+          <div class="unit">件/日</div>
+        </div>
+        <div class="field">
+          <label>2ヶ月目〜：1日の件数</label>
+          <input type="number" id="jobs2" value="2">
+          <div class="unit">件/日</div>
+        </div>
+      </div>
+
+      <div class="edit-group">
+        <div class="edit-group-title">人件費設定</div>
+        <div class="field">
+          <label>1ヶ月目：時給</label>
+          <input type="number" id="wage1" value="1600">
+          <div class="unit">円（8時間/日）</div>
+        </div>
+        <div class="field">
+          <label>2ヶ月目〜：時給</label>
+          <input type="number" id="wage2" value="1800">
+          <div class="unit">円（8時間/日）</div>
+        </div>
+      </div>
+
+      <div class="edit-group">
+        <div class="edit-group-title">固定費設定（年間）</div>
+        <div class="field">
+          <label>車両費</label>
+          <input type="number" id="car" value="300000">
+          <div class="unit">円/年</div>
+        </div>
+        <div class="field">
+          <label>道具・備品</label>
+          <input type="number" id="tools" value="250000">
+          <div class="unit">円/年</div>
+        </div>
+        <div class="field">
+          <label>駐車場代</label>
+          <input type="number" id="parking" value="10000">
+          <div class="unit">円/月</div>
+        </div>
+        <div class="field">
+          <label>車両保険</label>
+          <input type="number" id="insurance" value="25000">
+          <div class="unit">円/年</div>
+        </div>
+        <div class="field">
+          <label>ガソリン代</label>
+          <input type="number" id="gas" value="0">
+          <div class="unit">円/月</div>
+        </div>
+        <div class="field">
+          <label>月極駐車場</label>
+          <input type="number" id="monthlyParking" value="0">
+          <div class="unit">円/月</div>
+        </div>
+      </div>
+    </div>
+    <button class="recalc-btn" onclick="calculate()">🔄　再計算する</button>
+  </div>
+
+  <!-- KPI -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-unit">1件あたり単価</div>
+      <div class="kpi-number" id="kpi-price">15,000円</div>
+      <div class="kpi-label">全期間固定</div>
+    </div>
+    <div class="kpi-card orange">
+      <div class="kpi-unit">年間売上</div>
+      <div class="kpi-number" id="kpi-sales">—</div>
+      <div class="kpi-label">1→2件/日の切替あり</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-unit">年間利益</div>
+      <div class="kpi-number" id="kpi-profit">—</div>
+      <div class="kpi-label">12ヶ月累計</div>
+    </div>
+    <div class="kpi-card red">
+      <div class="kpi-unit">月次利益（安定後）</div>
+      <div class="kpi-number" id="kpi-monthly">—</div>
+      <div class="kpi-label">2ヶ月目以降</div>
+    </div>
+    <div class="kpi-card purple">
+      <div class="kpi-unit">利益率（安定後）</div>
+      <div class="kpi-number" id="kpi-margin">—</div>
+      <div class="kpi-label">月次利益 ÷ 月次売上</div>
+    </div>
+  </div>
+
+  <!-- 月次テーブル -->
+  <section>
+    <div class="section-title">
+      <div class="section-icon">📊</div>
+      月次損益シミュレーション（12ヶ月）
+    </div>
+    <div class="month-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="text-align:left; padding-left:14px;">月</th>
+            <th>稼働</th>
+            <th>月間売上</th>
+            <th>人件費</th>
+            <th>固定費</th>
+            <th>月次利益</th>
+            <th>累計損益</th>
+            <th>利益率</th>
+          </tr>
+        </thead>
+        <tbody id="monthTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- コスト内訳 -->
+  <section>
+    <div class="section-title">
+      <div class="section-icon">💰</div>
+      固定費内訳（月次）
+    </div>
+    <div class="cost-grid" id="costGrid"></div>
+  </section>
+
+  <!-- ポイント整理 -->
+  <section>
+    <div class="section-title">
+      <div class="section-icon">✅</div>
+      採算・ポイント整理
+    </div>
+    <div class="point-grid">
+      <div class="point-card">
+        <div class="point-card-title">強み</div>
+        <ul>
+          <li>立ち上げ初月から黒字</li>
+          <li>2ヶ月目から安定利益</li>
+          <li>低い固定費構造</li>
+        </ul>
+      </div>
+      <div class="point-card">
+        <div class="point-card-title">注意点</div>
+        <ul>
+          <li>件数確保が最重要課題</li>
+          <li>繁忙期・閑散期の差に注意</li>
+          <li>ガソリン・駐車場は実績で調整</li>
+        </ul>
+      </div>
+      <div class="point-card">
+        <div class="point-card-title">スケールアップ目安</div>
+        <ul>
+          <li>1名追加 → 年間利益 ×2</li>
+          <li>単価UP → 利益率が大幅改善</li>
+          <li>3名体制 → 大幅な利益増</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>クリーンビジネス</strong>　事業計画書（編集可能版）｜作成日：2026年5月28日　｜　本資料は社外秘です
+</footer>
+
+<script>
+  function fmt(n) {
+    return Math.round(n).toLocaleString('ja-JP') + '円';
+  }
+
+  function fmtShort(n) {
+    const abs = Math.abs(n);
+    if (abs >= 10000000) return (n / 10000000).toFixed(1) + '千万';
+    if (abs >= 1000000)  return (n / 10000).toFixed(0) + '万';
+    if (abs >= 10000)    return (n / 10000).toFixed(1) + '万';
+    return Math.round(n).toLocaleString() + '円';
+  }
+
+  function calculate() {
+    const unitPrice      = parseFloat(document.getElementById('unitPrice').value) || 0;
+    const workDays       = parseFloat(document.getElementById('workDays').value)  || 22;
+    const jobs1          = parseFloat(document.getElementById('jobs1').value)      || 1;
+    const jobs2          = parseFloat(document.getElementById('jobs2').value)      || 2;
+    const wage1          = parseFloat(document.getElementById('wage1').value)      || 0;
+    const wage2          = parseFloat(document.getElementById('wage2').value)      || 0;
+    const carYear        = parseFloat(document.getElementById('car').value)        || 0;
+    const toolsYear      = parseFloat(document.getElementById('tools').value)      || 0;
+    const parking        = parseFloat(document.getElementById('parking').value)    || 0;
+    const insuranceYear  = parseFloat(document.getElementById('insurance').value)  || 0;
+    const gas            = parseFloat(document.getElementById('gas').value)        || 0;
+    const monthlyParking = parseFloat(document.getElementById('monthlyParking').value) || 0;
+
+    const carMonth       = carYear / 12;
+    const toolsMonth     = toolsYear / 12;
+    const insuranceMonth = insuranceYear / 12;
+    const fixedCost      = -(carMonth + toolsMonth + parking + insuranceMonth + gas + monthlyParking);
+
+    // 月別計算
+    const months = [];
+    let cumulative = 0;
+    let annualSales = 0;
+
+    for (let i = 1; i <= 12; i++) {
+      const jobs  = i === 1 ? jobs1 : jobs2;
+      const wage  = i === 1 ? wage1 : wage2;
+      const sales = unitPrice * jobs * workDays;
+      const labor = -(wage * 8 * workDays);
+      const profit = sales + labor + fixedCost;
+      cumulative += profit;
+      annualSales += sales;
+
+      months.push({ i, jobs, wage, sales, labor, profit, cumulative });
+    }
+
+    // テーブル描画
+    const tbody = document.getElementById('monthTableBody');
+    tbody.innerHTML = '';
+
+    months.forEach(m => {
+      const margin = m.sales > 0 ? ((m.profit / m.sales) * 100).toFixed(1) + '%' : '—';
+      const phaseClass = m.i === 1 ? 'phase-1' : 'phase-2';
+      const tr = document.createElement('tr');
+      tr.className = phaseClass;
+      tr.innerHTML = `
+        <td class="month-label">${m.i}ヶ月目</td>
+        <td>${m.jobs}件/日</td>
+        <td>${m.sales.toLocaleString()}円</td>
+        <td class="negative">${m.labor.toLocaleString()}円</td>
+        <td class="negative">${Math.round(fixedCost).toLocaleString()}円</td>
+        <td class="${m.profit >= 0 ? 'positive' : 'negative'}">${Math.round(m.profit).toLocaleString()}円</td>
+        <td class="cumulative">${Math.round(m.cumulative).toLocaleString()}円</td>
+        <td>${margin}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    // 合計行
+    const annualProfit = cumulative;
+    const annualLabor = months.reduce((s, m) => s + m.labor, 0);
+    const annualFixed = fixedCost * 12;
+    const totalRow = document.createElement('tr');
+    totalRow.className = 'total-row';
+    totalRow.innerHTML = `
+      <td style="text-align:left;padding-left:14px;">年間合計</td>
+      <td>—</td>
+      <td>${annualSales.toLocaleString()}円</td>
+      <td>${Math.round(annualLabor).toLocaleString()}円</td>
+      <td>${Math.round(annualFixed).toLocaleString()}円</td>
+      <td>${Math.round(annualProfit).toLocaleString()}円</td>
+      <td>${Math.round(annualProfit).toLocaleString()}円</td>
+      <td>${annualSales > 0 ? ((annualProfit / annualSales) * 100).toFixed(1) + '%' : '—'}</td>
+    `;
+    tbody.appendChild(totalRow);
+
+    // KPI更新
+    const stableProfit = months[1].profit;
+    const stableSales  = months[1].sales;
+    const stableMargin = stableSales > 0 ? ((stableProfit / stableSales) * 100).toFixed(1) : '0.0';
+
+    document.getElementById('kpi-price').textContent   = unitPrice.toLocaleString() + '円';
+    document.getElementById('kpi-sales').textContent   = fmtShort(annualSales);
+    document.getElementById('kpi-profit').textContent  = fmtShort(annualProfit);
+    document.getElementById('kpi-monthly').textContent = fmtShort(stableProfit);
+    document.getElementById('kpi-margin').textContent  = stableMargin + '%';
+
+    // コスト内訳更新
+    const costGrid = document.getElementById('costGrid');
+    const costs = [
+      { name: '車両費（減価償却）', amount: -carMonth,       note: `年間 ${carYear.toLocaleString()}円`,   cls: 'red' },
+      { name: '道具・備品（減価償却）', amount: -toolsMonth, note: `年間 ${toolsYear.toLocaleString()}円`, cls: 'red' },
+      { name: '駐車場代',           amount: -parking,         note: `年間 ${(parking*12).toLocaleString()}円`, cls: '' },
+      { name: '車両保険',           amount: -insuranceMonth,  note: `年間 ${insuranceYear.toLocaleString()}円`, cls: 'orange' },
+      { name: 'ガソリン代',         amount: -gas,             note: `年間 ${(gas*12).toLocaleString()}円`, cls: 'orange' },
+      { name: '月極駐車場',         amount: -monthlyParking,  note: `年間 ${(monthlyParking*12).toLocaleString()}円`, cls: '' },
+    ];
+
+    costGrid.innerHTML = costs
+      .filter(c => c.amount !== 0)
+      .map(c => `
+        <div class="cost-card ${c.cls}">
+          <div class="cost-name">${c.name}</div>
+          <div class="cost-amount">${Math.round(c.amount).toLocaleString()}円/月</div>
+          <div class="cost-note">${c.note}</div>
+        </div>
+      `).join('');
+
+    if (costGrid.innerHTML === '') {
+      costGrid.innerHTML = '<div style="color:#aaa;font-size:13px;padding:12px;">固定費が設定されていません</div>';
+    }
+  }
+
+  // エンターキーでも再計算
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') calculate();
+  });
+
+  // 初回計算
+  calculate();
+</script>
+
+</body>
+</html>

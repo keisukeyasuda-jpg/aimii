@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>営業・研修フロー 社員マニュアル</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --navy:#0f2460; --yg:#2e7d32; --js:#1565c0;
+      --cl:#c62828; --sr:#00695c; --rl:#6a1b9a;
+    }
+    body { font-family:'Hiragino Kaku Gothic ProN','Hiragino Sans','Noto Sans JP',sans-serif; background:#f0f3f8; color:#1a1a2e; line-height:1.7; }
+
+    /* NAV */
+    .top-nav { position:sticky; top:0; z-index:100; background:var(--navy); display:flex; align-items:center; padding:0 20px; gap:2px; box-shadow:0 2px 8px rgba(0,0,0,0.25); overflow-x:auto; }
+    .nav-logo { font-size:13px; font-weight:800; color:#fff; white-space:nowrap; margin-right:10px; padding:14px 0; flex-shrink:0; }
+    .nav-btn { padding:12px 12px; font-size:11px; color:rgba(255,255,255,0.6); background:none; border:none; border-bottom:3px solid transparent; cursor:pointer; font-family:inherit; font-weight:600; white-space:nowrap; transition:all 0.2s; flex-shrink:0; }
+    .nav-btn:hover { color:#fff; }
+    .nav-btn.active { color:#fff; border-bottom-color:#4fc3f7; }
+    .nav-spacer { flex:1; min-width:8px; }
+    .nav-print { padding:6px 14px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); color:#fff; border-radius:6px; font-size:11px; cursor:pointer; font-family:inherit; flex-shrink:0; }
+    .nav-print:hover { background:rgba(255,255,255,0.22); }
+
+    /* FILTER BAR */
+    .filter-bar { background:#fff; border-bottom:1px solid #e0e6ef; padding:8px 24px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .filter-label { font-size:11px; color:#888; font-weight:700; letter-spacing:1px; flex-shrink:0; }
+    .actor-btn { padding:4px 12px; border-radius:20px; border:1.5px solid; font-size:11px; font-weight:700; cursor:pointer; font-family:inherit; transition:all 0.2s; background:#fff; }
+    .actor-btn.sel { color:#fff !important; }
+
+    /* HERO */
+    .hero { background:linear-gradient(135deg,#0f2460 0%,#1a2e6e 60%,#0d1b4a 100%); color:#fff; padding:36px 40px 32px; position:relative; overflow:hidden; }
+    .hero::before { content:''; position:absolute; top:-80px; right:-80px; width:360px; height:360px; background:rgba(255,255,255,0.03); border-radius:50%; }
+    .hero-badge { display:inline-block; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); border-radius:20px; padding:3px 14px; font-size:10px; letter-spacing:2px; color:#90caf9; margin-bottom:12px; }
+    .hero h1 { font-size:24px; font-weight:900; margin-bottom:6px; }
+    .hero-sub { font-size:13px; color:rgba(255,255,255,0.6); margin-bottom:24px; }
+    .hero-stats { display:flex; gap:28px; flex-wrap:wrap; }
+    .hstat-val { font-size:26px; font-weight:900; color:#4fc3f7; }
+    .hstat-lbl { font-size:11px; color:rgba(255,255,255,0.5); }
+
+    /* PROGRESS BAR */
+    .prog-bar-section { background:#fff; border-bottom:1px solid #e0e6ef; padding:12px 40px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+    .prog-label { font-size:11px; font-weight:700; color:#888; letter-spacing:1px; white-space:nowrap; }
+    .prog-bg { flex:1; min-width:160px; max-width:360px; height:10px; background:#f0f0f0; border-radius:10px; overflow:hidden; }
+    .prog-fill { height:100%; background:linear-gradient(90deg,#43a047,#66bb6a); border-radius:10px; transition:width 0.4s; }
+    .prog-text { font-size:13px; font-weight:700; color:#333; white-space:nowrap; }
+    .prog-dots { display:flex; gap:14px; flex-wrap:wrap; }
+    .pdot-item { display:flex; align-items:center; gap:5px; font-size:12px; color:#666; }
+    .pdot { width:9px; height:9px; border-radius:50%; }
+    .pdot.pending{background:#bdbdbd;} .pdot.progress{background:#fb8c00;} .pdot.done{background:#43a047;}
+    .pdot-count { font-weight:700; color:#333; }
+
+    /* OVERVIEW */
+    .ov-wrap { padding:24px 40px 0; }
+    .sec-title { font-size:11px; font-weight:700; letter-spacing:2px; color:#888; text-transform:uppercase; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+    .sec-title::after { content:''; flex:1; height:1px; background:#e0e6ef; }
+    .ov-grid { background:#fff; border-radius:12px; overflow:hidden; border:1px solid #e0e6ef; box-shadow:0 2px 8px rgba(0,0,0,0.05); overflow-x:auto; }
+    .ov-table { min-width:700px; width:100%; }
+    .ov-ph-row { display:grid; grid-template-columns:76px repeat(5,1fr); border-bottom:2px solid #e0e6ef; }
+    .ov-corner { background:#f7f9fc; }
+    .ov-ph-cell { padding:10px 6px; text-align:center; border-left:1px solid #e0e6ef; cursor:pointer; transition:filter 0.2s; }
+    .ov-ph-cell:hover { filter:brightness(0.95); }
+    .ov-ph-cell[data-p="1"]{background:#e3f2fd44;} .ov-ph-cell[data-p="2"]{background:#f3e5f544;}
+    .ov-ph-cell[data-p="3"]{background:#fff9c444;} .ov-ph-cell[data-p="4"]{background:#fce4ec44;}
+    .ov-ph-cell[data-p="5"]{background:#e8f5e944;}
+    .ov-ph-num { font-size:9px; font-weight:700; color:#888; display:block; }
+    .ov-ph-name { font-size:12px; font-weight:800; color:#1a1a2e; }
+    .ov-act-row { display:grid; grid-template-columns:76px repeat(5,1fr); border-bottom:1px solid #e0e6ef; }
+    .ov-act-row:last-child { border-bottom:none; }
+    .ov-act-lbl { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:10px 4px; font-size:11px; font-weight:800; color:#fff; min-height:58px; }
+    .ov-act-sub { font-size:9px; color:rgba(255,255,255,0.6); font-weight:400; }
+    .ov-lane { padding:6px; border-left:1px solid #e0e6ef; display:flex; flex-wrap:wrap; gap:4px; align-content:center; min-height:58px; }
+    .ov-bubble { display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; font-size:9px; font-weight:800; color:#fff; cursor:pointer; transition:transform 0.15s, opacity 0.2s; flex-shrink:0; }
+    .ov-bubble:hover { transform:scale(1.18); }
+    .ov-bubble.done { opacity:0.5; }
+    .ov-bubble.progress { box-shadow:0 0 0 2px #fb8c00; }
+
+    /* MAIN */
+    .main-wrap { padding:28px 40px 20px; max-width:1280px; }
+
+    /* PHASE SECTION */
+    .phase-sec { margin-bottom:44px; scroll-margin-top:52px; }
+    .phase-banner { padding:16px 24px; border-radius:12px 12px 0 0; display:flex; align-items:center; justify-content:space-between; }
+    .pb-left {}
+    .pb-phase-label { font-size:10px; font-weight:700; letter-spacing:2px; color:rgba(255,255,255,0.5); margin-bottom:3px; }
+    .pb-title { font-size:20px; font-weight:900; color:#fff; }
+    .pb-desc { font-size:12px; color:rgba(255,255,255,0.65); margin-top:2px; }
+    .pb-count { font-size:22px; font-weight:900; color:rgba(255,255,255,0.3); }
+
+    .p1-bg{background:linear-gradient(135deg,#1565c0,#1e88e5);}
+    .p2-bg{background:linear-gradient(135deg,#7b1fa2,#ab47bc);}
+    .p3-bg{background:linear-gradient(135deg,#e65100,#f4511e);}
+    .p4-bg{background:linear-gradient(135deg,#880e4f,#c2185b);}
+    .p5-bg{background:linear-gradient(135deg,#1b5e20,#2e7d32);}
+
+    .steps-wrap { background:#fff; border:1px solid #e0e6ef; border-top:none; border-radius:0 0 12px 12px; overflow:hidden; box-shadow:0 4px 14px rgba(0,0,0,0.06); }
+
+    /* STEP CARD */
+    .step-card { border-bottom:1px solid #edf1f7; transition:background 0.15s; }
+    .step-card:last-child { border-bottom:none; }
+    .step-card.hidden { display:none; }
+    .step-inner { padding:22px 26px; display:grid; grid-template-columns:190px 1fr; gap:24px; align-items:start; }
+
+    /* LEFT */
+    .step-left { display:flex; flex-direction:column; gap:10px; }
+    .step-nums { display:flex; gap:5px; flex-wrap:wrap; }
+    .snum { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:900; color:#fff; flex-shrink:0; }
+    .actor-badge { display:inline-flex; align-items:center; gap:5px; padding:5px 12px; border-radius:20px; font-size:11px; font-weight:700; color:#fff; width:fit-content; }
+    .actor-dot { width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,0.55); }
+    .step-flow { display:flex; align-items:center; gap:5px; font-size:11px; flex-wrap:wrap; }
+    .flow-from,.flow-to { padding:2px 8px; border-radius:4px; font-weight:700; font-size:11px; }
+    .flow-arr { color:#bbb; }
+
+    /* RIGHT */
+    .step-title { font-size:17px; font-weight:800; color:#1a1a2e; margin-bottom:14px; }
+    .body-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+    .step-sec { background:#f7f9fc; border-radius:8px; padding:12px 14px; }
+    .step-sec-lbl { font-size:9px; font-weight:800; letter-spacing:1.5px; color:#888; text-transform:uppercase; margin-bottom:7px; display:flex; align-items:center; gap:4px; }
+    .step-sec-body { font-size:13px; color:#444; line-height:1.7; }
+    .step-sec-body ul { list-style:none; }
+    .step-sec-body ul li { padding:2px 0 2px 13px; position:relative; font-size:13px; }
+    .step-sec-body ul li::before { content:'•'; position:absolute; left:0; color:#bbb; }
+
+    /* NOTE */
+    .note-box { background:#fff8e1; border:1px solid #ffe082; border-left:3px solid #ffb300; border-radius:6px; padding:10px 14px; font-size:12px; color:#5d4037; line-height:1.6; display:flex; gap:8px; align-items:flex-start; margin-top:12px; }
+
+    /* CHECKLIST */
+    .checklist-sec { background:#f0fdf4; border-radius:8px; padding:12px 14px; margin-top:12px; }
+    .checklist-lbl { font-size:9px; font-weight:800; letter-spacing:1.5px; color:#2e7d32; text-transform:uppercase; margin-bottom:7px; }
+    .checklist { list-style:none; }
+    .checklist li { display:flex; align-items:flex-start; gap:8px; padding:4px; border-radius:4px; cursor:pointer; transition:background 0.12s; }
+    .checklist li:hover { background:rgba(0,0,0,0.03); }
+    .chk-box { width:16px; height:16px; border:2px solid #ccc; border-radius:4px; flex-shrink:0; margin-top:2px; display:flex; align-items:center; justify-content:center; transition:all 0.18s; background:#fff; }
+    .chk-box.checked { background:#43a047; border-color:#43a047; }
+    .chk-box.checked::after { content:'✓'; font-size:10px; color:#fff; font-weight:900; }
+    .chk-txt { font-size:13px; color:#444; line-height:1.5; transition:color 0.2s; }
+    .chk-txt.done { color:#aaa; text-decoration:line-through; }
+
+    /* STATUS */
+    .status-row { display:flex; gap:6px; margin-top:14px; padding-top:14px; border-top:1px solid #edf1f7; }
+    .stbtn { flex:1; padding:7px 4px; border-radius:8px; border:1.5px solid #e0e0e0; font-size:11px; font-weight:700; cursor:pointer; font-family:inherit; color:#888; background:#f5f5f5; transition:all 0.18s; }
+    .stbtn:hover { background:#eee; }
+    .stbtn.s-pending  { background:#f5f5f5; border-color:#9e9e9e; color:#444; }
+    .stbtn.s-progress { background:#fff3e0; border-color:#fb8c00; color:#e65100; }
+    .stbtn.s-done     { background:#e8f5e9; border-color:#43a047; color:#2e7d32; }
+
+    /* ROLES */
+    .roles-wrap { padding:0 40px 48px; }
+    .roles-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+    .role-card { background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.06); border:1px solid #e0e6ef; }
+    .role-head { padding:16px 18px; color:#fff; }
+    .role-name { font-size:15px; font-weight:800; }
+    .role-sub2 { font-size:10px; color:rgba(255,255,255,0.6); margin-top:2px; }
+    .role-body { padding:14px 18px; }
+    .role-desc { font-size:12px; color:#555; line-height:1.65; margin-bottom:8px; }
+    .role-tags { display:flex; flex-wrap:wrap; gap:4px; }
+    .role-tag { background:#f0f3f8; border-radius:4px; padding:2px 7px; font-size:10px; color:#666; font-weight:600; }
+
+    /* RESPONSIVE */
+    @media(max-width:820px) {
+      .hero { padding:24px 20px; }
+      .ov-wrap { padding:16px 16px 0; }
+      .main-wrap { padding:20px 16px; }
+      .roles-wrap { padding:0 16px 32px; }
+      .prog-bar-section { padding:12px 20px; }
+      .filter-bar { padding:8px 16px; }
+      .step-inner { grid-template-columns:1fr; gap:14px; }
+    }
+
+    /* PRINT */
+    @media print {
+      .top-nav, .filter-bar, .prog-bar-section, .ov-wrap, .nav-print { display:none !important; }
+      .phase-sec { page-break-inside:avoid; margin-bottom:24px; }
+      .step-card { page-break-inside:avoid; }
+      .hero, .phase-banner { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+      .main-wrap { padding:0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="top-nav">
+  <div class="nav-logo">営業・研修フロー マニュアル</div>
+  <button class="nav-btn active" onclick="goTo('overview',this)">全体図</button>
+  <button class="nav-btn" onclick="goTo('p1',this)">① 受注前</button>
+  <button class="nav-btn" onclick="goTo('p2',this)">② 受注後</button>
+  <button class="nav-btn" onclick="goTo('p3',this)">③ 研修準備</button>
+  <button class="nav-btn" onclick="goTo('p4',this)">④ 研修中</button>
+  <button class="nav-btn" onclick="goTo('p5',this)">⑤ 研修後</button>
+  <button class="nav-btn" onclick="goTo('roles',this)">役割一覧</button>
+  <div class="nav-spacer"></div>
+  <button class="nav-print" onclick="window.print()">印刷</button>
+</nav>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <span class="filter-label">役割フィルター：</span>
+  <button class="actor-btn sel" data-actor="all"
+    style="border-color:var(--navy);color:var(--navy);background:#e8edf7;"
+    onclick="actorFilter('all',this)">全員</button>
+  <button class="actor-btn" data-actor="yg"
+    style="border-color:var(--yg);color:var(--yg);"
+    onclick="actorFilter('yg',this)">YG（営業）</button>
+  <button class="actor-btn" data-actor="js"
+    style="border-color:var(--js);color:var(--js);"
+    onclick="actorFilter('js',this)">JS（研修社）</button>
+  <button class="actor-btn" data-actor="cl"
+    style="border-color:var(--cl);color:var(--cl);"
+    onclick="actorFilter('cl',this)">顧客</button>
+  <button class="actor-btn" data-actor="sr"
+    style="border-color:var(--sr);color:var(--sr);"
+    onclick="actorFilter('sr',this)">社労士</button>
+  <button class="actor-btn" data-actor="rl"
+    style="border-color:var(--rl);color:var(--rl);"
+    onclick="actorFilter('rl',this)">労働局</button>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-badge">EMPLOYEE MANUAL</div>
+  <h1>営業・研修フロー　社員マニュアル</h1>
+  <p class="hero-sub">受注から助成金受領まで、全担当者の作業手順・役割・チェックリストを網羅したガイドです。</p>
+  <div class="hero-stats">
+    <div><div class="hstat-val">22</div><div class="hstat-lbl">総ステップ数</div></div>
+    <div><div class="hstat-val">5</div><div class="hstat-lbl">フェーズ</div></div>
+    <div><div class="hstat-val">5</div><div class="hstat-lbl">関係者</div></div>
+  </div>
+</header>
+
+<!-- PROGRESS -->
+<div class="prog-bar-section">
+  <span class="prog-label">全体進捗</span>
+  <div class="prog-bg"><div class="prog-fill" id="pFill" style="width:0%"></div></div>
+  <span class="prog-text" id="pText">0 / 22 完了</span>
+  <div class="prog-dots">
+    <div class="pdot-item"><div class="pdot pending"></div>未着手&nbsp;<span class="pdot-count" id="cP">22</span></div>
+    <div class="pdot-item"><div class="pdot progress"></div>進行中&nbsp;<span class="pdot-count" id="cI">0</span></div>
+    <div class="pdot-item"><div class="pdot done"></div>完了&nbsp;<span class="pdot-count" id="cD">0</span></div>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<div class="ov-wrap" id="overview">
+  <div class="sec-title">フロー全体図　（ステップをクリックすると詳細へジャンプ）</div>
+  <div class="ov-grid"><div id="ovTable"></div></div>
+</div>
+
+<!-- MAIN -->
+<div class="main-wrap" id="mainWrap"></div>
+
+<!-- ROLES -->
+<div class="roles-wrap" id="roles">
+  <div class="sec-title" style="margin-bottom:16px;">関係者の役割</div>
+  <div class="roles-grid">
+    <div class="role-card">
+      <div class="role-head" style="background:var(--yg);">
+        <div class="role-name">YG（ヤスダグループ）</div>
+        <div class="role-sub2">営業担当</div>
+      </div>
+      <div class="role-body">
+        <div class="role-desc">顧客との窓口を担い、商談・ヒアリングからアフターフォローまで一貫して担当。社労士との橋渡し役も務める。</div>
+        <div class="role-tags"><span class="role-tag">フェーズ①</span><span class="role-tag">フェーズ②</span><span class="role-tag">フェーズ③</span><span class="role-tag">フェーズ⑤</span></div>
+      </div>
+    </div>
+    <div class="role-card">
+      <div class="role-head" style="background:var(--js);">
+        <div class="role-name">JS（研修社）</div>
+        <div class="role-sub2">研修実施・契約管理</div>
+      </div>
+      <div class="role-body">
+        <div class="role-desc">契約書の作成・クラウドサイン管理、研修の実施、請求・入金・手数料振込を担当する。</div>
+        <div class="role-tags"><span class="role-tag">フェーズ②</span></div>
+      </div>
+    </div>
+    <div class="role-card">
+      <div class="role-head" style="background:var(--cl);">
+        <div class="role-name">顧客（CL）</div>
+        <div class="role-sub2">研修受講企業</div>
+      </div>
+      <div class="role-body">
+        <div class="role-desc">情報提供・契約締結・研修費支払い・社労士への書類依頼など、各フェーズで必要なアクションを実施する。</div>
+        <div class="role-tags"><span class="role-tag">フェーズ②</span><span class="role-tag">フェーズ③</span></div>
+      </div>
+    </div>
+    <div class="role-card">
+      <div class="role-head" style="background:var(--sr);">
+        <div class="role-name">社労士</div>
+        <div class="role-sub2">助成金申請サポート</div>
+      </div>
+      <div class="role-body">
+        <div class="role-desc">訓練計画届の作成・申請から修了証の交付、助成金申請まで、行政対応を専門的に担当する。</div>
+        <div class="role-tags"><span class="role-tag">フェーズ③</span><span class="role-tag">フェーズ④</span><span class="role-tag">フェーズ⑤</span></div>
+      </div>
+    </div>
+    <div class="role-card">
+      <div class="role-head" style="background:var(--rl);">
+        <div class="role-name">労働局</div>
+        <div class="role-sub2">行政機関</div>
+      </div>
+      <div class="role-body">
+        <div class="role-desc">訓練計画届の受理・印鑑交付、および助成金の審査・支給を担当する行政機関。</div>
+        <div class="role-tags"><span class="role-tag">フェーズ③</span><span class="role-tag">フェーズ⑤</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PHASES = [
+  {id:1,key:'p1',label:'フェーズ①',name:'受注前',  desc:'顧客との初回接触から情報収集まで', bg:'p1-bg'},
+  {id:2,key:'p2',label:'フェーズ②',name:'受注後',  desc:'契約締結・研修費支払い完了まで',   bg:'p2-bg'},
+  {id:3,key:'p3',label:'フェーズ③',name:'研修準備',desc:'社労士連携・計画届・日程確定まで', bg:'p3-bg'},
+  {id:4,key:'p4',label:'フェーズ④',name:'研修中',  desc:'研修実施中の進捗管理・フォロー',   bg:'p4-bg'},
+  {id:5,key:'p5',label:'フェーズ⑤',name:'研修後',  desc:'修了証交付・助成金申請・受領フォロー',bg:'p5-bg'},
+];
+const ACTORS = [
+  {id:'yg',name:'YG',  sub:'（営業）',  color:'#2e7d32'},
+  {id:'js',name:'JS',  sub:'（研修社）',color:'#1565c0'},
+  {id:'cl',name:'顧客',sub:'（CL）',   color:'#c62828'},
+  {id:'sr',name:'社労士',sub:'',       color:'#00695c'},
+  {id:'rl',name:'労働局',sub:'',       color:'#6a1b9a'},
+];
+const ACTOR_COL = {yg:'#2e7d32',js:'#1565c0',cl:'#c62828',sr:'#00695c',rl:'#6a1b9a'};
+const ACTOR_LIGHT= {yg:'#e8f5e9',js:'#e3f2fd',cl:'#ffebee',sr:'#e0f2f1',rl:'#f3e5f5'};
+
+const STEPS = [
+  {id:'s01',nums:['①','②'],actor:'yg',phase:1,
+   title:'アポ取り・商談',
+   from:'YG（営業）',to:'顧客',
+   desc:'顧客へのアポイントメントを取得し、研修サービスの内容・費用・スケジュールについて初回商談を行います。顧客の課題とニーズを丁寧に引き出すことが重要です。',
+   prep:['サービス説明資料','料金表・プラン一覧','会社案内・導入実績'],
+   checks:['アポイント日時を確定した','サービス資料を準備した','商談を実施した','顧客のニーズ・課題をメモした','次ステップ（③ヒアリング）の案内をした'],
+   note:'',status:'pending'},
+  {id:'s03',nums:['③'],actor:'yg',phase:1,
+   title:'必要情報ヒアリング',
+   from:'YG（営業）',to:'顧客',
+   desc:'研修実施に必要な詳細情報を顧客からヒアリングします。会社概要・受講者情報・現状課題・予算感を把握し、JSへの情報共有に備えます。',
+   prep:['ヒアリングシート','メモ・記録ツール'],
+   checks:['会社名・担当者情報を取得した','受講人数・対象者を確認した','研修目標・現状課題を把握した','希望スケジュール・予算を確認した','情報をシートにまとめた'],
+   note:'',status:'pending'},
+  {id:'s04',nums:['④','⑤'],actor:'yg',phase:2,
+   title:'申込フォーム・顧客情報回収',
+   from:'YG（営業）',to:'顧客',
+   desc:'申込フォームを顧客に送付し、契約・請求に必要な情報を回収します。回収した情報はJSへ共有します。',
+   prep:['申込フォームURL（またはPDF）'],
+   checks:['申込フォームを顧客に送付した','会社名・法人番号を取得した','担当者氏名・連絡先を取得した','請求先情報を取得した','受講者リストを取得した','情報をJSに共有した'],
+   note:'',status:'pending'},
+  {id:'s06',nums:['⑥'],actor:'yg',phase:2,
+   title:'契約書/請求書依頼',
+   from:'YG（営業）',to:'JS（研修社）',
+   desc:'収集した顧客情報をJSに共有し、契約書・請求書の作成・送付を依頼します。研修内容・金額・開始予定日を明確に伝えてください。',
+   prep:['顧客情報一覧','研修内容・金額の確認'],
+   checks:['顧客情報をJSに共有した','研修内容・金額をJSに確認した','JSが依頼を受け取ったことを確認した'],
+   note:'',status:'pending'},
+  {id:'s07a',nums:['⑦'],actor:'js',phase:2,
+   title:'ドラフト送付・リーガルチェック',
+   from:'JS（研修社）',to:'顧客',
+   desc:'契約書のドラフトを顧客に送付し、JS・顧客双方でリーガルチェックを行います。修正があれば対応して最終版を確定してください。',
+   prep:['契約書テンプレート','顧客情報','研修内容・金額確認'],
+   checks:['契約書ドラフトを作成した','JS側のリーガルチェックが完了した','顧客にドラフトを送付した','顧客側のリーガルチェックが完了した','修正対応が完了した'],
+   note:'JS＆顧客：双方のリーガルチェックで契約書の内容を必ず確認してください。',status:'pending'},
+  {id:'s07b',nums:['⑦'],actor:'js',phase:2,
+   title:'クラウドサイン送付',
+   from:'JS（研修社）',to:'顧客',
+   desc:'リーガルチェック完了後、クラウドサインで電子契約書を顧客に送付します。送付完了後はYGにも連絡してください。',
+   prep:['クラウドサインアカウント','最終版の契約書'],
+   checks:['クラウドサインでドキュメントを作成した','顧客メールアドレスを入力した','電子契約書を送付した','YGに送付完了を連絡した'],
+   note:'',status:'pending'},
+  {id:'s07c',nums:['⑦'],actor:'js',phase:2,
+   title:'締結確認・書類管理',
+   from:'JS',to:'YG（営業）',
+   desc:'顧客の署名完了後、締結状況をYGに報告し、契約書類を所定フォルダに保管します。',
+   prep:['書類管理フォルダ'],
+   checks:['顧客の署名完了を確認した','締結状況をYGに連絡した','契約書類を所定フォルダに保管した'],
+   note:'',status:'pending'},
+  {id:'s07d',nums:['⑦'],actor:'cl',phase:2,
+   title:'契約書署名',
+   from:'顧客',to:'JS（研修社）',
+   desc:'JSからクラウドサインのメールが届いたら、内容を確認し電子署名を行います。不明点はYGまたはJSに確認してください。',
+   prep:['クラウドサインのメール確認','契約内容の事前確認'],
+   checks:['クラウドサインのメールを受け取った','契約内容を確認した','電子署名を完了した'],
+   note:'',status:'pending'},
+  {id:'s08',nums:['⑧'],actor:'yg',phase:2,
+   title:'締結確認',
+   from:'YG / JS',to:'顧客',
+   desc:'YGとJSが協力して顧客との契約締結が完了したことを確認・連絡します。締結書類は必ず保管してください。',
+   prep:[],
+   checks:['JSから署名完了の通知を受け取った','顧客に締結完了の連絡をした','JSが書類を保管したことを確認した'],
+   note:'',status:'pending'},
+  {id:'s09',nums:['⑨'],actor:'cl',phase:2,
+   title:'研修費支払い',
+   from:'顧客',to:'JS（研修社）',
+   desc:'JSから届いた請求書の内容を確認し、指定の方法で研修費を支払います。入金後はJSに確認連絡を行ってください。',
+   prep:['請求書','振込先口座情報'],
+   checks:['請求書を受け取った','金額・振込先を確認した','支払い処理を完了した','JSに入金連絡をした'],
+   note:'',status:'pending'},
+  {id:'s10',nums:['⑩'],actor:'js',phase:2,
+   title:'手数料振込・領収書送付',
+   from:'JS（研修社）',to:'YG / 顧客',
+   desc:'入金確認後、YGへ紹介手数料を振り込みます。顧客には領収書を送付します。',
+   prep:['YGの振込先情報','領収書テンプレート'],
+   checks:['顧客からの入金を確認した','YGへ手数料を振り込んだ','顧客へ領収書を送付した'],
+   note:'',status:'pending'},
+  {id:'s11',nums:['⑪'],actor:'yg',phase:3,
+   title:'社労士紹介',
+   from:'YG（営業）',to:'顧客＋社労士',
+   desc:'顧客と提携先の社労士を引き合わせます。助成金申請に向けたサポート内容を説明し、三者でのキックオフを行います。',
+   prep:['社労士の連絡先情報','助成金制度の説明資料'],
+   checks:['社労士に顧客情報を共有した','三者キックオフMTGを実施した','GビズIDの取得を顧客に案内した','今後のスケジュールを共有した'],
+   note:'助成金申請にはGビズIDが必要です。取得に時間がかかる場合があるため早めに案内してください。',status:'pending'},
+  {id:'s12',nums:['⑫'],actor:'cl',phase:3,
+   title:'計画届依頼',
+   from:'顧客',to:'社労士',
+   desc:'社労士に訓練計画届の作成・申請を正式に依頼します。会社情報・受講者情報・研修内容など必要書類を準備して渡してください。',
+   prep:['会社情報（登記簿謄本等）','受講者リスト','研修内容・スケジュール'],
+   checks:['社労士に計画届作成を依頼した','必要書類を社労士に渡した','作成・申請スケジュールを確認した'],
+   note:'',status:'pending'},
+  {id:'s13',nums:['⑬'],actor:'sr',phase:3,
+   title:'計画届作成',
+   from:'社労士',to:'顧客（内容確認）',
+   desc:'顧客から受け取った情報をもとに訓練計画届を作成します。内容に誤りがないか顧客に確認してもらってから申請に進んでください。',
+   prep:['顧客から受領した書類一式','訓練計画届様式'],
+   checks:['必要情報・書類を取得した','訓練計画届を作成した','顧客に内容確認してもらった','修正対応が完了した'],
+   note:'',status:'pending'},
+  {id:'s14',nums:['⑭'],actor:'sr',phase:3,
+   title:'計画届申請',
+   from:'社労士',to:'労働局',
+   desc:'作成した訓練計画届を労働局に提出します。研修開始日の1ヶ月前までに申請が必要です。受付番号を必ず取得してください。',
+   prep:['訓練計画届（確定版）','添付書類一式'],
+   checks:['申請期限（研修開始1ヶ月前）を確認した','労働局に提出した','受付番号を取得した','顧客・YGに申請完了を連絡した'],
+   note:'研修開始日の1ヶ月前までに申請しないと助成金対象外になる可能性があります。期限管理に注意してください。',status:'pending'},
+  {id:'s15',nums:['⑮'],actor:'rl',phase:3,
+   title:'印鑑交付',
+   from:'労働局',to:'社労士',
+   desc:'労働局が訓練計画届を審査・受理し、受付印を交付します。印鑑が交付されたら計画届は正式に受理されたことになります。',
+   prep:[],
+   checks:['労働局から受付印の交付を確認した','受理済み書類を保管した'],
+   note:'',status:'pending'},
+  {id:'s16',nums:['⑯'],actor:'yg',phase:3,
+   title:'日程調整MTG',
+   from:'YG（営業）',to:'顧客',
+   desc:'研修スケジュール（全12回）の日程調整ミーティングを実施します。顧客・JS・講師全員の日程を合わせカレンダーに登録してください。',
+   prep:['カレンダーツール（Googleカレンダー等）','12回分の候補日リスト'],
+   checks:['日程調整MTGを実施した','全12回の研修日程を確定した','カレンダーにイベント登録した','顧客・JS・講師に日程を共有した'],
+   note:'カレンダーツールを活用して全参加者に日程を共有してください。',status:'pending'},
+  {id:'s17',nums:['⑰'],actor:'sr',phase:4,
+   title:'レポート送付',
+   from:'社労士',to:'顧客',
+   desc:'研修の進捗状況レポートを作成し顧客に送付します。受講状況・出席率・進捗を明確にまとめてください。',
+   prep:['受講記録・出席簿','レポートテンプレート'],
+   checks:['受講記録・出席記録を収集した','進捗レポートを作成した','顧客にレポートを送付した','顧客から受領確認を得た'],
+   note:'',status:'pending'},
+  {id:'s18',nums:['⑱','⑲'],actor:'sr',phase:4,
+   title:'経過MTG ①②',
+   from:'社労士',to:'顧客',
+   desc:'研修中に経過確認ミーティングを2回（⑱・⑲）実施します。受講状況・課題の把握・助成金申請の準備状況を確認し議事録を残してください。',
+   prep:['出席記録','経過報告資料','助成金申請準備確認リスト'],
+   checks:['第1回経過MTG（⑱）を実施した','第1回の議事録を記録した','第2回経過MTG（⑲）を実施した','第2回の議事録を記録した','助成金申請準備状況を確認した'],
+   note:'',status:'pending'},
+  {id:'s20',nums:['⑳'],actor:'sr',phase:5,
+   title:'修了証お渡し',
+   from:'社労士',to:'顧客',
+   desc:'全研修（12回）修了後、修了証を顧客に手渡します。修了記録を保管し、助成金申請書類として活用します。',
+   prep:['修了証（全受講者分）','修了記録'],
+   checks:['全12回の研修が修了した','全受講者分の修了証を準備した','顧客に修了証を手渡した','修了記録を保管した'],
+   note:'',status:'pending'},
+  {id:'s21',nums:['㉑'],actor:'sr',phase:5,
+   title:'助成金申請',
+   from:'社労士',to:'労働局',
+   desc:'修了後、支給申請書を作成して労働局に助成金を申請します。修了日から2ヶ月以内に申請が必要です。申請完了後は顧客・YGに報告してください。',
+   prep:['支給申請書様式','受講記録・出席簿','修了証コピー','研修費用領収書'],
+   checks:['申請期限（修了日から2ヶ月以内）を確認した','支給申請書を作成した','必要書類を全て揃えた','労働局に申請を完了した','受付番号を取得した','顧客・YGに申請完了を報告した'],
+   note:'研修修了日から2ヶ月以内に申請しないと助成金が受け取れません。期限管理が最重要です。',status:'pending'},
+  {id:'s22',nums:['㉒'],actor:'yg',phase:5,
+   title:'助成金受領フォロー',
+   from:'YG（営業）',to:'顧客',
+   desc:'顧客が助成金を受け取れるようフォローします。受領に問題がある場合は社労士と連携して対応し、受領完了まで伴走します。',
+   prep:['助成金申請の受付番号','社労士の連絡先'],
+   checks:['顧客に助成金受領状況を確認した','入金があった場合は受領完了を記録した','問題があれば社労士に連絡した','最終的な受領完了を顧客から確認した'],
+   note:'',status:'pending'},
+];
+
+// --- State ---
+const checks = {};
+let curActor = 'all';
+
+// Load localStorage
+(function(){
+  try {
+    const s = localStorage.getItem('manual_v2_steps');
+    if(s){ const arr=JSON.parse(s); arr.forEach(x=>{const st=STEPS.find(t=>t.id===x.id);if(st)st.status=x.status;}); }
+    const c = localStorage.getItem('manual_v2_checks');
+    if(c){ Object.assign(checks, JSON.parse(c)); }
+  } catch(e){}
+})();
+
+function persist(){
+  localStorage.setItem('manual_v2_steps', JSON.stringify(STEPS.map(s=>({id:s.id,status:s.status}))));
+  localStorage.setItem('manual_v2_checks', JSON.stringify(checks));
+}
+
+// --- Build overview grid ---
+function buildOverview(){
+  const t = document.getElementById('ovTable');
+  // Phase header
+  let html = '<div class="ov-ph-row"><div class="ov-corner"></div>';
+  PHASES.forEach(p=>{ html+=`<div class="ov-ph-cell" data-p="${p.id}" onclick="filterPhase(${p.id})"><span class="ov-ph-num">${p.label}</span><span class="ov-ph-name">${p.name}</span></div>`; });
+  html += '</div>';
+  // Actor rows
+  ACTORS.forEach(a=>{
+    html += `<div class="ov-act-row"><div class="ov-act-lbl" style="background:${a.color}">${a.name}${a.sub?`<span class="ov-act-sub">${a.sub}</span>`:''}</div>`;
+    PHASES.forEach(p=>{
+      html += `<div class="ov-lane" style="background:${p.id===1?'#e3f2fd22':p.id===2?'#f3e5f522':p.id===3?'#fff9c422':p.id===4?'#fce4ec22':'#e8f5e922'}">`;
+      STEPS.filter(s=>s.actor===a.id&&s.phase===p.id).forEach(s=>{
+        const cls = s.status==='done'?'done':s.status==='progress'?'progress':'';
+        html += `<div class="ov-bubble ${cls}" style="background:${a.color}" title="${s.title}" onclick="jumpTo('${s.id}')">${s.nums[0]}</div>`;
+        if(s.nums[1]) html += `<div class="ov-bubble ${cls}" style="background:${a.color}" title="${s.title}" onclick="jumpTo('${s.id}')">${s.nums[1]}</div>`;
+      });
+      html += '</div>';
+    });
+    html += '</div>';
+  });
+  t.innerHTML = html;
+}
+
+function jumpTo(id){
+  document.getElementById('card-'+id)?.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function filterPhase(pid){
+  actorFilter('all', document.querySelector('[data-actor="all"]'));
+  document.getElementById('p'+pid)?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// --- Build main content ---
+function buildMain(){
+  const wrap = document.getElementById('mainWrap');
+  wrap.innerHTML = '';
+  PHASES.forEach(ph=>{
+    const phSteps = STEPS.filter(s=>s.phase===ph.id);
+    const sec = document.createElement('section');
+    sec.className = 'phase-sec';
+    sec.id = ph.key;
+    sec.innerHTML = `
+      <div class="phase-banner ${ph.bg}">
+        <div class="pb-left">
+          <div class="pb-phase-label">${ph.label}</div>
+          <div class="pb-title">${ph.name}</div>
+          <div class="pb-desc">${ph.desc}</div>
+        </div>
+        <div class="pb-count">${phSteps.length}</div>
+      </div>
+      <div class="steps-wrap" id="sw-${ph.id}"></div>`;
+    wrap.appendChild(sec);
+    const sw = sec.querySelector('.steps-wrap');
+    phSteps.forEach(s=> sw.appendChild(makeCard(s)));
+  });
+}
+
+function makeCard(step){
+  const col  = ACTOR_COL[step.actor];
+  const lCol = ACTOR_LIGHT[step.actor];
+  const act  = ACTORS.find(a=>a.id===step.actor);
+
+  const numsH = step.nums.map(n=>`<div class="snum" style="background:${col}">${n}</div>`).join('');
+  const prepH = step.prep.length
+    ? `<div class="step-sec"><div class="step-sec-lbl">📎 準備するもの</div><div class="step-sec-body"><ul>${step.prep.map(p=>`<li>${p}</li>`).join('')}</ul></div></div>`
+    : '';
+
+  const clH = step.checks.map((item,i)=>{
+    const key=`${step.id}_${i}`;
+    const chk=checks[key]?'checked':'';
+    const done=checks[key]?'done':'';
+    return `<li onclick="toggleChk('${step.id}',${i})"><div class="chk-box ${chk}" id="cb-${step.id}-${i}"></div><span class="chk-txt ${done}" id="ct-${step.id}-${i}">${item}</span></li>`;
+  }).join('');
+
+  const noteH = step.note
+    ? `<div class="note-box"><span>⚠️</span><span>${step.note}</span></div>`
+    : '';
+
+  const sc = {pending:'s-pending',progress:'s-progress',done:'s-done'};
+
+  const div = document.createElement('div');
+  div.className = `step-card actor-${step.actor}`;
+  div.id = `card-${step.id}`;
+  div.innerHTML = `
+    <div class="step-inner">
+      <div class="step-left">
+        <div class="step-nums">${numsH}</div>
+        <div class="actor-badge" style="background:${col}"><div class="actor-dot"></div>${act.name}${act.sub}</div>
+        <div class="step-flow">
+          <span class="flow-from" style="background:${lCol};color:${col};">${step.from}</span>
+          <span class="flow-arr">→</span>
+          <span class="flow-to" style="background:#f5f5f5;color:#555;">${step.to}</span>
+        </div>
+      </div>
+      <div>
+        <div class="step-title">${step.title}</div>
+        <div class="body-grid">
+          <div class="step-sec"><div class="step-sec-lbl">📋 この手順でやること</div><div class="step-sec-body">${step.desc}</div></div>
+          ${prepH}
+        </div>
+        ${noteH}
+        <div class="checklist-sec">
+          <div class="checklist-lbl">✅ チェックリスト</div>
+          <ul class="checklist">${clH}</ul>
+        </div>
+        <div class="status-row">
+          <button class="stbtn ${step.status==='pending'?'s-pending':''}"  id="sb-p-${step.id}"  onclick="setStatus('${step.id}','pending')">未着手</button>
+          <button class="stbtn ${step.status==='progress'?'s-progress':''}" id="sb-i-${step.id}" onclick="setStatus('${step.id}','progress')">進行中</button>
+          <button class="stbtn ${step.status==='done'?'s-done':''}"   id="sb-d-${step.id}"  onclick="setStatus('${step.id}','done')">完了</button>
+        </div>
+      </div>
+    </div>`;
+  return div;
+}
+
+// --- Interactions ---
+function toggleChk(sid,idx){
+  const key=`${sid}_${idx}`;
+  checks[key]=!checks[key];
+  document.getElementById(`cb-${sid}-${idx}`).className='chk-box'+(checks[key]?' checked':'');
+  document.getElementById(`ct-${sid}-${idx}`).className='chk-txt'+(checks[key]?' done':'');
+  persist();
+}
+
+function setStatus(sid,status){
+  const s=STEPS.find(x=>x.id===sid); if(!s) return;
+  s.status=status;
+  ['p','i','d'].forEach((k,i)=>{
+    const st=['pending','progress','done'][i];
+    const btn=document.getElementById(`sb-${k}-${sid}`);
+    if(btn) btn.className='stbtn'+(status===st?' s-'+st:'');
+  });
+  updateProgress();
+  buildOverview();
+  persist();
+}
+
+function actorFilter(actor, btn){
+  curActor=actor;
+  document.querySelectorAll('.actor-btn').forEach(b=>{
+    const a=b.dataset.actor;
+    const col=a==='all'?'var(--navy)':ACTOR_COL[a]||'#333';
+    b.style.background='#fff'; b.style.color=col; b.classList.remove('sel');
+  });
+  btn.style.background=actor==='all'?'#e8edf7':ACTOR_LIGHT[actor]||'#f0f3f8';
+  btn.classList.add('sel');
+  document.querySelectorAll('.step-card').forEach(card=>{
+    card.classList.toggle('hidden', actor!=='all' && !card.classList.contains('actor-'+actor));
+  });
+  document.querySelectorAll('.phase-sec').forEach(sec=>{
+    const vis=sec.querySelectorAll('.step-card:not(.hidden)').length;
+    sec.style.display=vis===0?'none':'';
+  });
+}
+
+function goTo(id, btn){
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function updateProgress(){
+  const tot=STEPS.length;
+  const done=STEPS.filter(s=>s.status==='done').length;
+  const prog=STEPS.filter(s=>s.status==='progress').length;
+  const pend=STEPS.filter(s=>s.status==='pending').length;
+  document.getElementById('pFill').style.width=`${(done/tot*100).toFixed(1)}%`;
+  document.getElementById('pText').textContent=`${done} / ${tot} 完了`;
+  document.getElementById('cP').textContent=pend;
+  document.getElementById('cI').textContent=prog;
+  document.getElementById('cD').textContent=done;
+}
+
+// Scroll spy
+window.addEventListener('scroll',()=>{
+  const ids=['overview','p1','p2','p3','p4','p5','roles'];
+  let cur='overview';
+  ids.forEach(id=>{ const el=document.getElementById(id); if(el&&el.getBoundingClientRect().top<80) cur=id; });
+  document.querySelectorAll('.nav-btn').forEach((b,i)=>{
+    b.classList.toggle('active', ids[i]===cur);
+  });
+},{ passive:true });
+
+// Init
+buildOverview();
+buildMain();
+updateProgress();
+</script>
+</body>
+</html>

@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>業務別AI研修塾 事業計画書</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+      background: #f0f3f8;
+      color: #1a1a2e;
+      line-height: 1.7;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
+      color: #fff;
+      padding: 44px 40px 36px;
+      position: relative; overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute; top: -80px; right: -80px;
+      width: 320px; height: 320px; border-radius: 50%;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 4px 16px; font-size: 11px; letter-spacing: 2px;
+      margin-bottom: 14px; color: #a8d8f0;
+    }
+
+    header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+    header .sub { font-size: 14px; color: rgba(255,255,255,0.6); }
+
+    main { max-width: 980px; margin: 0 auto; padding: 36px 24px 80px; }
+
+    /* ===== 入力パネル ===== */
+    .input-panel {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      margin-bottom: 36px;
+      overflow: hidden;
+      border: 2px solid #0f3460;
+    }
+
+    .panel-header {
+      background: #0f3460; color: #fff;
+      padding: 14px 24px;
+      font-size: 15px; font-weight: 700;
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .input-group {
+      padding: 20px 22px;
+      border-right: 1px solid #eee;
+      border-bottom: 1px solid #eee;
+    }
+
+    .input-group-title {
+      font-size: 11px; color: #0f3460; font-weight: 700;
+      letter-spacing: 1px; margin-bottom: 14px;
+      padding-bottom: 6px; border-bottom: 1px solid #e8edf3;
+    }
+
+    .field { margin-bottom: 12px; }
+
+    .field label {
+      display: block; font-size: 12px; color: #666; margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%; padding: 8px 12px;
+      border: 1.5px solid #dde4ec; border-radius: 8px;
+      font-size: 16px; font-weight: 700; color: #0f3460;
+      background: #f8fafc;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .field input:focus {
+      outline: none; border-color: #0f3460;
+      box-shadow: 0 0 0 3px rgba(15,52,96,0.12);
+      background: #fff;
+    }
+
+    .field .unit { font-size: 11px; color: #aaa; margin-top: 2px; }
+
+    .fixed-note {
+      padding: 10px 22px 14px;
+      font-size: 12px; color: #888;
+      border-top: 1px solid #f0f0f0;
+      background: #fafbfc;
+    }
+
+    /* ===== KPIカード ===== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px; margin-bottom: 36px;
+    }
+
+    .kpi-card {
+      background: #fff; border-radius: 14px;
+      padding: 20px 16px; text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+      border-top: 4px solid #0f3460;
+    }
+
+    .kpi-card.green  { border-top-color: #27ae60; }
+    .kpi-card.red    { border-top-color: #c0392b; }
+    .kpi-card.orange { border-top-color: #e67e22; }
+    .kpi-card.purple { border-top-color: #8e44ad; }
+
+    .kpi-unit   { font-size: 12px; color: #888; margin-bottom: 4px; }
+    .kpi-number { font-size: 26px; font-weight: 800; color: #0f3460; line-height: 1.1; }
+    .kpi-card.green  .kpi-number { color: #27ae60; }
+    .kpi-card.red    .kpi-number { color: #c0392b; }
+    .kpi-card.orange .kpi-number { color: #e67e22; }
+    .kpi-card.purple .kpi-number { color: #8e44ad; }
+    .kpi-label  { font-size: 11px; color: #777; margin-top: 5px; }
+
+    /* ===== セクション ===== */
+    section { margin-bottom: 40px; }
+
+    .sec-title {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 18px; font-weight: 700; color: #0f3460;
+      margin-bottom: 18px; padding-bottom: 10px;
+      border-bottom: 2px solid #dde4ec;
+    }
+
+    .sec-bar { width: 5px; height: 22px; background: #0f3460; border-radius: 3px; flex-shrink: 0; }
+
+    /* ===== テーブル ===== */
+    .table-wrap {
+      background: #fff; border-radius: 14px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      overflow: hidden;
+    }
+
+    table { width: 100%; border-collapse: collapse; }
+
+    thead tr { background: #0f3460; color: #fff; }
+    th { padding: 12px 14px; font-size: 12px; font-weight: 600; text-align: center; white-space: nowrap; }
+    th:first-child { text-align: left; }
+
+    td { padding: 12px 14px; font-size: 14px; text-align: center; border-bottom: 1px solid #f0f0f0; }
+    td:first-child { text-align: left; font-weight: 700; color: #333; }
+
+    tbody tr:hover { background: #fafcff; }
+    tbody tr:last-child td { border-bottom: none; }
+
+    td.neg { color: #c0392b; }
+    td.pos { color: #27ae60; font-weight: 700; }
+    td.cum { color: #0f3460; font-weight: 700; }
+
+    .total-row { background: #0f3460 !important; }
+    .total-row td { color: #fff !important; font-weight: 700; border-bottom: none; }
+
+    /* ===== コスト内訳 ===== */
+    .cost-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .cost-card {
+      background: #fff; border-radius: 12px; padding: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border-left: 4px solid #c0392b;
+    }
+
+    .cost-card.blue { border-left-color: #1a6fa8; }
+    .cost-card.teal { border-left-color: #0e7c7b; }
+
+    .cost-name   { font-size: 12px; color: #666; margin-bottom: 4px; }
+    .cost-amount { font-size: 20px; font-weight: 800; color: #c0392b; }
+    .cost-card.blue .cost-amount { color: #1a6fa8; }
+    .cost-card.teal .cost-amount { color: #0e7c7b; }
+    .cost-note   { font-size: 11px; color: #bbb; margin-top: 3px; }
+
+    /* ===== 損益分岐点 ===== */
+    .breakeven-box {
+      background: linear-gradient(135deg, #eafaf1, #f0fff4);
+      border: 2px solid #27ae60;
+      border-radius: 14px; padding: 28px; text-align: center;
+    }
+
+    .be-label { font-size: 14px; color: #27ae60; font-weight: 700; margin-bottom: 8px; }
+    .be-num   { font-size: 42px; font-weight: 800; color: #1e8449; line-height: 1; }
+    .be-unit  { font-size: 16px; font-weight: 400; color: #27ae60; }
+    .be-desc  { font-size: 13px; color: #555; margin-top: 10px; }
+
+    /* ===== スケールシミュレーション ===== */
+    .scale-table-wrap {
+      background: #fff; border-radius: 14px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      overflow: hidden;
+    }
+
+    footer {
+      background: #0d1b2e;
+      color: rgba(255,255,255,0.5);
+      text-align: center; padding: 22px; font-size: 12px;
+    }
+
+    footer strong { color: rgba(255,255,255,0.8); }
+
+    @media (max-width: 600px) {
+      header { padding: 28px 16px; }
+      header h1 { font-size: 20px; }
+      main { padding: 20px 14px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">BUSINESS PLAN — EDITABLE</div>
+  <h1>業務別AI研修塾 事業計画書</h1>
+  <p class="sub">Claude Code 業務別AI研修塾｜6ヶ月プログラム（月2回・全12回）</p>
+</header>
+
+<main>
+
+  <!-- 入力パネル -->
+  <div class="input-panel">
+    <div class="panel-header">パラメータ編集（数値を変えると自動で再計算されます）</div>
+    <div class="input-grid">
+
+      <div class="input-group">
+        <div class="input-group-title">売上設定</div>
+        <div class="field">
+          <label>受講料（月額・1名あたり）</label>
+          <input type="number" id="price" value="50000">
+          <div class="unit">円 / 名 / 月</div>
+        </div>
+        <div class="field">
+          <label>受講生数（1クラスあたり）</label>
+          <input type="number" id="students" value="10">
+          <div class="unit">名</div>
+        </div>
+        <div class="field">
+          <label>同時開催クラス数</label>
+          <input type="number" id="classes" value="1">
+          <div class="unit">クラス（業種別）</div>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <div class="input-group-title">コスト設定（1回あたり）</div>
+        <div class="field">
+          <label>講師代金</label>
+          <input type="number" id="instructor" value="30000">
+          <div class="unit">円 / 回</div>
+        </div>
+        <div class="field">
+          <label>場所代金</label>
+          <input type="number" id="venue" value="0">
+          <div class="unit">円 / 回（ウェビナーは0円）</div>
+        </div>
+        <div class="field">
+          <label>移動費</label>
+          <input type="number" id="travel" value="0">
+          <div class="unit">円 / 回（ウェビナーは0円）</div>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <div class="input-group-title">その他コスト（月次固定）</div>
+        <div class="field">
+          <label>ウェビナーツール等</label>
+          <input type="number" id="tools" value="5000">
+          <div class="unit">円 / 月（Zoom等）</div>
+        </div>
+        <div class="field">
+          <label>広告・集客費</label>
+          <input type="number" id="marketing" value="0">
+          <div class="unit">円 / 月</div>
+        </div>
+        <div class="field">
+          <label>その他固定費</label>
+          <input type="number" id="other" value="0">
+          <div class="unit">円 / 月</div>
+        </div>
+      </div>
+
+    </div>
+    <div class="fixed-note">固定値：月2回開催 × 6ヶ月 = 全12回　|　1回あたりのコストはクラス数に比例して計算されます</div>
+  </div>
+
+  <!-- KPIカード -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-unit">月間売上</div>
+      <div class="kpi-number" id="kpi-monthly-sales">—</div>
+      <div class="kpi-label">受講料 × 生徒数 × クラス数</div>
+    </div>
+    <div class="kpi-card red">
+      <div class="kpi-unit">月間コスト</div>
+      <div class="kpi-number" id="kpi-monthly-cost">—</div>
+      <div class="kpi-label">講師＋場所＋移動＋固定費</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-unit">月間利益</div>
+      <div class="kpi-number" id="kpi-monthly-profit">—</div>
+      <div class="kpi-label">売上 − コスト</div>
+    </div>
+    <div class="kpi-card orange">
+      <div class="kpi-unit">6ヶ月 総売上</div>
+      <div class="kpi-number" id="kpi-total-sales">—</div>
+      <div class="kpi-label">6ヶ月累計</div>
+    </div>
+    <div class="kpi-card purple">
+      <div class="kpi-unit">6ヶ月 総利益</div>
+      <div class="kpi-number" id="kpi-total-profit">—</div>
+      <div class="kpi-label">利益率も表示</div>
+    </div>
+  </div>
+
+  <!-- 月次損益テーブル -->
+  <section>
+    <div class="sec-title"><div class="sec-bar"></div>月次損益シミュレーション（6ヶ月）</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>月</th>
+            <th>受講生数</th>
+            <th>月間売上</th>
+            <th>講師代金</th>
+            <th>場所代金</th>
+            <th>移動費</th>
+            <th>固定費</th>
+            <th>月間利益</th>
+            <th>累計利益</th>
+          </tr>
+        </thead>
+        <tbody id="monthTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- コスト内訳 -->
+  <section>
+    <div class="sec-title"><div class="sec-bar"></div>月次コスト内訳</div>
+    <div class="cost-grid" id="costGrid"></div>
+  </section>
+
+  <!-- 損益分岐点 -->
+  <section>
+    <div class="sec-title"><div class="sec-bar"></div>損益分岐点</div>
+    <div class="breakeven-box">
+      <div class="be-label">月間コストをカバーするために必要な最低受講生数</div>
+      <div class="be-num" id="beNum">—</div>
+      <div class="be-unit" id="beUnit">名</div>
+      <div class="be-desc" id="beDesc">—</div>
+    </div>
+  </section>
+
+  <!-- スケールシミュレーション -->
+  <section>
+    <div class="sec-title"><div class="sec-bar"></div>クラス数別 スケールシミュレーション（6ヶ月総利益）</div>
+    <div class="scale-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>同時開催クラス数</th>
+            <th>総受講生数</th>
+            <th>6ヶ月 総売上</th>
+            <th>6ヶ月 総コスト</th>
+            <th>6ヶ月 総利益</th>
+            <th>利益率</th>
+          </tr>
+        </thead>
+        <tbody id="scaleTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>業務別AI研修塾 事業計画書</strong>　Claude Code 6ヶ月プログラム<br>
+  作成日：2026年5月30日　｜　<strong>株式会社ヤスダグループ</strong>
+</footer>
+
+<script>
+  function fmt(n) { return Math.round(n).toLocaleString('ja-JP') + '円'; }
+  function fmtShort(n) {
+    const a = Math.abs(n);
+    if (a >= 100000000) return (n/100000000).toFixed(1) + '億';
+    if (a >= 10000000)  return (n/10000000).toFixed(1) + '千万';
+    if (a >= 1000000)   return (n/10000).toFixed(0) + '万';
+    if (a >= 10000)     return (n/10000).toFixed(1) + '万';
+    return Math.round(n).toLocaleString() + '円';
+  }
+
+  function calculate() {
+    const price      = parseFloat(document.getElementById('price').value)      || 0;
+    const students   = parseFloat(document.getElementById('students').value)   || 0;
+    const classes    = parseFloat(document.getElementById('classes').value)    || 1;
+    const instructor = parseFloat(document.getElementById('instructor').value) || 0;
+    const venue      = parseFloat(document.getElementById('venue').value)      || 0;
+    const travel     = parseFloat(document.getElementById('travel').value)     || 0;
+    const tools      = parseFloat(document.getElementById('tools').value)      || 0;
+    const marketing  = parseFloat(document.getElementById('marketing').value) || 0;
+    const other      = parseFloat(document.getElementById('other').value)      || 0;
+
+    const sessionsPerMonth = 2;
+    const months = 6;
+    const totalStudents = students * classes;
+
+    // 月次計算
+    const monthlySales      = price * totalStudents;
+    const monthlyInstructor = instructor * sessionsPerMonth * classes;
+    const monthlyVenue      = venue * sessionsPerMonth * classes;
+    const monthlyTravel     = travel * sessionsPerMonth * classes;
+    const monthlyFixed      = tools + marketing + other;
+    const monthlyCost       = monthlyInstructor + monthlyVenue + monthlyTravel + monthlyFixed;
+    const monthlyProfit     = monthlySales - monthlyCost;
+
+    const totalSales  = monthlySales * months;
+    const totalCost   = monthlyCost * months;
+    const totalProfit = monthlyProfit * months;
+    const margin      = totalSales > 0 ? ((totalProfit / totalSales) * 100).toFixed(1) : '0.0';
+
+    // KPI更新
+    document.getElementById('kpi-monthly-sales').textContent  = fmtShort(monthlySales);
+    document.getElementById('kpi-monthly-cost').textContent   = fmtShort(monthlyCost);
+    document.getElementById('kpi-monthly-profit').textContent = fmtShort(monthlyProfit);
+    document.getElementById('kpi-total-sales').textContent    = fmtShort(totalSales);
+    document.getElementById('kpi-total-profit').textContent   = fmtShort(totalProfit) + '（' + margin + '%）';
+
+    // 月次テーブル
+    const tbody = document.getElementById('monthTable');
+    tbody.innerHTML = '';
+    let cumulative = 0;
+    for (let m = 1; m <= months; m++) {
+      cumulative += monthlyProfit;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${m}ヶ月目</td>
+        <td>${totalStudents}名</td>
+        <td>${fmt(monthlySales)}</td>
+        <td class="neg">${fmt(-monthlyInstructor)}</td>
+        <td class="neg">${fmt(-monthlyVenue)}</td>
+        <td class="neg">${fmt(-monthlyTravel)}</td>
+        <td class="neg">${fmt(-monthlyFixed)}</td>
+        <td class="${monthlyProfit >= 0 ? 'pos' : 'neg'}">${fmt(monthlyProfit)}</td>
+        <td class="cum">${fmt(cumulative)}</td>
+      `;
+      tbody.appendChild(tr);
+    }
+    // 合計行
+    const totalRow = document.createElement('tr');
+    totalRow.className = 'total-row';
+    totalRow.innerHTML = `
+      <td>6ヶ月 合計</td>
+      <td>—</td>
+      <td>${fmt(totalSales)}</td>
+      <td>${fmt(-monthlyInstructor * months)}</td>
+      <td>${fmt(-monthlyVenue * months)}</td>
+      <td>${fmt(-monthlyTravel * months)}</td>
+      <td>${fmt(-monthlyFixed * months)}</td>
+      <td>${fmt(totalProfit)}</td>
+      <td>${fmt(totalProfit)}</td>
+    `;
+    tbody.appendChild(totalRow);
+
+    // コスト内訳
+    const costItems = [
+      { name: '講師代金', monthly: monthlyInstructor, note: `${fmt(instructor)} × ${sessionsPerMonth}回 × ${classes}クラス`, cls: '' },
+      { name: '場所代金', monthly: monthlyVenue,      note: `${fmt(venue)} × ${sessionsPerMonth}回 × ${classes}クラス`,      cls: 'blue' },
+      { name: '移動費',   monthly: monthlyTravel,     note: `${fmt(travel)} × ${sessionsPerMonth}回 × ${classes}クラス`,     cls: 'teal' },
+      { name: 'ツール・広告・その他', monthly: monthlyFixed, note: 'Zoom等 + 広告費 + その他', cls: 'teal' },
+    ];
+    document.getElementById('costGrid').innerHTML = costItems
+      .filter(c => c.monthly > 0)
+      .map(c => `
+        <div class="cost-card ${c.cls}">
+          <div class="cost-name">${c.name}</div>
+          <div class="cost-amount">${fmt(c.monthly)} / 月</div>
+          <div class="cost-note">${c.note}</div>
+          <div class="cost-note" style="margin-top:3px;">6ヶ月計：${fmt(c.monthly * months)}</div>
+        </div>
+      `).join('') || '<div style="color:#aaa;font-size:13px;padding:12px;">コストが設定されていません</div>';
+
+    // 損益分岐点
+    const beStudents = price > 0 ? Math.ceil(monthlyCost / price) : 0;
+    document.getElementById('beNum').textContent  = beStudents;
+    document.getElementById('beUnit').textContent = '名';
+    document.getElementById('beDesc').innerHTML   =
+      `月間コスト ${fmt(monthlyCost)} ÷ 受講料月額 ${fmt(price)}<br>` +
+      `現在の受講生数 ${totalStudents}名 は損益分岐点の <strong>${price > 0 && monthlyCost > 0 ? (totalStudents / beStudents * 100).toFixed(0) : '—'}%</strong>`;
+
+    // スケールシミュレーション
+    const scaleBody = document.getElementById('scaleTable');
+    scaleBody.innerHTML = '';
+    [1,2,3,5,10].forEach(c => {
+      const s  = price * students * c * months;
+      const co = (instructor * sessionsPerMonth * c + venue * sessionsPerMonth * c + travel * sessionsPerMonth * c + monthlyFixed) * months;
+      const p  = s - co;
+      const mr = s > 0 ? ((p / s) * 100).toFixed(1) : '0.0';
+      const isActive = c === classes;
+      const tr = document.createElement('tr');
+      if (isActive) tr.style.background = '#eaf4ff';
+      tr.innerHTML = `
+        <td style="font-weight:700;">${c}クラス${isActive ? '　← 現在' : ''}</td>
+        <td>${students * c}名</td>
+        <td>${fmt(s)}</td>
+        <td class="neg">${fmt(-co)}</td>
+        <td class="${p >= 0 ? 'pos' : 'neg'}">${fmt(p)}</td>
+        <td>${mr}%</td>
+      `;
+      scaleBody.appendChild(tr);
+    });
+  }
+
+  // 入力変更時に自動計算
+  document.querySelectorAll('input').forEach(el => {
+    el.addEventListener('input', calculate);
+  });
+
+  // 初回計算
+  calculate();
+</script>
+
+</body>
+</html>

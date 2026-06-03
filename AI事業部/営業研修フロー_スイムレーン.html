@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>営業・研修フロー スイムレーン図</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+      background: #f0f3f8;
+      color: #1a1a2e;
+    }
+
+    /* ===== HEADER ===== */
+    .app-header {
+      background: linear-gradient(135deg, #0f2460 0%, #1a1a2e 100%);
+      color: #fff;
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .app-header h1 { font-size: 18px; font-weight: 700; letter-spacing: 0.5px; }
+    .app-header .subtitle { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 2px; }
+
+    .progress-wrap { display: flex; align-items: center; gap: 10px; }
+    .progress-text { font-size: 13px; color: rgba(255,255,255,0.7); white-space: nowrap; }
+    .progress-bar-bg { width: 180px; height: 8px; background: rgba(255,255,255,0.15); border-radius: 10px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; background: #4fc3f7; border-radius: 10px; transition: width 0.4s ease; }
+
+    /* ===== SUMMARY BAR ===== */
+    .summary-bar {
+      background: #fff;
+      border-bottom: 1px solid #e0e6ef;
+      padding: 10px 32px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .summary-item { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #555; }
+    .sdot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .sdot.pending  { background: #bdbdbd; }
+    .sdot.progress { background: #fb8c00; }
+    .sdot.done     { background: #43a047; }
+    .scount { font-weight: 700; color: #222; }
+
+    /* ===== CONTROLS ===== */
+    .controls {
+      background: #fff;
+      border-bottom: 1px solid #e0e6ef;
+      padding: 10px 32px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-label { font-size: 11px; color: #888; letter-spacing: 1px; font-weight: 600; margin-right: 4px; }
+
+    .fbtn {
+      padding: 5px 14px;
+      border-radius: 20px;
+      border: 1.5px solid #d0d8e8;
+      background: #f7f9fc;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.18s;
+      color: #444;
+      font-family: inherit;
+    }
+    .fbtn:hover { background: #e8edf7; }
+    .fbtn.active { background: #0f2460; color: #fff; border-color: #0f2460; font-weight: 700; }
+    .fbtn.reset-btn { background: #fff8f0; border-color: #ffb74d; color: #e65100; }
+    .fbtn.reset-btn:hover { background: #ffe0b2; }
+
+    /* ===== SWIMLANE ===== */
+    .swimlane-outer {
+      overflow-x: auto;
+      padding: 20px 24px 48px;
+    }
+
+    .swimlane-grid {
+      min-width: 1080px;
+      display: grid;
+      /* actor-label + 5 phases */
+      grid-template-columns: 96px repeat(5, 1fr);
+      gap: 0;
+    }
+
+    /* Phase header */
+    .ph-corner { /* empty top-left corner */ }
+
+    .ph-cell {
+      text-align: center;
+      padding: 10px 8px 8px;
+      border-radius: 10px 10px 0 0;
+      margin: 0 3px;
+      cursor: pointer;
+      transition: filter 0.2s;
+    }
+
+    .ph-cell[data-phase="1"] { background: #e3f2fd; }
+    .ph-cell[data-phase="2"] { background: #f3e5f5; }
+    .ph-cell[data-phase="3"] { background: #fff9c4; }
+    .ph-cell[data-phase="4"] { background: #fce4ec; }
+    .ph-cell[data-phase="5"] { background: #e8f5e9; }
+
+    .ph-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; color: #777; display: block; }
+    .ph-name  { font-size: 15px; font-weight: 800; color: #1a1a2e; }
+
+    /* Actor rows */
+    .actor-row {
+      display: contents;
+    }
+
+    .al-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 4px;
+      border-radius: 8px 0 0 8px;
+      margin: 2px 0;
+      cursor: default;
+      min-height: 90px;
+    }
+
+    .al-cell[data-actor="yg"] { background: #2e7d32; }
+    .al-cell[data-actor="js"] { background: #1565c0; }
+    .al-cell[data-actor="cl"] { background: #c62828; }
+    .al-cell[data-actor="sr"] { background: #00695c; }
+    .al-cell[data-actor="rl"] { background: #6a1b9a; }
+
+    .al-name { font-size: 13px; font-weight: 800; color: #fff; text-align: center; }
+    .al-sub  { font-size: 10px; color: rgba(255,255,255,0.65); text-align: center; margin-top: 2px; }
+
+    /* Lane cells */
+    .lane-cell {
+      padding: 8px 6px;
+      min-height: 90px;
+      border: 1px solid #dde3ef;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin: 2px 3px;
+      border-radius: 4px;
+      transition: opacity 0.25s, filter 0.25s;
+    }
+
+    .lane-cell[data-actor="yg"] { background: #f1f8e9; }
+    .lane-cell[data-actor="js"] { background: #e8f4fd; }
+    .lane-cell[data-actor="cl"] { background: #fff8f5; }
+    .lane-cell[data-actor="sr"] { background: #e8f8f7; }
+    .lane-cell[data-actor="rl"] { background: #f8f4ff; }
+
+    .lane-cell.dimmed { opacity: 0.25; filter: grayscale(0.5); pointer-events: none; }
+
+    /* ===== STEP CARDS ===== */
+    .step-card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 8px 10px 7px;
+      cursor: pointer;
+      border: 1.5px solid #e0e6ef;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+      position: relative;
+    }
+
+    .step-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+
+    .step-card.selected { border-color: #1a73e8; box-shadow: 0 0 0 2px rgba(26,115,232,0.25), 0 4px 12px rgba(0,0,0,0.12); }
+
+    .step-card[data-actor="yg"] { border-left: 3px solid #4caf50; }
+    .step-card[data-actor="js"] { border-left: 3px solid #2196f3; }
+    .step-card[data-actor="cl"] { border-left: 3px solid #ef5350; }
+    .step-card[data-actor="sr"] { border-left: 3px solid #26a69a; }
+    .step-card[data-actor="rl"] { border-left: 3px solid #ab47bc; }
+
+    .card-top { display: flex; align-items: center; gap: 5px; margin-bottom: 4px; }
+
+    .num-badges { display: flex; gap: 2px; }
+    .nbadge {
+      border-radius: 10px;
+      padding: 1px 6px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.6;
+    }
+    .nbadge[data-actor="yg"] { background: #388e3c; }
+    .nbadge[data-actor="js"] { background: #1565c0; }
+    .nbadge[data-actor="cl"] { background: #c62828; }
+    .nbadge[data-actor="sr"] { background: #00695c; }
+    .nbadge[data-actor="rl"] { background: #6a1b9a; }
+
+    .card-dir { font-size: 9px; color: #aaa; flex: 1; text-align: right; line-height: 1.3; }
+    .card-title { font-size: 12px; font-weight: 700; color: #1a1a2e; line-height: 1.4; }
+
+    .card-footer { display: flex; align-items: center; gap: 5px; margin-top: 5px; }
+    .sdot-sm { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .slabel { font-size: 10px; color: #999; }
+    .note-chip {
+      background: #fff8e1;
+      border: 1px solid #ffe082;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 9px;
+      color: #e65100;
+      margin-top: 3px;
+      cursor: pointer;
+    }
+
+    /* ===== DETAIL PANEL ===== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.25);
+      z-index: 200;
+      display: none;
+      cursor: pointer;
+    }
+    .overlay.show { display: block; }
+
+    .detail-panel {
+      position: fixed;
+      top: 0; right: 0;
+      width: 380px; height: 100vh;
+      background: #fff;
+      box-shadow: -6px 0 24px rgba(0,0,0,0.12);
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .detail-panel.open { transform: translateX(0); }
+
+    .dp-header {
+      padding: 20px 20px 16px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .dp-header-top { display: flex; align-items: flex-start; gap: 10px; }
+    .dp-nums { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
+    .dpnum {
+      background: rgba(255,255,255,0.22);
+      border-radius: 12px;
+      padding: 2px 8px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .dp-title { font-size: 17px; font-weight: 800; flex: 1; line-height: 1.4; }
+    .dp-close {
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: #fff;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .dp-close:hover { background: rgba(255,255,255,0.3); }
+    .dp-dir { font-size: 12px; color: rgba(255,255,255,0.65); margin-top: 4px; }
+    .dp-phase-info { font-size: 11px; color: rgba(255,255,255,0.55); margin-top: 2px; }
+
+    .dp-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .dp-field { margin-bottom: 18px; }
+    .dp-field-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #888;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    /* Status selector */
+    .status-row { display: flex; gap: 6px; }
+    .stbtn {
+      flex: 1;
+      padding: 8px 4px;
+      border-radius: 8px;
+      border: 1.5px solid #e0e0e0;
+      background: #f5f5f5;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+      font-family: inherit;
+      color: #666;
+    }
+    .stbtn:hover { background: #e8e8e8; }
+    .stbtn.sel-pending  { background: #f5f5f5; border-color: #9e9e9e; color: #444; }
+    .stbtn.sel-progress { background: #fff3e0; border-color: #fb8c00; color: #e65100; }
+    .stbtn.sel-done     { background: #e8f5e9; border-color: #43a047; color: #2e7d32; }
+
+    /* Edit fields */
+    .ef {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid #e0e6ef;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #1a1a2e;
+      font-family: inherit;
+      resize: vertical;
+      line-height: 1.65;
+      transition: border-color 0.2s;
+      background: #fafbfd;
+    }
+    .ef:focus { outline: none; border-color: #1a73e8; background: #fff; }
+
+    .save-btn {
+      width: 100%;
+      padding: 13px;
+      background: #0f2460;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: inherit;
+      margin-top: 4px;
+    }
+    .save-btn:hover { background: #1a3a8a; }
+    .save-btn.saved { background: #43a047; }
+  </style>
+</head>
+<body>
+
+<div class="overlay" id="overlay" onclick="closePanel()"></div>
+
+<!-- ===== HEADER ===== -->
+<header class="app-header">
+  <div>
+    <h1>営業・研修フロー　スイムレーン図</h1>
+    <div class="subtitle">YG（営業） × JS（研修社） × 顧客 × 社労士 × 労働局</div>
+  </div>
+  <div class="progress-wrap">
+    <span class="progress-text" id="progText">0 / 22 完了</span>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progBar" style="width:0%"></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== SUMMARY BAR ===== -->
+<div class="summary-bar">
+  <div class="summary-item"><div class="sdot pending"></div>未着手 <span class="scount" id="cPending">22</span></div>
+  <div class="summary-item"><div class="sdot progress"></div>進行中 <span class="scount" id="cProgress">0</span></div>
+  <div class="summary-item"><div class="sdot done"></div>完了 <span class="scount" id="cDone">0</span></div>
+</div>
+
+<!-- ===== CONTROLS ===== -->
+<div class="controls">
+  <span class="ctrl-label">フェーズ：</span>
+  <button class="fbtn active" onclick="setFilter(0,this)">全て</button>
+  <button class="fbtn" onclick="setFilter(1,this)">① 受注前</button>
+  <button class="fbtn" onclick="setFilter(2,this)">② 受注後</button>
+  <button class="fbtn" onclick="setFilter(3,this)">③ 研修準備</button>
+  <button class="fbtn" onclick="setFilter(4,this)">④ 研修中</button>
+  <button class="fbtn" onclick="setFilter(5,this)">⑤ 研修後</button>
+  <div style="flex:1"></div>
+  <button class="fbtn reset-btn" onclick="doReset()">全リセット</button>
+</div>
+
+<!-- ===== SWIMLANE ===== -->
+<div class="swimlane-outer">
+  <div class="swimlane-grid" id="grid"></div>
+</div>
+
+<!-- ===== DETAIL PANEL ===== -->
+<div class="detail-panel" id="dp">
+  <div class="dp-header" id="dpHeader">
+    <div class="dp-header-top">
+      <div style="flex:1">
+        <div class="dp-nums" id="dpNums"></div>
+        <div class="dp-title" id="dpTitle"></div>
+        <div class="dp-dir" id="dpDir"></div>
+        <div class="dp-phase-info" id="dpPhase"></div>
+      </div>
+      <button class="dp-close" onclick="closePanel()">✕</button>
+    </div>
+  </div>
+  <div class="dp-body">
+    <div class="dp-field">
+      <div class="dp-field-label">ステータス</div>
+      <div class="status-row">
+        <button class="stbtn" id="sBtnPending"  onclick="setStatus('pending')">未着手</button>
+        <button class="stbtn" id="sBtnProgress" onclick="setStatus('progress')">進行中</button>
+        <button class="stbtn" id="sBtnDone"     onclick="setStatus('done')">完了</button>
+      </div>
+    </div>
+    <div class="dp-field">
+      <div class="dp-field-label">タスク名</div>
+      <input class="ef" id="eTitle" type="text" style="height:42px">
+    </div>
+    <div class="dp-field">
+      <div class="dp-field-label">説明・詳細</div>
+      <textarea class="ef" id="eDesc" rows="4"></textarea>
+    </div>
+    <div class="dp-field">
+      <div class="dp-field-label">メモ・注意事項</div>
+      <textarea class="ef" id="eNotes" rows="3"></textarea>
+    </div>
+    <button class="save-btn" id="saveBtn" onclick="saveStep()">保存する</button>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+const PHASES = [
+  { id:1, label:'フェーズ①', name:'受注前' },
+  { id:2, label:'フェーズ②', name:'受注後' },
+  { id:3, label:'フェーズ③', name:'研修準備' },
+  { id:4, label:'フェーズ④', name:'研修中' },
+  { id:5, label:'フェーズ⑤', name:'研修後' },
+];
+
+const ACTORS = [
+  { id:'yg', name:'YG',   sub:'（営業）' },
+  { id:'js', name:'JS',   sub:'（研修社）' },
+  { id:'cl', name:'顧客', sub:'（CL）' },
+  { id:'sr', name:'社労士', sub:'' },
+  { id:'rl', name:'労働局', sub:'' },
+];
+
+const ACTOR_COLORS = {
+  yg: '#2e7d32', js: '#1565c0', cl: '#c62828', sr: '#00695c', rl: '#6a1b9a'
+};
+
+const PHASE_COLORS = {
+  1: '#1565c0', 2: '#7b1fa2', 3: '#e65100', 4: '#880e4f', 5: '#1b5e20'
+};
+
+let steps = [
+  { id:'s01', nums:['①','②'], actor:'yg', phase:1, title:'アポ取り・商談',         direction:'YG → 顧客',       description:'顧客へのアポイントメントを取得し、サービス内容の初回商談を行う。研修の概要・費用・スケジュールを説明する。', notes:'', status:'pending' },
+  { id:'s03', nums:['③'],     actor:'yg', phase:1, title:'必要情報ヒアリング',      direction:'YG → 顧客',       description:'研修実施に必要な情報（受講人数・業種・現在の課題・希望研修内容など）を顧客からヒアリングする。', notes:'', status:'pending' },
+  { id:'s04', nums:['④','⑤'],actor:'yg', phase:2, title:'申込フォーム・顧客情報回収', direction:'YG → 顧客',    description:'申込フォームを顧客に送付し、会社情報・担当者情報・請求先等の顧客情報を回収する。', notes:'', status:'pending' },
+  { id:'s06', nums:['⑥'],     actor:'yg', phase:2, title:'契約書/請求書依頼',       direction:'YG → JS',         description:'JSに対して、契約書・請求書の作成・送付を依頼する。顧客情報を共有する。', notes:'', status:'pending' },
+  { id:'s07a',nums:['⑦'],     actor:'js', phase:2, title:'ドラフト送付・リーガルチェック', direction:'JS → 顧客', description:'契約書のドラフトを顧客に送付し、双方でリーガルチェックを行う。内容に齟齬がないか確認する。', notes:'JS＆顧客：双方のリーガルチェックで契約書の確認', status:'pending' },
+  { id:'s07b',nums:['⑦'],     actor:'js', phase:2, title:'クラウドサイン送付',       direction:'JS → 顧客',       description:'リーガルチェック完了後、クラウドサインで電子契約書を顧客に送付する。', notes:'', status:'pending' },
+  { id:'s07c',nums:['⑦'],     actor:'js', phase:2, title:'締結確認・書類管理',       direction:'JS ↔ YG',         description:'締結状況をYGと共有・確認し、契約書類の管理・保管を行う。', notes:'', status:'pending' },
+  { id:'s07d',nums:['⑦'],     actor:'cl', phase:2, title:'契約書署名',               direction:'顧客 ← JS',       description:'クラウドサインで顧客が契約書に電子署名を行い、締結を完了する。', notes:'', status:'pending' },
+  { id:'s08', nums:['⑧'],     actor:'yg', phase:2, title:'締結確認',                 direction:'YG/JS → 顧客',    description:'YGとJSが協力して、顧客との契約締結が完了したことを確認・連絡する。', notes:'', status:'pending' },
+  { id:'s09', nums:['⑨'],     actor:'cl', phase:2, title:'研修費支払い',              direction:'顧客 → JS',       description:'顧客が契約に基づき、研修費用をJSに支払う（振込・請求書払い等）。', notes:'', status:'pending' },
+  { id:'s10', nums:['⑩'],     actor:'js', phase:2, title:'手数料振込・領収書送付',    direction:'JS → YG / 顧客',  description:'YGへ紹介手数料を振り込む。顧客に領収書を送付する。', notes:'', status:'pending' },
+  { id:'s11', nums:['⑪'],     actor:'yg', phase:3, title:'社労士紹介',               direction:'YG → 顧客＋社労士', description:'顧客と提携社労士を引き合わせ、助成金申請サポートの依頼・説明を行う。', notes:'GビズIDの取得を推奨', status:'pending' },
+  { id:'s12', nums:['⑫'],     actor:'cl', phase:3, title:'計画届依頼',               direction:'顧客 → 社労士',   description:'社労士に訓練計画届の作成・申請を正式依頼する。必要書類を準備して渡す。', notes:'', status:'pending' },
+  { id:'s13', nums:['⑬'],     actor:'sr', phase:3, title:'計画届作成',               direction:'社労士 ← 顧客',   description:'顧客から受け取った情報をもとに、社労士が訓練計画届を作成する。', notes:'', status:'pending' },
+  { id:'s14', nums:['⑭'],     actor:'sr', phase:3, title:'計画届申請',               direction:'社労士 → 労働局', description:'社労士が訓練計画届を労働局に申請・提出する。', notes:'', status:'pending' },
+  { id:'s15', nums:['⑮'],     actor:'rl', phase:3, title:'印鑑交付',                 direction:'労働局 → 社労士', description:'労働局が訓練計画届を受理し、受付印を交付する。', notes:'', status:'pending' },
+  { id:'s16', nums:['⑯'],     actor:'yg', phase:3, title:'日程調整MTG',              direction:'YG → 顧客',       description:'研修スケジュールの日程調整ミーティングを実施する。全12回の研修日程を確定させる。', notes:'カレンダーで日程調整してもらう', status:'pending' },
+  { id:'s17', nums:['⑰'],     actor:'sr', phase:4, title:'レポート送付',             direction:'社労士 → 顧客',   description:'研修進捗レポートを顧客に送付する。受講状況・出席率等を報告する。', notes:'', status:'pending' },
+  { id:'s18', nums:['⑱','⑲'],actor:'sr', phase:4, title:'経過MTG ①②',             direction:'社労士 → 顧客',   description:'研修中の経過確認ミーティングを2回（⑱・⑲）実施する。助成金申請状況も確認。', notes:'', status:'pending' },
+  { id:'s20', nums:['⑳'],     actor:'sr', phase:5, title:'修了証お渡し',             direction:'社労士 → 顧客',   description:'全研修修了後、修了証を顧客に手渡す。', notes:'', status:'pending' },
+  { id:'s21', nums:['㉑'],     actor:'sr', phase:5, title:'助成金申請',               direction:'社労士 → 労働局', description:'社労士が支給申請書を作成し、労働局に助成金を申請する。', notes:'', status:'pending' },
+  { id:'s22', nums:['㉒'],     actor:'yg', phase:5, title:'助成金受領フォロー',        direction:'YG → 顧客',       description:'顧客の助成金受領状況をフォローアップし、無事に受け取れるよう支援する。', notes:'', status:'pending' },
+];
+
+let selId = null;
+let curFilter = 0;
+
+// LocalStorage 読み込み
+(function loadSaved() {
+  const raw = localStorage.getItem('swimlane_steps_v1');
+  if (!raw) return;
+  try {
+    const saved = JSON.parse(raw);
+    steps = steps.map(s => {
+      const sv = saved.find(x => x.id === s.id);
+      return sv ? { ...s, status: sv.status, title: sv.title, description: sv.description, notes: sv.notes } : s;
+    });
+  } catch(e) {}
+})();
+
+function persist() {
+  localStorage.setItem('swimlane_steps_v1', JSON.stringify(
+    steps.map(s => ({ id: s.id, status: s.status, title: s.title, description: s.description, notes: s.notes }))
+  ));
+}
+
+// ===== RENDER =====
+function render() {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+
+  // --- Phase header row ---
+  const corner = document.createElement('div');
+  corner.className = 'ph-corner';
+  grid.appendChild(corner);
+
+  PHASES.forEach(ph => {
+    const cell = document.createElement('div');
+    cell.className = 'ph-cell';
+    cell.dataset.phase = ph.id;
+    cell.innerHTML = `<span class="ph-label">${ph.label}</span><span class="ph-name">${ph.name}</span>`;
+    cell.onclick = () => { setFilterById(ph.id); };
+    grid.appendChild(cell);
+  });
+
+  // --- Actor rows ---
+  ACTORS.forEach(actor => {
+    // Actor label
+    const al = document.createElement('div');
+    al.className = 'al-cell';
+    al.dataset.actor = actor.id;
+    al.innerHTML = `<span class="al-name">${actor.name}</span>${actor.sub ? `<span class="al-sub">${actor.sub}</span>` : ''}`;
+    grid.appendChild(al);
+
+    // Phase cells
+    PHASES.forEach(ph => {
+      const lc = document.createElement('div');
+      lc.className = 'lane-cell';
+      lc.dataset.actor = actor.id;
+      lc.dataset.phase = ph.id;
+
+      if (curFilter !== 0 && ph.id !== curFilter) lc.classList.add('dimmed');
+
+      const cellSteps = steps.filter(s => s.actor === actor.id && s.phase === ph.id);
+      cellSteps.forEach(s => {
+        lc.appendChild(makeCard(s));
+      });
+
+      grid.appendChild(lc);
+    });
+  });
+
+  updateCounters();
+}
+
+function makeCard(step) {
+  const card = document.createElement('div');
+  card.className = 'step-card';
+  card.dataset.actor = step.actor;
+  card.dataset.id = step.id;
+  if (selId === step.id) card.classList.add('selected');
+
+  const numsHtml = step.nums.map(n =>
+    `<span class="nbadge" data-actor="${step.actor}">${n}</span>`
+  ).join('');
+
+  const statusLabel = { pending:'未着手', progress:'進行中', done:'完了' }[step.status];
+  const noteHtml = step.notes ? `<div class="note-chip" title="${step.notes}">注意事項あり</div>` : '';
+
+  card.innerHTML = `
+    <div class="card-top">
+      <div class="num-badges">${numsHtml}</div>
+      <div class="card-dir">${step.direction}</div>
+    </div>
+    <div class="card-title">${step.title}</div>
+    <div class="card-footer">
+      <div class="sdot-sm ${step.status}"></div>
+      <span class="slabel">${statusLabel}</span>
+    </div>
+    ${noteHtml}
+  `;
+
+  card.onclick = e => { e.stopPropagation(); openPanel(step.id); };
+  return card;
+}
+
+// ===== DETAIL PANEL =====
+function openPanel(id) {
+  selId = id;
+  const step = steps.find(s => s.id === id);
+  if (!step) return;
+
+  const ph = PHASES.find(p => p.id === step.phase);
+
+  document.getElementById('dpNums').innerHTML = step.nums.map(n => `<span class="dpnum">${n}</span>`).join('');
+  document.getElementById('dpTitle').textContent = step.title;
+  document.getElementById('dpDir').textContent = step.direction;
+  document.getElementById('dpPhase').textContent = `${ph.label} ${ph.name}`;
+  document.getElementById('dpHeader').style.background = ACTOR_COLORS[step.actor];
+
+  document.getElementById('eTitle').value = step.title;
+  document.getElementById('eDesc').value = step.description;
+  document.getElementById('eNotes').value = step.notes;
+
+  refreshStatusBtns(step.status);
+
+  document.getElementById('dp').classList.add('open');
+  document.getElementById('overlay').classList.add('show');
+
+  // Reset save button
+  const sb = document.getElementById('saveBtn');
+  sb.textContent = '保存する';
+  sb.className = 'save-btn';
+
+  render();
+}
+
+function closePanel() {
+  selId = null;
+  document.getElementById('dp').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+  render();
+}
+
+function refreshStatusBtns(status) {
+  document.getElementById('sBtnPending').className  = 'stbtn' + (status === 'pending'  ? ' sel-pending'  : '');
+  document.getElementById('sBtnProgress').className = 'stbtn' + (status === 'progress' ? ' sel-progress' : '');
+  document.getElementById('sBtnDone').className     = 'stbtn' + (status === 'done'     ? ' sel-done'     : '');
+}
+
+function setStatus(status) {
+  if (!selId) return;
+  const step = steps.find(s => s.id === selId);
+  if (!step) return;
+  step.status = status;
+  refreshStatusBtns(status);
+  persist();
+  render();
+}
+
+function saveStep() {
+  if (!selId) return;
+  const step = steps.find(s => s.id === selId);
+  if (!step) return;
+  step.title       = document.getElementById('eTitle').value.trim() || step.title;
+  step.description = document.getElementById('eDesc').value;
+  step.notes       = document.getElementById('eNotes').value;
+  persist();
+  render();
+
+  document.getElementById('dpTitle').textContent = step.title;
+  const sb = document.getElementById('saveBtn');
+  sb.textContent = '保存しました';
+  sb.classList.add('saved');
+  setTimeout(() => { sb.textContent = '保存する'; sb.classList.remove('saved'); }, 1800);
+}
+
+// ===== FILTER =====
+function setFilter(phaseId, btn) {
+  curFilter = phaseId;
+  document.querySelectorAll('.controls .fbtn:not(.reset-btn)').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+function setFilterById(phaseId) {
+  curFilter = (curFilter === phaseId) ? 0 : phaseId;
+  const btns = document.querySelectorAll('.controls .fbtn:not(.reset-btn)');
+  btns.forEach((b, i) => b.classList.toggle('active', i === curFilter));
+  render();
+}
+
+// ===== PROGRESS =====
+function updateCounters() {
+  const total    = steps.length;
+  const done     = steps.filter(s => s.status === 'done').length;
+  const progress = steps.filter(s => s.status === 'progress').length;
+  const pending  = steps.filter(s => s.status === 'pending').length;
+
+  document.getElementById('progText').textContent = `${done} / ${total} 完了`;
+  document.getElementById('progBar').style.width  = `${(done / total * 100).toFixed(1)}%`;
+  document.getElementById('cPending').textContent  = pending;
+  document.getElementById('cProgress').textContent = progress;
+  document.getElementById('cDone').textContent     = done;
+}
+
+// ===== RESET =====
+function doReset() {
+  if (!confirm('全ステップのステータスとメモをリセットしますか？\n（タスク名・説明は保持されます）')) return;
+  steps.forEach(s => s.status = 'pending');
+  persist();
+  render();
+}
+
+// ===== INIT =====
+render();
+</script>
+</body>
+</html>

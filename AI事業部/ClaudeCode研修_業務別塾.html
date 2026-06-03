@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AiMii｜業務別AI研修塾 6ヶ月プログラム</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy:   #0f3460;
+      --blue:   #1a6fa8;
+      --teal:   #0e7c7b;
+      --purple: #7d3c98;
+      --gold:   #b7770d;
+    }
+
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+      background: #f0f3f8;
+      color: #1a1a2e;
+      line-height: 1.7;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
+      color: #fff;
+      padding: 48px 40px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute; top: -80px; right: -80px;
+      width: 360px; height: 360px; border-radius: 50%;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-size: 11px; letter-spacing: 2px;
+      margin-bottom: 16px; color: #a8d8f0;
+    }
+
+    .logo { font-size: 44px; font-weight: 900; letter-spacing: -1px; margin-bottom: 4px; }
+    .logo span { color: #4fc3f7; }
+    .logo-sub { font-size: 13px; color: rgba(255,255,255,0.55); margin-bottom: 6px; }
+    header h1 { font-size: 16px; font-weight: 600; color: rgba(255,255,255,0.75); margin-bottom: 4px; }
+    header .sub { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 28px; }
+
+    /* ===== 料金プラン ===== */
+    .price-bar {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 14px 20px;
+      margin-bottom: 28px;
+      display: flex; gap: 0; flex-wrap: wrap;
+    }
+
+    .price-item {
+      flex: 1; min-width: 140px;
+      text-align: center;
+      padding: 6px 16px;
+      border-right: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .price-item:last-child { border-right: none; }
+
+    .price-target { font-size: 11px; color: rgba(255,255,255,0.55); margin-bottom: 3px; }
+    .price-amount { font-size: 22px; font-weight: 800; color: #fff; }
+    .price-unit   { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+    .header-stats { display: flex; gap: 36px; flex-wrap: wrap; }
+    .stat { display: flex; flex-direction: column; }
+    .stat-label { font-size: 11px; color: rgba(255,255,255,0.5); margin-bottom: 2px; }
+    .stat-value { font-size: 18px; font-weight: 800; color: #fff; }
+
+    /* ===== INDUSTRY TABS ===== */
+    .tab-wrap {
+      background: #fff;
+      border-bottom: 2px solid #e8edf3;
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .tab-inner {
+      max-width: 1000px; margin: 0 auto;
+      display: flex; overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tab-inner::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 16px 20px;
+      font-size: 13px; font-weight: 600;
+      color: #888; background: none; border: none;
+      border-bottom: 3px solid transparent;
+      cursor: pointer; white-space: nowrap;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .tab-btn:hover { color: var(--navy); }
+
+    .tab-btn.active {
+      color: var(--navy);
+      border-bottom-color: var(--navy);
+    }
+
+    .tab-btn[data-ind="kensetsu"].active  { color: #c0392b; border-bottom-color: #c0392b; }
+    .tab-btn[data-ind="iryo"].active      { color: #0e7c7b; border-bottom-color: #0e7c7b; }
+    .tab-btn[data-ind="inshoku"].active   { color: #e67e22; border-bottom-color: #e67e22; }
+    .tab-btn[data-ind="shigyo"].active    { color: #1a6fa8; border-bottom-color: #1a6fa8; }
+    .tab-btn[data-ind="back"].active      { color: #7d3c98; border-bottom-color: #7d3c98; }
+
+    /* ===== MAIN ===== */
+    main { max-width: 1000px; margin: 0 auto; padding: 36px 24px 80px; }
+
+    /* ===== INDUSTRY LABEL ===== */
+    .industry-label {
+      display: flex; align-items: center; gap: 12px;
+      background: #fff;
+      border-radius: 12px; padding: 16px 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+      margin-bottom: 32px;
+    }
+
+    .ind-dot {
+      width: 14px; height: 14px; border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .industry-label h2 { font-size: 18px; font-weight: 700; color: var(--navy); }
+    .industry-label p  { font-size: 13px; color: #666; margin-top: 2px; }
+
+    /* ===== OVERVIEW CARDS ===== */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px; margin-bottom: 40px;
+    }
+
+    .ov-card {
+      background: #fff; border-radius: 12px;
+      padding: 20px 16px; text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      border-top: 4px solid var(--navy);
+    }
+
+    .ov-num   { font-size: 30px; font-weight: 800; color: var(--navy); line-height: 1.1; }
+    .ov-label { font-size: 12px; color: #666; margin-top: 6px; }
+
+    /* ===== SECTION ===== */
+    section { margin-bottom: 48px; }
+
+    .sec-title {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 18px; font-weight: 700; color: var(--navy);
+      margin-bottom: 20px; padding-bottom: 10px;
+      border-bottom: 2px solid #dde4ec;
+    }
+
+    .sec-bar { width: 5px; height: 22px; background: var(--navy); border-radius: 3px; flex-shrink: 0; }
+
+    /* ===== 授業構成 ===== */
+    .time-blocks { display: flex; border-radius: 10px; overflow: hidden; }
+
+    .time-block {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 16px 8px; text-align: center;
+    }
+
+    .time-block .mins  { font-size: 18px; font-weight: 800; }
+    .time-block .tlabel { font-size: 11px; margin-top: 3px; line-height: 1.4; }
+
+    .tb1 { background: #dbeafe; color: #1e40af; flex: 1; }
+    .tb2 { background: #dcfce7; color: #166534; flex: 3; }
+    .tb3 { background: #fef3c7; color: #92400e; flex: 2; }
+    .tb4 { background: #ede9fe; color: #5b21b6; flex: 1; }
+
+    /* ===== PHASE CARD ===== */
+    .phase-card {
+      background: #fff; border-radius: 14px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      margin-bottom: 24px; overflow: hidden;
+    }
+
+    .phase-header {
+      display: flex; align-items: center; gap: 14px;
+      padding: 18px 24px; color: #fff;
+    }
+
+    .phase-header.p1 { background: linear-gradient(135deg, #1b4f72, #2e86c1); }
+    .phase-header.p2 { background: linear-gradient(135deg, #0e7c7b, #148f77); }
+    .phase-header.p3 { background: linear-gradient(135deg, #7d3c98, #a569bd); }
+
+    .phase-num {
+      width: 48px; height: 48px;
+      background: rgba(255,255,255,0.2); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 900; flex-shrink: 0;
+    }
+
+    .phase-info h2 { font-size: 16px; font-weight: 700; }
+    .phase-info p  { font-size: 12px; color: rgba(255,255,255,0.75); margin-top: 2px; }
+    .phase-meta { margin-left: auto; text-align: right; flex-shrink: 0; }
+    .phase-meta .pm-main { font-size: 18px; font-weight: 800; }
+    .phase-meta .pm-sub  { font-size: 11px; color: rgba(255,255,255,0.7); margin-top: 2px; }
+
+    /* ===== SESSION ROWS ===== */
+    .session-row {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      border-bottom: 1px solid #f0f0f0;
+      padding: 18px 24px; gap: 16px;
+      transition: background 0.15s;
+    }
+
+    .session-row:last-child { border-bottom: none; }
+    .session-row:hover { background: #fafcff; }
+
+    .sess-num {
+      font-size: 11px; font-weight: 800; color: #bbb;
+      padding-top: 3px;
+    }
+
+    .sess-month {
+      display: inline-block; font-size: 11px; font-weight: 700;
+      border-radius: 8px; padding: 2px 8px;
+      margin-bottom: 5px;
+    }
+
+    .sess-month.m1 { background: #dbeafe; color: #1e40af; }
+    .sess-month.m2 { background: #dbeafe; color: #1e40af; }
+    .sess-month.m3 { background: #dcfce7; color: #166534; }
+    .sess-month.m4 { background: #dcfce7; color: #166534; }
+    .sess-month.m5 { background: #fef3c7; color: #92400e; }
+    .sess-month.m6 { background: #ede9fe; color: #5b21b6; }
+
+    .sess-title { font-size: 14px; font-weight: 700; color: #1a1a2e; margin-bottom: 2px; }
+    .sess-sub   { font-size: 12px; color: #888; margin-bottom: 8px; }
+
+    .sess-common {
+      display: flex; flex-wrap: wrap; gap: 4px;
+      margin-bottom: 8px;
+    }
+
+    .sess-chip {
+      font-size: 11px; background: #f1f5f9; color: #475569;
+      border-radius: 6px; padding: 2px 8px;
+    }
+
+    /* ===== 業種別活用例 ===== */
+    .ind-examples {
+      border-radius: 8px; padding: 10px 14px;
+      margin-top: 4px;
+    }
+
+    .ind-examples-title {
+      font-size: 11px; font-weight: 700;
+      margin-bottom: 5px; letter-spacing: 0.5px;
+    }
+
+    .ind-examples ul {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+
+    .ind-examples ul li {
+      font-size: 12px;
+      display: flex; align-items: flex-start; gap: 6px;
+    }
+
+    .ind-examples ul li::before {
+      content: '';
+      width: 4px; height: 4px; border-radius: 50%;
+      flex-shrink: 0; margin-top: 6px;
+    }
+
+    /* 業種別カラー */
+    .style-kensetsu .ind-examples { background: #fff5f5; }
+    .style-kensetsu .ind-examples-title { color: #c0392b; }
+    .style-kensetsu .ind-examples ul li::before { background: #c0392b; }
+    .style-kensetsu .sess-month { background: #ffe5e5; color: #c0392b; }
+    .style-kensetsu .sec-bar { background: #c0392b; }
+    .style-kensetsu .sec-title { color: #c0392b; }
+
+    .style-iryo .ind-examples { background: #f0fafa; }
+    .style-iryo .ind-examples-title { color: #0e7c7b; }
+    .style-iryo .ind-examples ul li::before { background: #0e7c7b; }
+    .style-iryo .sess-month { background: #e0f5f5; color: #0e7c7b; }
+    .style-iryo .sec-bar { background: #0e7c7b; }
+    .style-iryo .sec-title { color: #0e7c7b; }
+
+    .style-inshoku .ind-examples { background: #fff8f0; }
+    .style-inshoku .ind-examples-title { color: #e67e22; }
+    .style-inshoku .ind-examples ul li::before { background: #e67e22; }
+    .style-inshoku .sess-month { background: #fde9ce; color: #e67e22; }
+    .style-inshoku .sec-bar { background: #e67e22; }
+    .style-inshoku .sec-title { color: #e67e22; }
+
+    .style-shigyo .ind-examples { background: #f0f6ff; }
+    .style-shigyo .ind-examples-title { color: #1a6fa8; }
+    .style-shigyo .ind-examples ul li::before { background: #1a6fa8; }
+    .style-shigyo .sess-month { background: #d4e8fa; color: #1a6fa8; }
+    .style-shigyo .sec-bar { background: #1a6fa8; }
+    .style-shigyo .sec-title { color: #1a6fa8; }
+
+    .style-back .ind-examples { background: #faf0ff; }
+    .style-back .ind-examples-title { color: #7d3c98; }
+    .style-back .ind-examples ul li::before { background: #7d3c98; }
+    .style-back .sess-month { background: #ead6f5; color: #7d3c98; }
+    .style-back .sec-bar { background: #7d3c98; }
+    .style-back .sec-title { color: #7d3c98; }
+
+    /* ===== 必要環境 ===== */
+    .env-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .env-card {
+      background: #fff; border-radius: 10px; padding: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border-top: 3px solid var(--navy);
+    }
+
+    .env-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+    .env-desc  { font-size: 12px; color: #666; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #0d1b2e;
+      color: rgba(255,255,255,0.5);
+      text-align: center; padding: 22px; font-size: 12px;
+    }
+
+    footer strong { color: rgba(255,255,255,0.8); }
+
+    @media (max-width: 700px) {
+      header { padding: 28px 16px; }
+      header h1 { font-size: 20px; }
+      main { padding: 20px 14px 60px; }
+      .phase-meta { display: none; }
+      .session-row { grid-template-columns: 44px 1fr; padding: 14px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">INDUSTRY-SPECIFIC AI JUKU</div>
+  <div class="logo">Ai<span>Mii</span></div>
+  <div class="logo-sub">業務別AI研修塾</div>
+  <h1>Claude Code 活用 6ヶ月プログラム（月2回・全12回・各90分）</h1>
+  <div class="price-bar">
+    <div class="price-item">
+      <div class="price-target">経営者</div>
+      <div class="price-amount">¥49,800</div>
+      <div class="price-unit">月額 / 1名</div>
+    </div>
+    <div class="price-item">
+      <div class="price-target">社会人</div>
+      <div class="price-amount">¥21,000</div>
+      <div class="price-unit">月額 / 1名</div>
+    </div>
+    <div class="price-item">
+      <div class="price-target">学生</div>
+      <div class="price-amount">¥9,800</div>
+      <div class="price-unit">月額 / 1名</div>
+    </div>
+  </div>
+  <div class="header-stats">
+    <div class="stat"><span class="stat-label">期間</span><span class="stat-value">6ヶ月（全12回）</span></div>
+    <div class="stat"><span class="stat-label">頻度</span><span class="stat-value">月2回</span></div>
+    <div class="stat"><span class="stat-label">1回あたり</span><span class="stat-value">90分</span></div>
+    <div class="stat"><span class="stat-label">形式</span><span class="stat-value">ウェビナー</span></div>
+    <div class="stat"><span class="stat-label">特徴</span><span class="stat-value">業種別クラス制</span></div>
+  </div>
+</header>
+
+<!-- タブナビゲーション -->
+<div class="tab-wrap">
+  <div class="tab-inner">
+    <button class="tab-btn active" data-ind="kensetsu">建設・塗装・施工業</button>
+    <button class="tab-btn" data-ind="iryo">医療・介護・福祉</button>
+    <button class="tab-btn" data-ind="inshoku">飲食・小売・サービス業</button>
+    <button class="tab-btn" data-ind="shigyo">士業・コンサル・不動産</button>
+    <button class="tab-btn" data-ind="back">バックオフィス業務</button>
+  </div>
+</div>
+
+<main id="mainContent" class="style-kensetsu">
+
+  <!-- 業種ラベル -->
+  <div class="industry-label" id="industryLabel">
+    <div class="ind-dot" id="indDot" style="background:#c0392b;"></div>
+    <div>
+      <h2 id="indName">建設・塗装・施工業</h2>
+      <p id="indDesc">現場管理・見積・職人採用・顧客対応をAIで効率化する6ヶ月</p>
+    </div>
+  </div>
+
+  <!-- 概要 -->
+  <div class="overview-grid">
+    <div class="ov-card">
+      <div class="ov-num">6ヶ月</div>
+      <div class="ov-label">プログラム期間</div>
+    </div>
+    <div class="ov-card">
+      <div class="ov-num">12回</div>
+      <div class="ov-label">全セッション数</div>
+    </div>
+    <div class="ov-card">
+      <div class="ov-num">月2回</div>
+      <div class="ov-label">受講ペース</div>
+    </div>
+    <div class="ov-card">
+      <div class="ov-num">90分</div>
+      <div class="ov-label">1回あたりの時間</div>
+    </div>
+  </div>
+
+  <!-- 授業構成 -->
+  <section>
+    <div class="sec-title"><div class="sec-bar"></div>1回90分の授業構成</div>
+    <div class="phase-card" style="padding:20px 24px;">
+      <div class="time-blocks">
+        <div class="time-block tb1">
+          <div class="mins">10分</div>
+          <div class="tlabel">前回復習<br>Q&amp;A</div>
+        </div>
+        <div class="time-block tb2">
+          <div class="mins">45分</div>
+          <div class="tlabel">インプット<br>解説・デモ</div>
+        </div>
+        <div class="time-block tb3">
+          <div class="mins">30分</div>
+          <div class="tlabel">ハンズオン<br>手を動かす</div>
+        </div>
+        <div class="time-block tb4">
+          <div class="mins">5分</div>
+          <div class="tlabel">まとめ<br>課題</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- カリキュラム -->
+  <section>
+    <div class="sec-title"><div class="sec-bar"></div>カリキュラム詳細</div>
+
+    <!-- Phase 1 -->
+    <div class="phase-card">
+      <div class="phase-header p1">
+        <div class="phase-num">1</div>
+        <div class="phase-info">
+          <h2>導入・基礎フェーズ</h2>
+          <p>VSCode &amp; Claude Code のセットアップから基本操作まで</p>
+        </div>
+        <div class="phase-meta">
+          <div class="pm-main">1〜2ヶ月目</div>
+          <div class="pm-sub">第1〜4回</div>
+        </div>
+      </div>
+
+      <div class="session-row">
+        <div class="sess-num">第1回</div>
+        <div>
+          <div class="sess-month m1">1ヶ月目 前半</div>
+          <div class="sess-title">オリエンテーション &amp; 環境構築</div>
+          <div class="sess-sub">VSCode と Claude Code を一緒にインストールする</div>
+          <div class="sess-common">
+            <span class="sess-chip">AI時代の働き方</span>
+            <span class="sess-chip">VSCodeインストール・日本語化</span>
+            <span class="sess-chip">Claude Code CLI導入</span>
+            <span class="sess-chip">APIキー取得・初回起動</span>
+          </div>
+          <div class="ind-examples">
+            <div class="ind-examples-title">この業種での活用イメージ</div>
+            <ul id="s1-examples"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="session-row">
+        <div class="sess-num">第2回</div>
+        <div>
+          <div class="sess-month m1">1ヶ月目 後半</div>
+          <div class="sess-title">基本操作 &amp; プロンプトの書き方</div>
+          <div class="sess-sub">AIへの指示の出し方をマスターする</div>
+          <div class="sess-common">
+            <span class="sess-chip">基本コマンド</span>
+            <span class="sess-chip">良いプロンプト・悪いプロンプト</span>
+            <span class="sess-chip">役割指定・出力形式指定</span>
+            <span class="sess-chip">深掘り質問テクニック</span>
+          </div>
+          <div class="ind-examples">
+            <div class="ind-examples-title">この業種での活用イメージ</div>
+            <ul id="s2-examples"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="session-row">
+        <div class="sess-num">第3回</div>
+        <div>
+          <div class="sess-month m2">2ヶ月目 前半</div>
+          <div class="sess-title">ファイル操作・CLAUDE.md・セキュリティ</div>
+          <div class="sess-sub">AIに自分の業務を覚えさせ、安全に使う</div>
+          <div class="sess-common">
+            <span class="sess-chip">ファイル読み込み・会話継続</span>
+            <span class="sess-chip">CLAUDE.md作成</span>
+            <span class="sess-chip">機密情報・個人情報の管理</span>
+            <span class="sess-chip">APIキーの安全管理</span>
+          </div>
+          <div class="ind-examples">
+            <div class="ind-examples-title">この業種での活用イメージ</div>
+            <ul id="s3-examples"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="session-row">
+        <div class="sess-num">第4回</div>
+        <div>
+          <div class="sess-month m2">2ヶ月目 後半</div>
+          <div class="sess-title">復習 &amp; ハンズオン演習 / Phase 1 発表</div>
+          <div class="sess-sub">2ヶ月間の学びを実践で総まとめ</div>
+          <div class="sess-common">
+            <span class="sess-chip">第1〜3回の総復習</span>
+            <span class="sess-chip">業務課題への実践ワーク</span>
+            <span class="sess-chip">各自3分の活用発表</span>
+            <span class="sess-chip">Phase 2 予告</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="phase-card">
+      <div class="phase-header p2">
+        <div class="phase-num">2</div>
+        <div class="phase-info">
+          <h2>文書・業務効率化フェーズ</h2>
+          <p>業種特化の文書作成・データ活用・集客対応をAIで加速する</p>
+        </div>
+        <div class="phase-meta">
+          <div class="pm-main">3〜4ヶ月目</div>
+          <div class="pm-sub">第5〜8回</div>
+        </div>
+      </div>
+
+      <div class="session-row">
+        <div class="sess-num">第5回</div>
+        <div>
+          <div class="sess-month m3">3ヶ月目 前半</div>
+          <div class="sess-title">業種特化の文書・メール・帳票作成</div>
+          <div class="sess-sub">日常の文書業務を劇的に短縮する</div>
+          <div class="ind-examples">
+            <div class="ind-examples-title">この業種での活用例</div>
+            <ul id="s5-examples"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="session-row">
+        <div class="sess-num">第6回</div>
+        <div>
+          <div class="sess-month m3">3ヶ月目 後半</div>
+          <div class="sess-title">データ分析・リサーチ・報告資料</div>
+          <div class="sess-sub">情報収集と分析をAIで10倍速にする</div>
+          <div class="ind-examples">
+            <div class="ind-examples-title">この業種での活用例</div>
+            <ul id="s6-examples"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="session-row">
+        <div class="sess-num">第7回</div>
+        <div>
+          <div class="sess-month m4">4ヶ月目 前半</div>
+          <div class="sess-title">集客・採用・SNS・対外コミュニケーション</div>
+          <div class="sess-sub">発信力と採用力をAIで底上げする</div>
+          <div class="ind-examples">
+            <div class="ind-examples-title">この業種での活用例</div>
+            <ul id="s7-examples"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="session-row">
+        <div class="sess-num">第8回</div>
+        <div>
+          <div class="sess-month m4">4ヶ月目 後半</div>
+          <div class="sess-title">復習 &amp; ハンズオン演習 / Phase 2 発表</div>
+          <div class="sess-sub">業務効率化の成果を数字で見せる</div>
+          <div class="sess-common">
+            <span class="sess-chip">第5〜7回の実践演習</span>
+            <span class="sess-chip">削減工数・時間の計測・発表</span>
+            <span class="sess-chip">受講生同士の事例共有</span>
+            <span class="sess-chip">Phase 3 予告</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="phase-card">
+      <div class="phase-header p3">
+        <div class="phase-num">3</div>
+        <div class="phase-info">
+          <h2>コーディング・応用フェーズ</h2>
+          <p>自動化ツール・Webページ作成・卒業プロジェクトで集大成を迎える</p>
+        </div>
+        <div class="phase-meta">
+          <div class="pm-main">5〜6ヶ月目</div>
+          <div class="pm-sub">第9〜12回</div>
+        </div>
+      </div>
+
+      <div class="session-row">
+        <div class="sess-num">第9回</div>
+        <div>
+          <div class="sess-month m5">5ヶ月目 前半</div>
+          <div class="sess-title">HTML / CSS 入門 &amp; Webページ作成</div>
+          <div class="sess-sub">自分の業務に合ったWebページを作る</div>
+          <div class="sess-common">
+            <span class="sess-chip">HTMLの基本構造</span>
+            <span class="sess-chip">CSSでデザイン調整</span>
+            <span class="sess-chip">Claude Codeで指示して生成</span>
+            <span class="sess-chip">ブラウザ確認・修正サイクル</span>
+          </div>
+          <div class="ind-examples">
+            <div class="ind-examples-title">この業種での制作例</div>
+            <ul id="s9-examples"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="session-row">
+        <div class="sess-num">第10回</div>
+        <div>
+          <div class="sess-month m5">5ヶ月目 後半</div>
+          <div class="sess-title">Python 入門 &amp; 自動化スクリプト</div>
+          <div class="sess-sub">繰り返し作業を1クリックにする</div>
+          <div class="sess-common">
+            <span class="sess-chip">Pythonインストール・基本構文</span>
+            <span class="sess-chip">Excel・CSV操作</span>
+            <span class="sess-chip">ファイル整理の自動化</span>
+            <span class="sess-chip">エラー対処法</span>
+          </div>
+          <div class="ind-examples">
+            <div class="ind-examples-title">この業種での自動化例</div>
+            <ul id="s10-examples"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="session-row">
+        <div class="sess-num">第11回</div>
+        <div>
+          <div class="sess-month m6">6ヶ月目 前半</div>
+          <div class="sess-title">API連携・MCP・チーム活用</div>
+          <div class="sess-sub">Claude Codeを拡張してチームに広げる</div>
+          <div class="sess-common">
+            <span class="sess-chip">API・Slack通知連携</span>
+            <span class="sess-chip">MCP入門</span>
+            <span class="sess-chip">チーム共通CLAUDE.md設計</span>
+            <span class="sess-chip">社内AIガイドライン</span>
+          </div>
+          <div class="ind-examples">
+            <div class="ind-examples-title">この業種での連携例</div>
+            <ul id="s11-examples"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="session-row">
+        <div class="sess-num">第12回</div>
+        <div>
+          <div class="sess-month m6">6ヶ月目 後半</div>
+          <div class="sess-title">卒業プロジェクト発表 &amp; 修了式</div>
+          <div class="sess-sub">6ヶ月間の集大成を発表する</div>
+          <div class="sess-common">
+            <span class="sess-chip">各自5〜10分の発表・デモ実演</span>
+            <span class="sess-chip">相互フィードバック・表彰</span>
+            <span class="sess-chip">継続学習ロードマップ</span>
+            <span class="sess-chip">修了証書の授与</span>
+          </div>
+          <div class="ind-examples">
+            <div class="ind-examples-title">この業種での卒業PJ例</div>
+            <ul id="s12-examples"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 受講に必要な環境 -->
+  <section>
+    <div class="sec-title"><div class="sec-bar"></div>受講に必要な環境</div>
+    <div class="env-grid">
+      <div class="env-card">
+        <div class="env-title">PC（Mac / Windows）</div>
+        <div class="env-desc">メモリ8GB以上推奨。スマホ・タブレット不可</div>
+      </div>
+      <div class="env-card">
+        <div class="env-title">インターネット接続</div>
+        <div class="env-desc">安定した接続（10Mbps以上推奨）</div>
+      </div>
+      <div class="env-card">
+        <div class="env-title">Anthropic APIキー</div>
+        <div class="env-desc">第2回までに取得。第1回で取得方法を案内</div>
+      </div>
+      <div class="env-card">
+        <div class="env-title">カメラ・マイク</div>
+        <div class="env-desc">ウェビナー参加のため。ヘッドセット推奨</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>Claude Code 業務別AI研修塾</strong>　6ヶ月プログラム（全12回・月2回・各90分）<br>
+  お問い合わせ：<strong>株式会社ヤスダグループ</strong>
+</footer>
+
+<script>
+  const industries = {
+    kensetsu: {
+      name: '建設・塗装・施工業',
+      desc: '現場管理・見積・職人採用・顧客対応をAIで効率化する6ヶ月',
+      color: '#c0392b',
+      s1:  ['現場写真の整理・報告にAIを使うイメージをつかむ', '見積書・工事請負契約書の自動生成が目標と知る'],
+      s2:  ['「足場工事の見積書を作って」と指示してみる練習', '職人への作業指示書を生成するプロンプト設計'],
+      s3:  ['顧客の個人情報・施工単価をAIに渡す際の注意点', '会社の施工ルール・使用材料をCLAUDE.mdに設定する'],
+      s5:  ['見積書・工事請負契約書の雛形を自動生成する', '現場日報・施工完了報告書のフォーマット化', '職人への作業指示書を音声メモから生成する', '完工後の顧客向けお礼・アフターフォロー文の作成'],
+      s6:  ['工事原価・材料費データをCSVで集計・分析する', '施工実績・売上推移の月次グラフを自動生成する', '競合他社の施工単価・サービス内容をリサーチする', '工程表・スケジュールの遅延分析レポートを作成する'],
+      s7:  ['施工事例をInstagram・X投稿文として自動生成する', 'リフォーム提案のLINEメッセージ一括作成', '職人採用のIndeed・ハローワーク掲載原稿を生成する', 'お客様の口コミへの返信文を複数パターン生成する'],
+      s9:  ['施工事例ポートフォリオページの作成', '無料見積依頼フォームページの作成', 'お客様向けの施工前後比較ギャラリーページ'],
+      s10: ['見積書・請求書のExcel自動作成スクリプト', '現場写真のファイル名整理・日付別フォルダ分け', '材料費・外注費の月次集計スクリプト'],
+      s11: ['現場完了報告をSlackに自動送信する', '顧客への工事完了メールを自動生成・送信する', '職人への翌日作業内容をLINEで自動通知する'],
+      s12: ['見積書自動生成システムの発表', '現場日報→完工報告書の自動変換ツールの発表', '施工事例SNS投稿の自動化ツールの発表'],
+    },
+    iryo: {
+      name: '医療・介護・福祉',
+      desc: '記録業務・シフト管理・患者対応・スタッフ採用をAIで効率化する6ヶ月',
+      color: '#0e7c7b',
+      s1:  ['記録業務・申し送りにAIを活用するイメージをつかむ', 'ケアプラン・看護記録の文章化が目標と知る'],
+      s2:  ['「デイサービスの活動記録を文章にして」と指示する練習', '申し送り文・業務日誌のプロンプト設計'],
+      s3:  ['患者・利用者情報をAIに渡す際の個人情報管理の徹底', '施設のルール・ケア方針をCLAUDE.mdに設定する'],
+      s5:  ['ケアプラン・看護記録・介護記録の文章化を効率化する', '患者向け説明文書・同意書の文案を自動生成する', 'スタッフ間の申し送り文・連絡事項を整理する', '研修資料・マニュアルのドラフトを自動作成する'],
+      s6:  ['患者数・稼働率・病床数データをCSVで集計・分析する', '薬剤・消耗品の在庫データを整理・発注アラートを設定', '介護記録のパターン分析・傾向レポートを生成する', '事故報告・ヒヤリハット記録を分析してリスク洗い出し'],
+      s7:  ['医院・施設のSNS投稿文（健康情報・季節の話題）を生成', '看護師・介護士・スタッフ採用の求人原稿を作成する', '患者・利用者家族へのお知らせ・ニュースレターを作成', 'ボランティア・地域連携イベントの案内文を生成する'],
+      s9:  ['診療案内・料金表・アクセスページの作成', 'スタッフ紹介・スタッフブログページの作成', '利用者家族向けお知らせページの作成'],
+      s10: ['シフト自動集計・勤務時間計算スクリプト', '記録業務のフォーマット変換・PDF出力スクリプト', '消耗品在庫アラート・発注リスト自動生成'],
+      s11: ['シフト変更・緊急連絡をSlackに自動通知する', 'スタッフへの朝の申し送り内容をLINEで自動配信する', '在庫アラートをグループLINEに自動送信する'],
+      s12: ['記録業務補助ツール（音声→テキスト→記録文）の発表', 'シフト自動集計・公平配分ツールの発表', '申し送りAI自動生成システムの発表'],
+    },
+    inshoku: {
+      name: '飲食・小売・サービス業',
+      desc: 'メニュー・在庫・スタッフ管理・集客SNSをAIで効率化する6ヶ月',
+      color: '#e67e22',
+      s1:  ['SNS投稿・メニュー説明にAIを活用するイメージをつかむ', '売上分析・在庫管理の自動化が目標と知る'],
+      s2:  ['「今週のおすすめメニューのInstagram投稿文を作って」と指示する練習', 'スタッフマニュアル・接客指示のプロンプト設計'],
+      s3:  ['顧客情報・売上データをAIに渡す際の注意点を学ぶ', '店舗のコンセプト・こだわりをCLAUDE.mdに設定する'],
+      s5:  ['スタッフマニュアル・接客マニュアルを自動作成する', 'クレーム対応文・お詫びメールの文案を複数生成する', 'アルバイト募集文・面接質問リストを生成する', '取引先・仕入業者への注文メールを効率化する'],
+      s6:  ['日次売上・客数データをCSVで集計・グラフ化する', '食材廃棄率・原価率データを分析してコスト改善', 'メニュー別・時間帯別の利益率を可視化する', 'Googleマップ・食べログの口コミを分析してサービス改善'],
+      s7:  ['Instagram・X・Facebookの投稿文を一括で複数生成する', 'Googleマップの口コミへの返信文を自動生成する', '食べログ・ホットペッパーの店舗説明文を改善する', '季節・イベントに合わせたキャンペーン告知文を作成する'],
+      s9:  ['メニュー一覧・営業時間・アクセスページの作成', '予約フォーム・テイクアウト注文ページの作成', 'スタッフ募集・採用ページの作成'],
+      s10: ['日次売上・在庫データの自動集計スクリプト', '食材発注リスト・廃棄アラートの自動生成', 'シフト集計・残業代計算スクリプト'],
+      s11: ['売上日報をSlack・LINEに自動送信する', '在庫不足アラートをLINEグループに自動通知する', '口コミ新着通知を自動でオーナーに送信する'],
+      s12: ['売上分析ダッシュボード自動生成ツールの発表', 'SNS投稿文一括生成・スケジュール管理ツールの発表', '在庫・発注管理自動化システムの発表'],
+    },
+    shigyo: {
+      name: '士業・コンサル・不動産',
+      desc: '提案書・契約書・顧客管理・案件管理をAIで高度化する6ヶ月',
+      color: '#1a6fa8',
+      s1:  ['提案書・契約書・顧客報告書にAIを活用するイメージをつかむ', '案件管理・顧客対応の高度化が目標と知る'],
+      s2:  ['「この契約書のリスク箇所を洗い出して」と指示する練習', '顧客向け提案書・議事録のプロンプト設計'],
+      s3:  ['顧客の機密情報・案件情報をAIに渡す際の徹底管理', '自社のサービス内容・料金体系をCLAUDE.mdに設定する'],
+      s5:  ['提案書・企画書・コンサルレポートを高速に生成する', '契約書・規約のリスク箇所抽出と要約（専門家確認前提）', '顧客向け議事録・ミーティングサマリーを自動生成する', '案件進捗報告書・月次レポートの文章化を効率化する'],
+      s6:  ['案件進捗・成約率データをCSVで集計・分析する', '業界動向・競合サービスの市場調査を自動化する', '顧客別売上・案件数の推移グラフを自動生成する', '物件データ・成約データの統計分析レポートを作成する'],
+      s7:  ['専門知識をわかりやすく伝えるコラム・ブログ記事を生成', 'セミナー・勉強会の告知文・LP原稿を作成する', 'サービス紹介・料金体系の説明文を改善する', 'SNS（LinkedIn・X）での思考リーダーシップ投稿を生成'],
+      s9:  ['サービス紹介・料金表・実績ページの作成', '問い合わせフォーム・無料相談申込ページの作成', '物件紹介・会社概要ページの作成'],
+      s10: ['案件管理スプレッドシートの自動更新スクリプト', '契約期限・更新アラートの自動生成スクリプト', '顧客別売上・入金データの自動集計'],
+      s11: ['案件期限・タスクをSlackに自動通知する', '顧客へのフォローメールを自動生成・送信する', '新規問い合わせが来たら即座にSlackに通知する'],
+      s12: ['案件管理AI補助ツールの発表', '提案書・報告書自動生成システムの発表', '顧客フォローメール自動化ツールの発表'],
+    },
+    back: {
+      name: 'バックオフィス業務',
+      desc: '経費・勤怠・人事・総務・広報業務をAIで仕組み化する6ヶ月',
+      color: '#7d3c98',
+      s1:  ['経費精算・勤怠管理・社内規程作成にAIを活用するイメージをつかむ', '申請業務・レポート作成の自動化が目標と知る'],
+      s2:  ['「就業規則の育児休業条項を分かりやすく書いて」と指示する練習', '社内通知・規程・マニュアルのプロンプト設計'],
+      s3:  ['従業員情報・給与データをAIに渡す際の個人情報管理', '会社のルール・規程・組織構造をCLAUDE.mdに設定する'],
+      s5:  ['社内規程・就業規則・社内通知の草案を自動作成する', '経費申請フォームの説明文・チェックリストを生成する', '採用応募者への連絡メール・案内文を一括生成する', '社内報・ニュースレターの文章を自動生成する'],
+      s6:  ['勤怠データ・残業時間をCSVで集計・可視化する', '採用コスト・離職率データを分析してレポート化する', '経費精算データのチェック・異常値の自動検出', '部門別コスト配賦・予算管理データを分析する'],
+      s7:  ['採用サイト・求人ページのコピーを作成する', '福利厚生・社内制度の説明文を従業員向けに生成する', 'プレスリリース・外部向け広報文を自動生成する', '社内SNS・社員インタビュー記事のドラフトを作成する'],
+      s9:  ['社内ポータル・申請フォームページの作成', '採用情報・会社紹介ページの作成', '福利厚生・社内制度案内ページの作成'],
+      s10: ['経費精算データの自動集計・仕分けスクリプト', '勤怠データから残業・有給を自動計算するスクリプト', '請求書・支払明細の自動仕分け・ファイル整理'],
+      s11: ['申請承認フローをSlackで自動通知する', '勤怠未提出者へのリマインドをLINEで自動送信する', '新入社員への入社前案内メールを自動生成・送信する'],
+      s12: ['経費精算自動化システムの発表', '勤怠集計・給与計算補助ツールの発表', '採用広報コンテンツ自動生成ツールの発表'],
+    },
+  };
+
+  function renderExamples(id, items) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = items.map(t => `<li>${t}</li>`).join('');
+  }
+
+  function switchIndustry(ind) {
+    const d = industries[ind];
+    if (!d) return;
+
+    // タブのアクティブ切り替え
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.ind === ind);
+    });
+
+    // スタイルクラス
+    const main = document.getElementById('mainContent');
+    main.className = 'style-' + ind;
+
+    // 業種ラベル更新
+    document.getElementById('indName').textContent = d.name;
+    document.getElementById('indDesc').textContent = d.desc;
+    document.getElementById('indDot').style.background = d.color;
+
+    // 各セッションの活用例更新
+    ['s1','s2','s3','s5','s6','s7','s9','s10','s11','s12'].forEach(id => {
+      if (d[id]) renderExamples(id + '-examples', d[id]);
+    });
+  }
+
+  // タブクリックイベント
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchIndustry(btn.dataset.ind));
+  });
+
+  // 初期表示
+  switchIndustry('kensetsu');
+</script>
+
+</body>
+</html>

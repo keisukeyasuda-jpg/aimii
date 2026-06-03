@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Code 研修カリキュラム｜1年間プログラム</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy:   #0f3460;
+      --blue:   #1a6fa8;
+      --teal:   #0e7c7b;
+      --green:  #27ae60;
+      --orange: #e67e22;
+      --red:    #c0392b;
+      --purple: #8e44ad;
+      --gold:   #d4a017;
+    }
+
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+      background: #f0f3f8;
+      color: #1a1a2e;
+      line-height: 1.7;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
+      color: #fff;
+      padding: 52px 48px 44px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+      color: #a8d8f0;
+    }
+
+    header h1 { font-size: 30px; font-weight: 700; margin-bottom: 6px; }
+    header .sub { font-size: 15px; color: rgba(255,255,255,0.6); margin-bottom: 32px; }
+
+    .header-stats {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .stat { display: flex; flex-direction: column; }
+    .stat-label { font-size: 11px; color: rgba(255,255,255,0.5); margin-bottom: 2px; }
+    .stat-value { font-size: 20px; font-weight: 800; color: #fff; }
+
+    /* ===== MAIN ===== */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    /* ===== OVERVIEW ===== */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+
+    .ov-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 22px 20px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      border-top: 4px solid var(--navy);
+      text-align: center;
+    }
+
+    .ov-card.blue   { border-top-color: var(--blue); }
+    .ov-card.teal   { border-top-color: var(--teal); }
+    .ov-card.green  { border-top-color: var(--green); }
+    .ov-card.orange { border-top-color: var(--orange); }
+    .ov-card.purple { border-top-color: var(--purple); }
+
+    .ov-icon  { font-size: 26px; margin-bottom: 8px; }
+    .ov-num   { font-size: 32px; font-weight: 800; color: var(--navy); line-height: 1.1; }
+    .ov-card.blue   .ov-num { color: var(--blue); }
+    .ov-card.teal   .ov-num { color: var(--teal); }
+    .ov-card.green  .ov-num { color: var(--green); }
+    .ov-card.orange .ov-num { color: var(--orange); }
+    .ov-card.purple .ov-num { color: var(--purple); }
+
+    .ov-label { font-size: 13px; color: #555; margin-top: 4px; }
+
+    /* ===== SECTION ===== */
+    section { margin-bottom: 56px; }
+
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #dde4ec;
+    }
+
+    .sec-icon {
+      width: 36px; height: 36px;
+      background: var(--navy);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; flex-shrink: 0;
+    }
+
+    /* ===== TARGET ===== */
+    .target-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+
+    .target-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      text-align: center;
+    }
+
+    .target-icon { font-size: 32px; margin-bottom: 8px; }
+    .target-name { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .target-desc { font-size: 12px; color: #666; line-height: 1.6; }
+
+    /* ===== PHASE CARDS ===== */
+    .phase-card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.08);
+      margin-bottom: 28px;
+      overflow: hidden;
+    }
+
+    .phase-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 28px;
+      color: #fff;
+    }
+
+    .phase-header.p1 { background: linear-gradient(135deg, #1b4f72, #2e86c1); }
+    .phase-header.p2 { background: linear-gradient(135deg, #0e7c7b, #148f77); }
+    .phase-header.p3 { background: linear-gradient(135deg, #7d3c98, #a569bd); }
+    .phase-header.p4 { background: linear-gradient(135deg, #b7770d, #d4a017); }
+
+    .phase-num {
+      width: 52px; height: 52px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .phase-info h2 { font-size: 18px; font-weight: 700; }
+    .phase-info p  { font-size: 13px; color: rgba(255,255,255,0.75); margin-top: 2px; }
+
+    .phase-meta {
+      margin-left: auto;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .phase-meta .months { font-size: 22px; font-weight: 800; }
+    .phase-meta .weeks  { font-size: 12px; color: rgba(255,255,255,0.7); }
+
+    .phase-body { padding: 0; }
+
+    /* ===== WEEK TABLE ===== */
+    .week-table { width: 100%; border-collapse: collapse; }
+
+    .week-table th {
+      background: #f8fafc;
+      padding: 10px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #888;
+      text-align: left;
+      letter-spacing: 1px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .week-table td {
+      padding: 13px 16px;
+      font-size: 14px;
+      border-bottom: 1px solid #f2f2f2;
+      vertical-align: top;
+    }
+
+    .week-table tr:last-child td { border-bottom: none; }
+    .week-table tr:hover { background: #fafcff; }
+
+    .week-num {
+      font-weight: 800;
+      color: #aaa;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .week-title { font-weight: 700; color: #1a1a2e; }
+    .week-sub   { font-size: 12px; color: #888; margin-top: 2px; }
+
+    .tag {
+      display: inline-block;
+      border-radius: 10px;
+      padding: 2px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tag.setup   { background: #dbeafe; color: #1e40af; }
+    .tag.doc     { background: #dcfce7; color: #166534; }
+    .tag.code    { background: #fef3c7; color: #92400e; }
+    .tag.auto    { background: #ede9fe; color: #5b21b6; }
+    .tag.adv     { background: #fce7f3; color: #9d174d; }
+    .tag.proj    { background: #ffedd5; color: #9a3412; }
+    .tag.review  { background: #f1f5f9; color: #475569; }
+    .tag.special { background: #fef9c3; color: #854d0e; }
+
+    .time-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      color: #888;
+      background: #f1f5f9;
+      border-radius: 8px;
+      padding: 2px 8px;
+    }
+
+    /* ===== 90分構成 ===== */
+    .structure-box {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      padding: 28px;
+      margin-bottom: 32px;
+    }
+
+    .time-blocks {
+      display: flex;
+      gap: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 16px;
+    }
+
+    .time-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 10px;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .time-block .mins  { font-size: 20px; font-weight: 800; }
+    .time-block .label { font-size: 11px; margin-top: 2px; }
+
+    .tb1 { background: #dbeafe; color: #1e40af; flex: 1; }
+    .tb2 { background: #dcfce7; color: #166534; flex: 3; }
+    .tb3 { background: #fef3c7; color: #92400e; flex: 2; }
+    .tb4 { background: #ede9fe; color: #5b21b6; flex: 1; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #0d1b2e;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 24px;
+      font-size: 12px;
+    }
+
+    footer strong { color: rgba(255,255,255,0.8); }
+
+    @media (max-width: 700px) {
+      header { padding: 28px 20px; }
+      header h1 { font-size: 20px; }
+      .header-stats { gap: 20px; }
+      main { padding: 24px 14px 60px; }
+      .phase-meta { display: none; }
+      .week-table th:nth-child(3),
+      .week-table td:nth-child(3) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">CURRICULUM — 1 YEAR PROGRAM</div>
+  <h1>Claude Code 研修カリキュラム</h1>
+  <p class="sub">VSCode 導入からAIコーディング活用まで｜経営者から学生まで対応</p>
+  <div class="header-stats">
+    <div class="stat"><span class="stat-label">期間</span><span class="stat-value">1年間（52回）</span></div>
+    <div class="stat"><span class="stat-label">1回あたり</span><span class="stat-value">90分</span></div>
+    <div class="stat"><span class="stat-label">頻度</span><span class="stat-value">週1回</span></div>
+    <div class="stat"><span class="stat-label">形式</span><span class="stat-value">ウェビナー</span></div>
+    <div class="stat"><span class="stat-label">対象</span><span class="stat-value">経営者学生</span></div>
+  </div>
+</header>
+
+<main>
+
+  <!-- 概要 -->
+  <div class="overview-grid" style="margin-top: 8px;">
+    <div class="ov-card">
+            <div class="ov-num">3ヶ月</div>
+      <div class="ov-label">Phase 1：導入・基礎</div>
+    </div>
+    <div class="ov-card blue">
+            <div class="ov-num">3ヶ月</div>
+      <div class="ov-label">Phase 2：文書・情報活用</div>
+    </div>
+    <div class="ov-card teal">
+            <div class="ov-num">3ヶ月</div>
+      <div class="ov-label">Phase 3：コード・自動化</div>
+    </div>
+    <div class="ov-card purple">
+            <div class="ov-num">3ヶ月</div>
+      <div class="ov-label">Phase 4：応用・卒業PJ</div>
+    </div>
+  </div>
+
+  <!-- 対象者 -->
+  <section>
+    <div class="sec-title">
+      <div class="sec-icon"></div>
+      受講対象者
+    </div>
+    <div class="target-grid">
+      <div class="target-card">
+                <div class="target-name">経営者・役員</div>
+        <div class="target-desc">AIを経営判断に活用業務効率化・コスト削減の視点で学ぶ</div>
+      </div>
+      <div class="target-card">
+                <div class="target-name">管理職・リーダー</div>
+        <div class="target-desc">チームへのAI導入推進業務フロー設計・部下への指導力向上</div>
+      </div>
+      <div class="target-card">
+                <div class="target-name">一般社員</div>
+        <div class="target-desc">日常業務の効率化資料作成・データ処理・メール対応の自動化</div>
+      </div>
+      <div class="target-card">
+                <div class="target-name">学生</div>
+        <div class="target-desc">就活・卒論・課題制作に活用AI時代に必須のリテラシー習得</div>
+      </div>
+      <div class="target-card">
+                <div class="target-name">エンジニア志望</div>
+        <div class="target-desc">AIを使った高速開発コーディング・デバッグ・設計の加速</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1回90分の構成 -->
+  <section>
+    <div class="sec-title">
+      <div class="sec-icon"></div>
+      1回90分の授業構成
+    </div>
+    <div class="structure-box">
+      <div class="time-blocks">
+        <div class="time-block tb1">
+          <div class="mins">10分</div>
+          <div class="label"> 前回復習<br>Q&amp;A</div>
+        </div>
+        <div class="time-block tb2">
+          <div class="mins">45分</div>
+          <div class="label"> インプット<br>解説・デモ</div>
+        </div>
+        <div class="time-block tb3">
+          <div class="mins">30分</div>
+          <div class="label"> ハンズオン<br>実際に手を動かす</div>
+        </div>
+        <div class="time-block tb4">
+          <div class="mins">5分</div>
+          <div class="label"> まとめ<br>課題</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phase 1 -->
+  <section>
+    <div class="sec-title">
+      <div class="sec-icon"></div>
+      フェーズ別カリキュラム
+    </div>
+
+    <div class="phase-card">
+      <div class="phase-header p1">
+        <div class="phase-num">1</div>
+        <div class="phase-info">
+          <h2>導入・基礎フェーズ</h2>
+          <p>VSCode & Claude Code のセットアップから基本操作までPCが苦手な方も安心</p>
+        </div>
+        <div class="phase-meta">
+          <div class="months">3ヶ月</div>
+          <div class="weeks">第113回</div>
+        </div>
+      </div>
+      <div class="phase-body">
+        <table class="week-table">
+          <thead>
+            <tr>
+              <th>回</th>
+              <th>テーマ</th>
+              <th>タグ</th>
+              <th>主な内容</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="week-num">第1回</td>
+              <td><div class="week-title">オリエンテーション & VSCode インストール</div><div class="week-sub">なぜClaude Codeを学ぶのか</div></td>
+              <td><span class="tag setup">セットアップ</span></td>
+              <td>AI時代の働き方／VSCode ダウンロード・日本語化・基本設定</td>
+            </tr>
+            <tr>
+              <td class="week-num">第2回</td>
+              <td><div class="week-title">Claude Code インストール</div><div class="week-sub">APIキーの取得と設定</div></td>
+              <td><span class="tag setup">セットアップ</span></td>
+              <td>Node.js インストール／Claude Code CLI 導入／APIキー設定／初回起動</td>
+            </tr>
+            <tr>
+              <td class="week-num">第3回</td>
+              <td><div class="week-title">はじめての Claude Code 操作</div><div class="week-sub">画面の見方・基本コマンド</div></td>
+              <td><span class="tag setup">セットアップ</span></td>
+              <td>ターミナルの使い方／claudeコマンド基礎／ファイル読み込み／簡単な質問</td>
+            </tr>
+            <tr>
+              <td class="week-num">第4回</td>
+              <td><div class="week-title">プロンプトの書き方 基礎①</div><div class="week-sub">伝わる指示の出し方</div></td>
+              <td><span class="tag setup">セットアップ</span></td>
+              <td>良いプロンプト・悪いプロンプトの違い／役割指定／出力形式の指定</td>
+            </tr>
+            <tr>
+              <td class="week-num">第5回</td>
+              <td><div class="week-title">プロンプトの書き方 基礎②</div><div class="week-sub">具体的な指示で精度を上げる</div></td>
+              <td><span class="tag setup">セットアップ</span></td>
+              <td>文脈の与え方／ステップ指示／Few-shot（例示）の使い方</td>
+            </tr>
+            <tr>
+              <td class="week-num">第6回</td>
+              <td><div class="week-title">VSCode 活用基礎</div><div class="week-sub">エディタを使いこなす</div></td>
+              <td><span class="tag setup">セットアップ</span></td>
+              <td>フォルダ管理／拡張機能インストール／ショートカットキー20選／Claude Code連携</td>
+            </tr>
+            <tr>
+              <td class="week-num">第7回</td>
+              <td><div class="week-title">ファイル操作と会話の流れ</div><div class="week-sub">ファイルを渡してAIに読ませる</div></td>
+              <td><span class="tag setup">セットアップ</span></td>
+              <td>ファイルの読み込み方／複数ファイルの扱い／会話の継続・リセット</td>
+            </tr>
+            <tr>
+              <td class="week-num">第8回</td>
+              <td><div class="week-title">CLAUDE.md の作成</div><div class="week-sub">AIに自分のことを覚えさせる</div></td>
+              <td><span class="tag setup">セットアップ</span></td>
+              <td>CLAUDE.mdとは何か／自己紹介・ルール・好みの設定方法</td>
+            </tr>
+            <tr>
+              <td class="week-num">第9回</td>
+              <td><div class="week-title">AIとの対話スキル向上</div><div class="week-sub">思い通りの答えを引き出す</div></td>
+              <td><span class="tag setup">セットアップ</span></td>
+              <td>深掘り質問テクニック／修正依頼の仕方／Chain of Thought活用</td>
+            </tr>
+            <tr>
+              <td class="week-num">第10回</td>
+              <td><div class="week-title">セキュリティと情報管理</div><div class="week-sub">AIに渡してはいけない情報</div></td>
+              <td><span class="tag review">注意事項</span></td>
+              <td>個人情報・機密情報の取り扱い／APIキーの管理/.gitignoreの設定</td>
+            </tr>
+            <tr>
+              <td class="week-num">第11回</td>
+              <td><div class="week-title">復習 & ハンズオン演習①</div><div class="week-sub">Phase 1 前半の総まとめ</div></td>
+              <td><span class="tag review">復習</span></td>
+              <td>第110回の内容を実践形式で復習／よくある詰まりポイント解説</td>
+            </tr>
+            <tr>
+              <td class="week-num">第12回</td>
+              <td><div class="week-title">受講生の業務・学習への応用①</div><div class="week-sub">自分の現場に当てはめる</div></td>
+              <td><span class="tag special">個別活用</span></td>
+              <td>各受講生が自分の業務・課題にClaude Codeを使う実践ワーク</td>
+            </tr>
+            <tr>
+              <td class="week-num">第13回</td>
+              <td><div class="week-title">Phase 1 発表 & フィードバック</div><div class="week-sub">3ヶ月間の学びを振り返る</div></td>
+              <td><span class="tag review">発表</span></td>
+              <td>各自の活用事例を発表（3分）／講師フィードバック／Phase 2 への準備</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="phase-card">
+      <div class="phase-header p2">
+        <div class="phase-num">2</div>
+        <div class="phase-info">
+          <h2>文書・情報処理活用フェーズ</h2>
+          <p>コードを書かずにできる業務効率化経営者・管理職・一般社員が最も恩恵を受けるフェーズ</p>
+        </div>
+        <div class="phase-meta">
+          <div class="months">3ヶ月</div>
+          <div class="weeks">第1426回</div>
+        </div>
+      </div>
+      <div class="phase-body">
+        <table class="week-table">
+          <thead>
+            <tr>
+              <th>回</th>
+              <th>テーマ</th>
+              <th>タグ</th>
+              <th>主な内容</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="week-num">第14回</td>
+              <td><div class="week-title">ビジネス文書の作成①</div><div class="week-sub">提案書・報告書を瞬時に生成</div></td>
+              <td><span class="tag doc">文書活用</span></td>
+              <td>提案書・企画書のテンプレート作成／目的・構成・文体の指定</td>
+            </tr>
+            <tr>
+              <td class="week-num">第15回</td>
+              <td><div class="week-title">ビジネス文書の作成②</div><div class="week-sub">メール・議事録の自動化</div></td>
+              <td><span class="tag doc">文書活用</span></td>
+              <td>メール文案の一括生成／議事録のフォーマット化／クレーム対応文の作成</td>
+            </tr>
+            <tr>
+              <td class="week-num">第16回</td>
+              <td><div class="week-title">データ分析① CSV・表データ</div><div class="week-sub">Excelデータを読み解く</div></td>
+              <td><span class="tag doc">文書活用</span></td>
+              <td>CSVファイルをClaudeに読ませる／売上データの分析・コメント生成</td>
+            </tr>
+            <tr>
+              <td class="week-num">第17回</td>
+              <td><div class="week-title">データ分析② グラフ・可視化</div><div class="week-sub">データをわかりやすく伝える</div></td>
+              <td><span class="tag doc">文書活用</span></td>
+              <td>グラフ用データの整理／Chart.js・Pythonでの可視化コード生成</td>
+            </tr>
+            <tr>
+              <td class="week-num">第18回</td>
+              <td><div class="week-title">リサーチ・情報収集</div><div class="week-sub">調査時間を10分の1に</div></td>
+              <td><span class="tag doc">文書活用</span></td>
+              <td>競合分析・市場調査の指示方法／情報の整理・要約・比較表の生成</td>
+            </tr>
+            <tr>
+              <td class="week-num">第19回</td>
+              <td><div class="week-title">プレゼン資料の構成設計</div><div class="week-sub">スライド構成をAIに考えさせる</div></td>
+              <td><span class="tag doc">文書活用</span></td>
+              <td>スライド構成のアウトライン生成／各スライドのテキスト・話し方の生成</td>
+            </tr>
+            <tr>
+              <td class="week-num">第20回</td>
+              <td><div class="week-title">SNS・マーケティング文章</div><div class="week-sub">集客につながるコピーを量産</div></td>
+              <td><span class="tag doc">文書活用</span></td>
+              <td>Instagram・X・Lineの投稿文生成／A/Bテスト用の複数バリエーション作成</td>
+            </tr>
+            <tr>
+              <td class="week-num">第21回</td>
+              <td><div class="week-title">採用・教育コンテンツ作成</div><div class="week-sub">人材育成をAIでサポート</div></td>
+              <td><span class="tag doc">文書活用</span></td>
+              <td>求人票・面接質問リスト／研修資料・マニュアルの自動生成</td>
+            </tr>
+            <tr>
+              <td class="week-num">第22回</td>
+              <td><div class="week-title">契約書・法的文書の理解</div><div class="week-sub">難解な文書を平易に読み解く</div></td>
+              <td><span class="tag doc">文書活用</span></td>
+              <td>契約書のリスク箇所を洗い出す指示法／要約・ポイント抽出／※専門家確認前提</td>
+            </tr>
+            <tr>
+              <td class="week-num">第23回</td>
+              <td><div class="week-title">翻訳・多言語対応</div><div class="week-sub">英語・中国語の壁をなくす</div></td>
+              <td><span class="tag doc">文書活用</span></td>
+              <td>ビジネス翻訳のニュアンス調整／多言語メール一括生成／逆翻訳チェック</td>
+            </tr>
+            <tr>
+              <td class="week-num">第24回</td>
+              <td><div class="week-title">復習 & ハンズオン演習②</div><div class="week-sub">Phase 2 の総まとめ</div></td>
+              <td><span class="tag review">復習</span></td>
+              <td>第1423回の実践演習／受講生の業務課題をその場で解決するワーク</td>
+            </tr>
+            <tr>
+              <td class="week-num">第25回</td>
+              <td><div class="week-title">受講生の業務・学習への応用②</div><div class="week-sub">成果を測定する</div></td>
+              <td><span class="tag special">個別活用</span></td>
+              <td>導入前後の時間比較／AIを使って削減できた工数の可視化</td>
+            </tr>
+            <tr>
+              <td class="week-num">第26回</td>
+              <td><div class="week-title">Phase 2 発表 & フィードバック</div><div class="week-sub">業務活用の成果を共有</div></td>
+              <td><span class="tag review">発表</span></td>
+              <td>AIで最も効率化できた業務を発表／受講生同士の学び合い</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="phase-card">
+      <div class="phase-header p3">
+        <div class="phase-num">3</div>
+        <div class="phase-info">
+          <h2>コーディング・自動化フェーズ</h2>
+          <p>ノーコードの壁を超え簡単なプログラムと自動化を体験業務の仕組み化を実現</p>
+        </div>
+        <div class="phase-meta">
+          <div class="months">3ヶ月</div>
+          <div class="weeks">第2739回</div>
+        </div>
+      </div>
+      <div class="phase-body">
+        <table class="week-table">
+          <thead>
+            <tr>
+              <th>回</th>
+              <th>テーマ</th>
+              <th>タグ</th>
+              <th>主な内容</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="week-num">第27回</td>
+              <td><div class="week-title">HTML入門 ① Webページを作る</div><div class="week-sub">自分のWebページが10分で完成</div></td>
+              <td><span class="tag code">コーディング</span></td>
+              <td>HTMLの基本構造／Claude Codeに指示してWebページ生成／ブラウザ確認</td>
+            </tr>
+            <tr>
+              <td class="week-num">第28回</td>
+              <td><div class="week-title">HTML入門 ② デザインを整える</div><div class="week-sub">CSSでビジュアルを改善</div></td>
+              <td><span class="tag code">コーディング</span></td>
+              <td>CSSの基本／色・フォント・レイアウトの指示方法／事業計画書HTML化</td>
+            </tr>
+            <tr>
+              <td class="week-num">第29回</td>
+              <td><div class="week-title">Python 入門 ①</div><div class="week-sub">プログラミングを怖くなくす</div></td>
+              <td><span class="tag code">コーディング</span></td>
+              <td>Pythonとは何か／インストール／変数・繰り返し・条件分岐をAIで理解</td>
+            </tr>
+            <tr>
+              <td class="week-num">第30回</td>
+              <td><div class="week-title">Python 入門 ② ファイル操作</div><div class="week-sub">Excelを自動で処理する</div></td>
+              <td><span class="tag code">コーディング</span></td>
+              <td>openpyxl・pandasでExcel操作／CSVの読み書き・集計スクリプト生成</td>
+            </tr>
+            <tr>
+              <td class="week-num">第31回</td>
+              <td><div class="week-title">繰り返し作業の自動化 ①</div><div class="week-sub">毎日やっている作業を1クリックに</div></td>
+              <td><span class="tag auto">自動化</span></td>
+              <td>フォルダ整理・ファイルリネームの自動化スクリプト生成と実行</td>
+            </tr>
+            <tr>
+              <td class="week-num">第32回</td>
+              <td><div class="week-title">繰り返し作業の自動化 ②</div><div class="week-sub">レポート・集計の自動生成</div></td>
+              <td><span class="tag auto">自動化</span></td>
+              <td>日次・週次レポートの自動集計スクリプト／メール送信の自動化</td>
+            </tr>
+            <tr>
+              <td class="week-num">第33回</td>
+              <td><div class="week-title">Web スクレイピング 入門</div><div class="week-sub">Webの情報を自動収集する</div></td>
+              <td><span class="tag auto">自動化</span></td>
+              <td>beautifulsoup4 / requests でWebデータ収集／価格・情報の定期取得</td>
+            </tr>
+            <tr>
+              <td class="week-num">第34回</td>
+              <td><div class="week-title">API 連携 入門</div><div class="week-sub">外部サービスと繋げる</div></td>
+              <td><span class="tag auto">自動化</span></td>
+              <td>APIとは何か／Claude API / Google API の基本使用法／Slack通知連携</td>
+            </tr>
+            <tr>
+              <td class="week-num">第35回</td>
+              <td><div class="week-title">簡単なWebアプリ作成 ①</div><div class="week-sub">自分だけのツールを作る</div></td>
+              <td><span class="tag code">コーディング</span></td>
+              <td>Flask / Streamlit でWebアプリ雛形生成／テキスト入力→AI出力の簡易アプリ</td>
+            </tr>
+            <tr>
+              <td class="week-num">第36回</td>
+              <td><div class="week-title">簡単なWebアプリ作成 ②</div><div class="week-sub">業務ツールに仕上げる</div></td>
+              <td><span class="tag code">コーディング</span></td>
+              <td>フォーム入力→データ保存→結果表示の一連流れ／実務活用イメージ</td>
+            </tr>
+            <tr>
+              <td class="week-num">第37回</td>
+              <td><div class="week-title">デバッグ・エラー対応</div><div class="week-sub">エラーを怖がらないために</div></td>
+              <td><span class="tag code">コーディング</span></td>
+              <td>エラーメッセージの読み方／ClaudeにエラーをコピペしてFix依頼する方法</td>
+            </tr>
+            <tr>
+              <td class="week-num">第38回</td>
+              <td><div class="week-title">復習 & ハンズオン演習③</div><div class="week-sub">Phase 3 の総まとめ</div></td>
+              <td><span class="tag review">復習</span></td>
+              <td>自動化・コーディングの総合演習／各自の業務で実際に動くスクリプト作成</td>
+            </tr>
+            <tr>
+              <td class="week-num">第39回</td>
+              <td><div class="week-title">Phase 3 発表 & フィードバック</div><div class="week-sub">作ったものを見せ合う</div></td>
+              <td><span class="tag review">発表</span></td>
+              <td>作成したツール・自動化スクリプトを実演発表／受講生同士のコードレビュー</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Phase 4 -->
+    <div class="phase-card">
+      <div class="phase-header p4">
+        <div class="phase-num">4</div>
+        <div class="phase-info">
+          <h2>応用・卒業プロジェクトフェーズ</h2>
+          <p>MCPやエージェント設計など発展的な活用へ最後は自分だけの成果物を作り発表する</p>
+        </div>
+        <div class="phase-meta">
+          <div class="months">3ヶ月</div>
+          <div class="weeks">第4052回</div>
+        </div>
+      </div>
+      <div class="phase-body">
+        <table class="week-table">
+          <thead>
+            <tr>
+              <th>回</th>
+              <th>テーマ</th>
+              <th>タグ</th>
+              <th>主な内容</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="week-num">第40回</td>
+              <td><div class="week-title">MCP（Model Context Protocol）入門</div><div class="week-sub">Claude Codeを拡張する</div></td>
+              <td><span class="tag adv">応用</span></td>
+              <td>MCPとは何か／Claude Codeに外部ツールを接続する方法／実例デモ</td>
+            </tr>
+            <tr>
+              <td class="week-num">第41回</td>
+              <td><div class="week-title">カスタム設定・ショートカット</div><div class="week-sub">自分専用の環境を作る</div></td>
+              <td><span class="tag adv">応用</span></td>
+              <td>スラッシュコマンド設定／フック（自動実行）の設定／設定ファイルの管理</td>
+            </tr>
+            <tr>
+              <td class="week-num">第42回</td>
+              <td><div class="week-title">チーム活用・共有設定</div><div class="week-sub">組織にAIを広げる</div></td>
+              <td><span class="tag adv">応用</span></td>
+              <td>チーム共通のCLAUDE.md設計／権限管理／社内AIガイドラインの作り方</td>
+            </tr>
+            <tr>
+              <td class="week-num">第43回</td>
+              <td><div class="week-title">AIエージェント設計 入門</div><div class="week-sub">AIに仕事を任せる仕組みを作る</div></td>
+              <td><span class="tag adv">応用</span></td>
+              <td>エージェントとは何か／サブエージェントの設計思想／実務での活用シナリオ</td>
+            </tr>
+            <tr>
+              <td class="week-num">第44回</td>
+              <td><div class="week-title">Git・バージョン管理 入門</div><div class="week-sub">作業履歴を守る習慣</div></td>
+              <td><span class="tag adv">応用</span></td>
+              <td>Gitの基本操作をClaude Codeと一緒に学ぶ／GitHub入門／変更の管理方法</td>
+            </tr>
+            <tr>
+              <td class="week-num">第45回</td>
+              <td><div class="week-title">AIコスト管理と最適化</div><div class="week-sub">賢くAIを使いお金を守る</div></td>
+              <td><span class="tag adv">応用</span></td>
+              <td>APIコストの仕組み／トークン節約の指示方法／キャッシュ・バッチ処理活用</td>
+            </tr>
+            <tr>
+              <td class="week-num">第46回</td>
+              <td><div class="week-title">卒業プロジェクト キックオフ</div><div class="week-sub">自分だけの作品を作る</div></td>
+              <td><span class="tag proj">卒業PJ</span></td>
+              <td>テーマ設定・ゴール定義／プロジェクト計画書の作成／講師によるアドバイス</td>
+            </tr>
+            <tr>
+              <td class="week-num">第47回</td>
+              <td><div class="week-title">卒業プロジェクト 制作①</div><div class="week-sub">手を動かして作る</div></td>
+              <td><span class="tag proj">卒業PJ</span></td>
+              <td>各自プロジェクト制作／講師・受講生間でのフィードバック・壁打ち</td>
+            </tr>
+            <tr>
+              <td class="week-num">第48回</td>
+              <td><div class="week-title">卒業プロジェクト 制作②</div><div class="week-sub">完成度を高める</div></td>
+              <td><span class="tag proj">卒業PJ</span></td>
+              <td>中間発表・相互レビュー／課題の洗い出し・修正／完成に向けた追い込み</td>
+            </tr>
+            <tr>
+              <td class="week-num">第49回</td>
+              <td><div class="week-title">卒業プロジェクト 制作③</div><div class="week-sub">発表準備</div></td>
+              <td><span class="tag proj">卒業PJ</span></td>
+              <td>発表資料作成（Claude Code活用）／デモシナリオ準備／最終確認</td>
+            </tr>
+            <tr>
+              <td class="week-num">第50回</td>
+              <td><div class="week-title">AI活用の未来と次のステップ</div><div class="week-sub">1年後の自分と業界動向</div></td>
+              <td><span class="tag special">特別講義</span></td>
+              <td>AI業界の最新動向／修了後に伸ばすべきスキル／継続学習のロードマップ</td>
+            </tr>
+            <tr>
+              <td class="week-num">第51回</td>
+              <td><div class="week-title"> 卒業プロジェクト 発表会</div><div class="week-sub">1年間の集大成を発表</div></td>
+              <td><span class="tag proj">卒業PJ</span></td>
+              <td>各自510分の発表／デモ実演／審査・投票／Best Project 表彰</td>
+            </tr>
+            <tr>
+              <td class="week-num">第52回</td>
+              <td><div class="week-title"> 修了式 & 懇親会</div><div class="week-sub">1年間お疲れ様でした</div></td>
+              <td><span class="tag special">修了式</span></td>
+              <td>修了証書の授与／1年間の振り返り動画／修了後コミュニティの案内</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 必要環境 -->
+  <section>
+    <div class="sec-title">
+      <div class="sec-icon"></div>
+      受講に必要な環境
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px;">
+      <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+                <div style="font-weight:700; margin-bottom:4px;">PC（Mac / Windows）</div>
+        <div style="font-size:13px; color:#666;">メモリ8GB以上推奨スマホ・タブレット不可</div>
+      </div>
+      <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+                <div style="font-weight:700; margin-bottom:4px;">インターネット接続</div>
+        <div style="font-size:13px; color:#666;">安定した接続（10Mbps以上推奨）</div>
+      </div>
+      <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+                <div style="font-weight:700; margin-bottom:4px;">Anthropic APIキー</div>
+        <div style="font-size:13px; color:#666;">第2回までに取得取得方法は第1回で案内</div>
+      </div>
+      <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+                <div style="font-weight:700; margin-bottom:4px;">カメラ・マイク</div>
+        <div style="font-size:13px; color:#666;">ウェビナー参加のためヘッドセット推奨</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>Claude Code 研修カリキュラム</strong>1年間プログラム（全52回・各90分）<br>
+  作成日：2026年5月29日｜本資料は社外秘です
+</footer>
+
+</body>
+</html>

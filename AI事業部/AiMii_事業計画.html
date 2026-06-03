@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AiMii 事業計画書</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+      background: #f0f3f8;
+      color: #1a1a2e;
+      line-height: 1.7;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
+      color: #fff;
+      padding: 44px 40px 36px;
+      position: relative; overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute; top: -80px; right: -80px;
+      width: 320px; height: 320px; border-radius: 50%;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 4px 16px; font-size: 11px; letter-spacing: 2px;
+      margin-bottom: 14px; color: #a8d8f0;
+    }
+
+    .logo {
+      font-size: 38px; font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 4px;
+    }
+
+    .logo span { color: #4fc3f7; }
+
+    header h1 { font-size: 15px; color: rgba(255,255,255,0.65); margin-bottom: 4px; }
+    header .sub { font-size: 13px; color: rgba(255,255,255,0.45); }
+
+    /* ===== MAIN ===== */
+    main { max-width: 980px; margin: 0 auto; padding: 36px 24px 80px; }
+
+    /* ===== 料金プランカード ===== */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px; margin-bottom: 36px;
+    }
+
+    .plan-card {
+      background: #fff; border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.09);
+      overflow: hidden;
+    }
+
+    .plan-header {
+      padding: 16px 20px; color: #fff; text-align: center;
+    }
+
+    .plan-header.corporate { background: linear-gradient(135deg, #0f3460, #1a6fa8); }
+    .plan-header.worker    { background: linear-gradient(135deg, #0e7c7b, #148f77); }
+    .plan-header.student   { background: linear-gradient(135deg, #7d3c98, #a569bd); }
+
+    .plan-name    { font-size: 13px; font-weight: 700; opacity: 0.85; margin-bottom: 4px; }
+    .plan-price   { font-size: 32px; font-weight: 900; line-height: 1; }
+    .plan-unit    { font-size: 12px; opacity: 0.8; margin-top: 4px; }
+
+    .plan-body { padding: 16px 20px; }
+
+    .plan-field label { display: block; font-size: 12px; color: #666; margin-bottom: 4px; }
+    .plan-field input {
+      width: 100%; padding: 8px 12px;
+      border: 1.5px solid #dde4ec; border-radius: 8px;
+      font-size: 16px; font-weight: 700; color: #0f3460;
+      background: #f8fafc;
+      transition: border-color 0.2s;
+    }
+    .plan-field input:focus {
+      outline: none; border-color: #0f3460;
+      box-shadow: 0 0 0 3px rgba(15,52,96,0.12);
+      background: #fff;
+    }
+    .plan-field .hint { font-size: 11px; color: #aaa; margin-top: 3px; }
+
+    .plan-monthly {
+      margin-top: 12px; padding-top: 12px;
+      border-top: 1px solid #f0f0f0;
+      display: flex; justify-content: space-between;
+      font-size: 13px; color: #555;
+    }
+
+    .plan-monthly strong { color: #0f3460; font-weight: 800; }
+
+    /* ===== コスト入力パネル ===== */
+    .cost-panel {
+      background: #fff; border-radius: 14px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      margin-bottom: 36px; overflow: hidden;
+      border: 2px solid #0f3460;
+    }
+
+    .cost-panel-header {
+      background: #0f3460; color: #fff;
+      padding: 12px 22px;
+      font-size: 14px; font-weight: 700;
+    }
+
+    .cost-grid-inner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    .cost-group {
+      padding: 18px 20px;
+      border-right: 1px solid #eee;
+      border-bottom: 1px solid #eee;
+    }
+
+    .cost-group-title {
+      font-size: 11px; color: #0f3460; font-weight: 700;
+      letter-spacing: 1px; margin-bottom: 12px;
+      padding-bottom: 5px; border-bottom: 1px solid #e8edf3;
+    }
+
+    .cf { margin-bottom: 10px; }
+    .cf label { display: block; font-size: 12px; color: #666; margin-bottom: 3px; }
+    .cf input {
+      width: 100%; padding: 7px 10px;
+      border: 1.5px solid #dde4ec; border-radius: 7px;
+      font-size: 15px; font-weight: 700; color: #c0392b;
+      background: #fff9f9; transition: border-color 0.2s;
+    }
+    .cf input:focus {
+      outline: none; border-color: #c0392b;
+      box-shadow: 0 0 0 3px rgba(192,57,43,0.1);
+      background: #fff;
+    }
+    .cf .hint { font-size: 11px; color: #aaa; margin-top: 2px; }
+
+    .cost-note {
+      padding: 10px 20px 12px;
+      font-size: 12px; color: #888;
+      background: #fafbfc;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    /* ===== KPIカード ===== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px; margin-bottom: 36px;
+    }
+
+    .kpi-card {
+      background: #fff; border-radius: 12px;
+      padding: 18px 14px; text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+      border-top: 4px solid #0f3460;
+    }
+
+    .kpi-card.green  { border-top-color: #27ae60; }
+    .kpi-card.red    { border-top-color: #c0392b; }
+    .kpi-card.orange { border-top-color: #e67e22; }
+    .kpi-card.purple { border-top-color: #8e44ad; }
+    .kpi-card.teal   { border-top-color: #0e7c7b; }
+
+    .kpi-unit   { font-size: 11px; color: #888; margin-bottom: 3px; }
+    .kpi-number { font-size: 24px; font-weight: 800; color: #0f3460; line-height: 1.1; }
+    .kpi-card.green  .kpi-number { color: #27ae60; }
+    .kpi-card.red    .kpi-number { color: #c0392b; }
+    .kpi-card.orange .kpi-number { color: #e67e22; }
+    .kpi-card.purple .kpi-number { color: #8e44ad; }
+    .kpi-card.teal   .kpi-number { color: #0e7c7b; }
+    .kpi-label { font-size: 11px; color: #999; margin-top: 4px; }
+
+    /* ===== セクション ===== */
+    section { margin-bottom: 40px; }
+
+    .sec-title {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 17px; font-weight: 700; color: #0f3460;
+      margin-bottom: 16px; padding-bottom: 10px;
+      border-bottom: 2px solid #dde4ec;
+    }
+
+    .sec-bar { width: 5px; height: 20px; background: #0f3460; border-radius: 3px; flex-shrink: 0; }
+
+    /* ===== テーブル共通 ===== */
+    .table-wrap {
+      background: #fff; border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+      overflow-x: auto;
+    }
+
+    table { width: 100%; border-collapse: collapse; min-width: 600px; }
+
+    thead tr { background: #0f3460; color: #fff; }
+    th { padding: 11px 13px; font-size: 12px; font-weight: 600; text-align: center; white-space: nowrap; }
+    th:first-child { text-align: left; }
+
+    td { padding: 11px 13px; font-size: 13px; text-align: center; border-bottom: 1px solid #f0f0f0; }
+    td:first-child { text-align: left; font-weight: 700; color: #333; }
+
+    tbody tr:hover { background: #fafcff; }
+    tbody tr:last-child td { border-bottom: none; }
+
+    td.neg { color: #c0392b; }
+    td.pos { color: #27ae60; font-weight: 700; }
+    td.cum { color: #0f3460; font-weight: 700; }
+
+    .total-row { background: #0f3460 !important; }
+    .total-row td { color: #fff !important; font-weight: 700; border-bottom: none; }
+
+    /* ===== 損益分岐点 ===== */
+    .breakeven-box {
+      background: linear-gradient(135deg, #eafaf1, #f0fff4);
+      border: 2px solid #27ae60;
+      border-radius: 14px; padding: 28px 24px; text-align: center;
+    }
+
+    .be-label { font-size: 13px; color: #27ae60; font-weight: 700; margin-bottom: 8px; }
+    .be-num   { font-size: 40px; font-weight: 800; color: #1e8449; line-height: 1; }
+    .be-unit  { font-size: 15px; color: #27ae60; }
+    .be-desc  { font-size: 13px; color: #555; margin-top: 10px; }
+
+    /* ===== スケール ===== */
+    .active-row { background: #eaf4ff !important; }
+
+    /* ===== フッター ===== */
+    footer {
+      background: #0d1b2e; color: rgba(255,255,255,0.5);
+      text-align: center; padding: 22px; font-size: 12px;
+    }
+    footer strong { color: rgba(255,255,255,0.8); }
+
+    @media (max-width: 600px) {
+      header { padding: 28px 16px; }
+      .logo { font-size: 28px; }
+      main { padding: 20px 14px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">BUSINESS PLAN — EDITABLE</div>
+  <div class="logo">Ai<span>Mii</span></div>
+  <h1>業務別AI研修塾 事業計画書</h1>
+  <p class="sub">Claude Code 活用 6ヶ月プログラム（月2回・全12回・各90分）</p>
+</header>
+
+<main>
+
+  <!-- 料金プラン -->
+  <section style="margin-bottom:36px;">
+    <div class="sec-title"><div class="sec-bar"></div>料金プラン設定</div>
+    <div class="plan-grid">
+
+      <!-- 経営者プラン -->
+      <div class="plan-card">
+        <div class="plan-header corporate">
+          <div class="plan-name">経営者プラン</div>
+          <div class="plan-price">¥49,800</div>
+          <div class="plan-unit">月額 / 1名</div>
+        </div>
+        <div class="plan-body">
+          <div class="plan-field">
+            <label>受講者数（月）</label>
+            <input type="number" id="corp-count" value="5">
+            <div class="hint">名 × 49,800円</div>
+          </div>
+          <div class="plan-monthly">
+            <span>月間売上</span>
+            <strong id="corp-monthly">—</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- 社会人プラン -->
+      <div class="plan-card">
+        <div class="plan-header worker">
+          <div class="plan-name">社会人個人プラン</div>
+          <div class="plan-price">¥21,000</div>
+          <div class="plan-unit">月額 / 名</div>
+        </div>
+        <div class="plan-body">
+          <div class="plan-field">
+            <label>受講者数（月）</label>
+            <input type="number" id="worker-count" value="10">
+            <div class="hint">名 × 21,000円</div>
+          </div>
+          <div class="plan-monthly">
+            <span>月間売上</span>
+            <strong id="worker-monthly">—</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- 学生プラン -->
+      <div class="plan-card">
+        <div class="plan-header student">
+          <div class="plan-name">学生プラン</div>
+          <div class="plan-price">¥9,800</div>
+          <div class="plan-unit">月額 / 名</div>
+        </div>
+        <div class="plan-body">
+          <div class="plan-field">
+            <label>受講者数（月）</label>
+            <input type="number" id="student-count" value="5">
+            <div class="hint">名 × 9,800円</div>
+          </div>
+          <div class="plan-monthly">
+            <span>月間売上</span>
+            <strong id="student-monthly">—</strong>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- コスト入力 -->
+  <div class="cost-panel" style="margin-bottom:36px;">
+    <div class="cost-panel-header">コスト設定（1回あたり）</div>
+    <div class="cost-grid-inner">
+      <div class="cost-group">
+        <div class="cost-group-title">講師代金</div>
+        <div class="cf">
+          <label>講師代金（1回あたり）</label>
+          <input type="number" id="instructor" value="30000">
+          <div class="hint">円 / 回　※月2回 × クラス数で計算</div>
+        </div>
+      </div>
+      <div class="cost-group">
+        <div class="cost-group-title">場所代金</div>
+        <div class="cf">
+          <label>場所代金（1回あたり）</label>
+          <input type="number" id="venue" value="0">
+          <div class="hint">円 / 回（ウェビナーは0円）</div>
+        </div>
+      </div>
+      <div class="cost-group">
+        <div class="cost-group-title">移動費</div>
+        <div class="cf">
+          <label>移動費（1回あたり）</label>
+          <input type="number" id="travel" value="0">
+          <div class="hint">円 / 回（ウェビナーは0円）</div>
+        </div>
+      </div>
+      <div class="cost-group">
+        <div class="cost-group-title">月次固定費</div>
+        <div class="cf">
+          <label>ウェビナーツール等</label>
+          <input type="number" id="tools" value="5000">
+          <div class="hint">円 / 月（Zoom等）</div>
+        </div>
+        <div class="cf">
+          <label>広告・集客費</label>
+          <input type="number" id="marketing" value="0">
+          <div class="hint">円 / 月</div>
+        </div>
+        <div class="cf">
+          <label>その他固定費</label>
+          <input type="number" id="other" value="0">
+          <div class="hint">円 / 月</div>
+        </div>
+      </div>
+    </div>
+    <div class="cost-note">固定値：月2回開催 × 6ヶ月 = 全12回　|　同時開催クラス数：<strong id="totalClasses">—</strong>クラス（法人＋個人プランの合算）</div>
+  </div>
+
+  <!-- KPIカード -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-unit">月間 総受講者数</div>
+      <div class="kpi-number" id="kpi-total-students">—</div>
+      <div class="kpi-label">法人＋社会人＋学生</div>
+    </div>
+    <div class="kpi-card orange">
+      <div class="kpi-unit">月間 総売上</div>
+      <div class="kpi-number" id="kpi-monthly-sales">—</div>
+      <div class="kpi-label">3プラン合計</div>
+    </div>
+    <div class="kpi-card red">
+      <div class="kpi-unit">月間 総コスト</div>
+      <div class="kpi-number" id="kpi-monthly-cost">—</div>
+      <div class="kpi-label">講師＋場所＋移動＋固定費</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-unit">月間 利益</div>
+      <div class="kpi-number" id="kpi-monthly-profit">—</div>
+      <div class="kpi-label">売上 − コスト</div>
+    </div>
+    <div class="kpi-card teal">
+      <div class="kpi-unit">6ヶ月 総売上</div>
+      <div class="kpi-number" id="kpi-total-sales">—</div>
+      <div class="kpi-label">6ヶ月累計</div>
+    </div>
+    <div class="kpi-card purple">
+      <div class="kpi-unit">6ヶ月 総利益</div>
+      <div class="kpi-number" id="kpi-total-profit">—</div>
+      <div class="kpi-label">利益率を含む</div>
+    </div>
+  </div>
+
+  <!-- 月次損益テーブル -->
+  <section>
+    <div class="sec-title"><div class="sec-bar"></div>月次損益シミュレーション（6ヶ月）</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>月</th>
+            <th>法人売上</th>
+            <th>社会人売上</th>
+            <th>学生売上</th>
+            <th>月間売上</th>
+            <th>月間コスト</th>
+            <th>月間利益</th>
+            <th>累計利益</th>
+          </tr>
+        </thead>
+        <tbody id="monthTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- プラン別内訳 -->
+  <section>
+    <div class="sec-title"><div class="sec-bar"></div>プラン別 売上内訳（月次）</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>プラン</th>
+            <th>単価</th>
+            <th>契約数</th>
+            <th>月間売上</th>
+            <th>6ヶ月売上</th>
+            <th>売上構成比</th>
+          </tr>
+        </thead>
+        <tbody id="planTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 損益分岐点 -->
+  <section>
+    <div class="sec-title"><div class="sec-bar"></div>損益分岐点</div>
+    <div class="breakeven-box">
+      <div class="be-label">月間コストをカバーするために必要な最低売上</div>
+      <div class="be-num" id="beNum">—</div>
+      <div class="be-unit">円 / 月</div>
+      <div class="be-desc" id="beDesc">—</div>
+    </div>
+  </section>
+
+  <!-- スケールシミュレーション -->
+  <section>
+    <div class="sec-title"><div class="sec-bar"></div>受講者数別 スケールシミュレーション（6ヶ月総利益）</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>シナリオ</th>
+            <th>法人</th>
+            <th>社会人</th>
+            <th>学生</th>
+            <th>月間売上</th>
+            <th>6ヶ月 総利益</th>
+            <th>利益率</th>
+          </tr>
+        </thead>
+        <tbody id="scaleTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>AiMii</strong>　業務別AI研修塾 事業計画書　6ヶ月プログラム（全12回・月2回・各90分）<br>
+  作成日：2026年5月31日　｜　<strong>株式会社ヤスダグループ</strong>
+</footer>
+
+<script>
+  const CORP_PRICE    = 49800;  // 経営者
+  const WORKER_PRICE  = 21000;  // 社会人
+  const STUDENT_PRICE = 9800;   // 学生
+  const SESSIONS_PER_MONTH = 2;
+  const MONTHS = 6;
+
+  function fmt(n)      { return Math.round(n).toLocaleString('ja-JP') + '円'; }
+  function fmtShort(n) {
+    const a = Math.abs(n);
+    if (a >= 100000000) return (n/100000000).toFixed(1) + '億';
+    if (a >= 10000000)  return (n/10000000).toFixed(1) + '千万';
+    if (a >= 1000000)   return (n/10000).toFixed(0) + '万';
+    if (a >= 10000)     return (n/10000).toFixed(1) + '万';
+    return Math.round(n).toLocaleString() + '円';
+  }
+
+  function calculate() {
+    const corpCount    = parseFloat(document.getElementById('corp-count').value)    || 0;
+    const workerCount  = parseFloat(document.getElementById('worker-count').value)  || 0;
+    const studentCount = parseFloat(document.getElementById('student-count').value) || 0;
+    const instructor   = parseFloat(document.getElementById('instructor').value)    || 0;
+    const venue        = parseFloat(document.getElementById('venue').value)         || 0;
+    const travel       = parseFloat(document.getElementById('travel').value)        || 0;
+    const tools        = parseFloat(document.getElementById('tools').value)         || 0;
+    const marketing    = parseFloat(document.getElementById('marketing').value)     || 0;
+    const other        = parseFloat(document.getElementById('other').value)         || 0;
+
+    // クラス数（受講者数の合計から算出）
+    const totalStudentsAll = corpCount + workerCount + studentCount;
+    const totalClasses = totalStudentsAll > 0 ? 1 : 0;
+    document.getElementById('totalClasses').textContent = totalClasses;
+
+    // 売上
+    const corpSales    = CORP_PRICE * corpCount;
+    const workerSales  = WORKER_PRICE * workerCount;
+    const studentSales = STUDENT_PRICE * studentCount;
+    const monthlySales = corpSales + workerSales + studentSales;
+
+    // コスト
+    const monthlyInstructor = instructor * SESSIONS_PER_MONTH * Math.max(totalClasses, 1);
+    const monthlyVenue      = venue * SESSIONS_PER_MONTH * Math.max(totalClasses, 1);
+    const monthlyTravel     = travel * SESSIONS_PER_MONTH * Math.max(totalClasses, 1);
+    const monthlyFixed      = tools + marketing + other;
+    const monthlyCost       = monthlyInstructor + monthlyVenue + monthlyTravel + monthlyFixed;
+    const monthlyProfit     = monthlySales - monthlyCost;
+
+    const totalSales  = monthlySales * MONTHS;
+    const totalCost   = monthlyCost * MONTHS;
+    const totalProfit = monthlyProfit * MONTHS;
+    const margin      = totalSales > 0 ? ((totalProfit / totalSales) * 100).toFixed(1) : '0.0';
+
+    // プランカードのサマリー
+    document.getElementById('corp-monthly').textContent    = fmt(corpSales);
+    document.getElementById('worker-monthly').textContent  = fmt(workerSales);
+    document.getElementById('student-monthly').textContent = fmt(studentSales);
+
+    // KPI
+    document.getElementById('kpi-total-students').textContent = totalStudentsAll + '名';
+    document.getElementById('kpi-monthly-sales').textContent  = fmtShort(monthlySales);
+    document.getElementById('kpi-monthly-cost').textContent   = fmtShort(monthlyCost);
+    document.getElementById('kpi-monthly-profit').textContent = fmtShort(monthlyProfit);
+    document.getElementById('kpi-total-sales').textContent    = fmtShort(totalSales);
+    document.getElementById('kpi-total-profit').textContent   = fmtShort(totalProfit) + '（' + margin + '%）';
+
+    // 月次テーブル
+    const tbody = document.getElementById('monthTable');
+    tbody.innerHTML = '';
+    let cum = 0;
+    for (let m = 1; m <= MONTHS; m++) {
+      cum += monthlyProfit;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${m}ヶ月目</td>
+        <td>${fmt(corpSales)}</td>
+        <td>${fmt(workerSales)}</td>
+        <td>${fmt(studentSales)}</td>
+        <td>${fmt(monthlySales)}</td>
+        <td class="neg">${fmt(-monthlyCost)}</td>
+        <td class="${monthlyProfit >= 0 ? 'pos' : 'neg'}">${fmt(monthlyProfit)}</td>
+        <td class="cum">${fmt(cum)}</td>
+      `;
+      tbody.appendChild(tr);
+    }
+    const totalRow = document.createElement('tr');
+    totalRow.className = 'total-row';
+    totalRow.innerHTML = `
+      <td>6ヶ月 合計</td>
+      <td>${fmt(corpSales * MONTHS)}</td>
+      <td>${fmt(workerSales * MONTHS)}</td>
+      <td>${fmt(studentSales * MONTHS)}</td>
+      <td>${fmt(totalSales)}</td>
+      <td>${fmt(-totalCost)}</td>
+      <td>${fmt(totalProfit)}</td>
+      <td>${fmt(totalProfit)}</td>
+    `;
+    tbody.appendChild(totalRow);
+
+    // プラン別内訳テーブル
+    const planTbody = document.getElementById('planTable');
+    planTbody.innerHTML = '';
+    const plans = [
+      { name: '経営者プラン',     price: CORP_PRICE,    count: corpCount,    sales: corpSales    },
+      { name: '社会人個人プラン', price: WORKER_PRICE,  count: workerCount,  sales: workerSales  },
+      { name: '学生プラン',      price: STUDENT_PRICE, count: studentCount, sales: studentSales },
+    ];
+    plans.forEach(p => {
+      const ratio = monthlySales > 0 ? ((p.sales / monthlySales) * 100).toFixed(1) : '0.0';
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${p.name}</td>
+        <td>${fmt(p.price)} / 月</td>
+        <td>${p.count}${p.name.includes('法人') ? '社' : '名'}</td>
+        <td>${fmt(p.sales)}</td>
+        <td>${fmt(p.sales * MONTHS)}</td>
+        <td>${ratio}%</td>
+      `;
+      planTbody.appendChild(tr);
+    });
+    const planTotal = document.createElement('tr');
+    planTotal.className = 'total-row';
+    planTotal.innerHTML = `
+      <td>合計</td>
+      <td>—</td>
+      <td>—</td>
+      <td>${fmt(monthlySales)}</td>
+      <td>${fmt(totalSales)}</td>
+      <td>100%</td>
+    `;
+    planTbody.appendChild(planTotal);
+
+    // 損益分岐点
+    document.getElementById('beNum').textContent = fmt(monthlyCost).replace('円','');
+    document.getElementById('beDesc').innerHTML =
+      `月間コスト合計 ${fmt(monthlyCost)} に対して、現在の月間売上は ${fmt(monthlySales)}<br>` +
+      (monthlySales >= monthlyCost
+        ? `<strong style="color:#27ae60;">黒字　達成率 ${monthlySales > 0 ? ((monthlySales/monthlyCost)*100).toFixed(0) : 0}%</strong>`
+        : `<strong style="color:#c0392b;">あと ${fmt(monthlyCost - monthlySales)} 売上が必要です</strong>`);
+
+    // スケールシミュレーション
+    const scaleTbody = document.getElementById('scaleTable');
+    scaleTbody.innerHTML = '';
+    const scenarios = [
+      { label: '最小規模',   corp: 1,  worker: 3,  student: 2  },
+      { label: '小規模',     corp: 2,  worker: 5,  student: 3  },
+      { label: '現在の設定', corp: corpCount, worker: workerCount, student: studentCount },
+      { label: '中規模',     corp: 5,  worker: 10, student: 5  },
+      { label: '大規模',     corp: 10, worker: 20, student: 10 },
+    ];
+    scenarios.forEach(sc => {
+      const s  = CORP_PRICE * sc.corp + WORKER_PRICE * sc.worker + STUDENT_PRICE * sc.student;
+      const cl = sc.corp + (sc.worker + sc.student > 0 ? 1 : 0);
+      const c  = (instructor * SESSIONS_PER_MONTH * Math.max(cl,1) + venue * SESSIONS_PER_MONTH * Math.max(cl,1) + travel * SESSIONS_PER_MONTH * Math.max(cl,1) + monthlyFixed) * MONTHS;
+      const p  = s * MONTHS - c;
+      const mr = s * MONTHS > 0 ? ((p / (s * MONTHS)) * 100).toFixed(1) : '0.0';
+      const isActive = sc.label === '現在の設定';
+      const tr = document.createElement('tr');
+      if (isActive) tr.className = 'active-row';
+      tr.innerHTML = `
+        <td>${sc.label}${isActive ? '　← 現在' : ''}</td>
+        <td>${sc.corp}社</td>
+        <td>${sc.worker}名</td>
+        <td>${sc.student}名</td>
+        <td>${fmt(s)}</td>
+        <td class="${p >= 0 ? 'pos' : 'neg'}">${fmt(p)}</td>
+        <td>${mr}%</td>
+      `;
+      scaleTbody.appendChild(tr);
+    });
+  }
+
+  document.querySelectorAll('input').forEach(el => el.addEventListener('input', calculate));
+  calculate();
+</script>
+
+</body>
+</html>

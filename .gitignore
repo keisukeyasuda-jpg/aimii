@@ -1,0 +1,10 @@
+# 機密・不要フォルダを除外
+Legal_契約/
+JUNK/
+スクリーンショット/
+*.docx
+*.xlsx
+*.pdf
+*.pptx
+.DS_Store
+~$*

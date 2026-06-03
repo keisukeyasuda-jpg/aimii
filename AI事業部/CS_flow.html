@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS業務フロー｜人材開発支援助成金</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+      background: #f5f6fa;
+      color: #2d3436;
+      padding: 40px 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1a1a2e;
+      letter-spacing: 0.05em;
+    }
+    header p {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #636e72;
+    }
+
+    .flow-wrapper {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .phase {
+      display: flex;
+      align-items: stretch;
+      gap: 16px;
+    }
+
+    .phase-label {
+      width: 120px;
+      min-width: 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 20px;
+    }
+
+    .phase-badge {
+      width: 100px;
+      padding: 8px 6px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1.4;
+    }
+
+    .phase-line {
+      flex: 1;
+      width: 2px;
+      margin-top: 6px;
+      background: #dfe6e9;
+    }
+
+    .phase-steps {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      padding-bottom: 12px;
+    }
+
+    .step {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      position: relative;
+    }
+
+    .step-number {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 1px;
+    }
+
+    .step-body { flex: 1; }
+
+    .step-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .step-desc {
+      margin-top: 4px;
+      font-size: 12px;
+      color: #636e72;
+      line-height: 1.6;
+    }
+
+    .step-tag {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .arrow-down {
+      text-align: center;
+      font-size: 20px;
+      color: #b2bec3;
+      margin: 2px 0 2px 136px;
+      line-height: 1;
+    }
+
+    /* Phase 1: ヒアリング - Blue */
+    .phase-1 .phase-badge { background: #e3f2fd; color: #1565c0; }
+    .phase-1 .phase-line  { background: #90caf9; }
+    .phase-1 .step-number { background: #1976d2; }
+    .phase-1 .step-tag    { background: #e3f2fd; color: #1565c0; }
+
+    /* Phase 2: 支払い - Pink */
+    .phase-2 .phase-badge { background: #fce4ec; color: #880e4f; }
+    .phase-2 .phase-line  { background: #f48fb1; }
+    .phase-2 .step-number { background: #c2185b; }
+    .phase-2 .step-tag    { background: #fce4ec; color: #880e4f; }
+
+    /* Phase 3: 計画策定 - Purple */
+    .phase-3 .phase-badge { background: #f3e5f5; color: #6a1b9a; }
+    .phase-3 .phase-line  { background: #ce93d8; }
+    .phase-3 .step-number { background: #8e24aa; }
+    .phase-3 .step-tag    { background: #f3e5f5; color: #6a1b9a; }
+
+    /* Phase 4: 研修実施 - Green */
+    .phase-4 .phase-badge { background: #e8f5e9; color: #1b5e20; }
+    .phase-4 .phase-line  { background: #a5d6a7; }
+    .phase-4 .step-number { background: #2e7d32; }
+    .phase-4 .step-tag    { background: #e8f5e9; color: #1b5e20; }
+
+    /* Phase 5: 終了手続き - Orange */
+    .phase-5 .phase-badge { background: #fff3e0; color: #e65100; }
+    .phase-5 .phase-line  { background: #ffcc80; }
+    .phase-5 .step-number { background: #f57c00; }
+    .phase-5 .step-tag    { background: #fff3e0; color: #e65100; }
+
+    /* Phase 6: フォローアップ - Teal */
+    .phase-6 .phase-badge { background: #e0f2f1; color: #004d40; }
+    .phase-6 .phase-line  { background: #80cbc4; }
+    .phase-6 .step-number { background: #00796b; }
+    .phase-6 .step-tag    { background: #e0f2f1; color: #004d40; }
+
+    .tag-cs        { background: #fff9c4; color: #f57f17; }
+    .tag-sharoushi { background: #fce4ec; color: #880e4f; }
+    .tag-client    { background: #e8eaf6; color: #1a237e; }
+
+    .phase:last-child .phase-line { display: none; }
+
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      font-size: 11px;
+      color: #b2bec3;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>CS 業務フロー</h1>
+  <p>人材開発支援助成金｜カスタマーサクセス担当業務</p>
+</header>
+
+<div class="flow-wrapper">
+
+  <!-- Phase 1: 受注・ヒアリング -->
+  <div class="phase phase-1">
+    <div class="phase-label">
+      <div class="phase-badge">Phase 1<br>受注・<br>ヒアリング</div>
+      <div class="phase-line"></div>
+    </div>
+    <div class="phase-steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-body">
+          <div class="step-title">クライアントのDX化についてのヒアリング</div>
+          <div class="step-desc">現状課題・研修ニーズ・対象者・スケジュールを確認する。助成金活用の説明も行う。</div>
+          <span class="step-tag tag-cs">CS担当</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-down">↓</div>
+
+  <!-- Phase 2: 支払い -->
+  <div class="phase phase-2">
+    <div class="phase-label">
+      <div class="phase-badge">Phase 2<br>支払い</div>
+      <div class="phase-line"></div>
+    </div>
+    <div class="phase-steps">
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-body">
+          <div class="step-title">請求書の発行</div>
+          <div class="step-desc">研修開始前にクライアントへ請求書を発行する。</div>
+          <span class="step-tag tag-cs">CS担当</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-body">
+          <div class="step-title">研修支払い確認</div>
+          <div class="step-desc">クライアントからの入金を確認する。入金確認後に研修を開始する。</div>
+          <span class="step-tag tag-cs">CS担当</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">4</div>
+        <div class="step-body">
+          <div class="step-title">領収書の発行</div>
+          <div class="step-desc">入金確認後、クライアントへ領収書を発行する。</div>
+          <span class="step-tag tag-cs">CS担当</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-down">↓</div>
+
+  <!-- Phase 3: 計画策定 -->
+  <div class="phase phase-3">
+    <div class="phase-label">
+      <div class="phase-badge">Phase 3<br>計画策定</div>
+      <div class="phase-line"></div>
+    </div>
+    <div class="phase-steps">
+      <div class="step">
+        <div class="step-number">5</div>
+        <div class="step-body">
+          <div class="step-title">社労士との打ち合わせ</div>
+          <div class="step-desc">訓練計画の内容確認・申請書類の準備。要件・対象者・訓練時間を精査する。</div>
+          <span class="step-tag tag-sharoushi">社労士連携</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">6</div>
+        <div class="step-body">
+          <div class="step-title">計画申請</div>
+          <div class="step-desc">訓練開始日の1ヶ月前までに労働局へ提出。書類に漏れがないか最終確認。</div>
+          <span class="step-tag tag-cs">CS担当</span>
+          <span class="step-tag tag-sharoushi">社労士連携</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-down">↓</div>
+
+  <!-- Phase 4: 研修実施 -->
+  <div class="phase phase-4">
+    <div class="phase-label">
+      <div class="phase-badge">Phase 4<br>研修実施</div>
+      <div class="phase-line"></div>
+    </div>
+    <div class="phase-steps">
+      <div class="step">
+        <div class="step-number">7</div>
+        <div class="step-body">
+          <div class="step-title">研修のご案内</div>
+          <div class="step-desc">受講者・クライアント担当者へ日程・場所・持ち物を連絡。出席確認も行う。</div>
+          <span class="step-tag tag-cs">CS担当</span>
+          <span class="step-tag tag-client">クライアント</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">8</div>
+        <div class="step-body">
+          <div class="step-title">研修実施</div>
+          <div class="step-desc">講師・外部機関が主体。CS担当は当日サポート・出席簿管理を行う。</div>
+          <span class="step-tag tag-cs">CS担当（サポート）</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-down">↓</div>
+
+  <!-- Phase 5: 終了手続き -->
+  <div class="phase phase-5">
+    <div class="phase-label">
+      <div class="phase-badge">Phase 5<br>終了手続き</div>
+      <div class="phase-line"></div>
+    </div>
+    <div class="phase-steps">
+      <div class="step">
+        <div class="step-number">9</div>
+        <div class="step-body">
+          <div class="step-title">終了届</div>
+          <div class="step-desc">研修終了後、所定の終了届を作成・提出。出席簿・修了証等の証憑を整理する。</div>
+          <span class="step-tag tag-cs">CS担当</span>
+          <span class="step-tag tag-sharoushi">社労士連携</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">10</div>
+        <div class="step-body">
+          <div class="step-title">計画終了申請（支給申請）</div>
+          <div class="step-desc">助成金支給申請を労働局へ提出。支払い証憑・実施記録をセットで提出する。</div>
+          <span class="step-tag tag-cs">CS担当</span>
+          <span class="step-tag tag-sharoushi">社労士連携</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-down">↓</div>
+
+  <!-- Phase 6: フォローアップ -->
+  <div class="phase phase-6">
+    <div class="phase-label">
+      <div class="phase-badge">Phase 6<br>フォロー<br>アップ</div>
+      <div class="phase-line"></div>
+    </div>
+    <div class="phase-steps">
+      <div class="step">
+        <div class="step-number">11</div>
+        <div class="step-body">
+          <div class="step-title">お礼の連絡</div>
+          <div class="step-desc">研修・手続き完了後にクライアントへお礼の連絡。次回ニーズのヒアリングも兼ねる。</div>
+          <span class="step-tag tag-cs">CS担当</span>
+          <span class="step-tag tag-client">クライアント</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>Yasuda Group ｜ CS業務フロー v1.2 ｜ 2026.05.25</p>
+</footer>
+
+</body>
+</html>
